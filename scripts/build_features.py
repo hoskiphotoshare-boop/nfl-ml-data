@@ -243,4 +243,5 @@ if __name__ == "__main__":
         main()
     except Exception as exc:  # pragma: no cover
         print(f"Feature build error: {exc}")
+        raise
     sys.exit(0)

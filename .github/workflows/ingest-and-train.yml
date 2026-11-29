@@ -51,23 +51,25 @@ jobs:
           echo "Latest week still incomplete after retries; failing."
           exit 1
 
-      # Build feature tables (match + player).
-      - run: python scripts/build_features.py || true
-      - run: python scripts/add_match_context.py || true
-      - run: python scripts/add_player_context.py || true
+      # Build feature tables (match + player). These must succeed: a silent
+      # failure would train on stale features and publish wrong predictions.
+      - run: python scripts/build_features.py
+      - run: python scripts/add_match_context.py
+      - run: python scripts/add_player_context.py
 
       # Write fallback prediction JSON (so the frontend always has data).
-      - run: python scripts/build_predictions.py || true
+      - run: python scripts/build_predictions.py
 
       # Train baseline models and overwrite game/player predictions.
-      - run: python scripts/train_models.py || true
+      - run: python scripts/train_models.py
       - run: python scripts/calibrate_probabilities.py || true
 
       # Train per-position player models and overwrite player projections.
-      - run: python scripts/train_player_models.py || true
+      - run: python scripts/train_player_models.py
 
       # Predict upcoming games using the latest team features.
       - run: python scripts/predict_upcoming.py
+      - run: python scripts/adjust_player_weather.py
       - run: python scripts/add_player_matchups.py
       - run: python scripts/fetch_weather.py || true
       - run: python scripts/build_game_context.py || true

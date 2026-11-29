@@ -122,12 +122,22 @@ def enrich_context(df: pl.DataFrame) -> pl.DataFrame:
 
     sched = sched.with_columns(
         pl.col(date_col).cast(pl.Utf8).str.to_date(strict=False).alias("_game_date")
-    ).select("game_id", "home_team", "away_team", "_game_date")
+    )
+    select_cols = ["game_id", "home_team", "away_team", "_game_date"]
+    if "div_game" in sched.columns:
+        select_cols.append("div_game")
+    sched = sched.select(select_cols)
 
     out = df.join(sched, on="game_id", how="left")
+    if "div_game" in sched.columns:
+        out = out.join(sched.select("game_id", "div_game"), on="game_id", how="left")
     out = out.with_columns(
         (pl.col("team") == pl.col("home_team")).cast(pl.Int8).alias("is_home")
     )
+    if "div_game" not in out.columns:
+        out = out.with_columns(pl.lit(0).cast(pl.Int8).alias("div_game"))
+    else:
+        out = out.with_columns(pl.col("div_game").fill_null(0).cast(pl.Int8).alias("div_game"))
 
     home = sched.select(
         "game_id", pl.col("home_team").alias("team"), pl.col("_game_date").alias("game_date")

@@ -52,6 +52,12 @@ ADDED_COLUMNS = [
     "away_qb_changed",
     "home_qb_missing",
     "away_qb_missing",
+    "home_qb_starter_out",
+    "away_qb_starter_out",
+    "qb_starter_out_diff",
+    "home_qb_value_lost",
+    "away_qb_value_lost",
+    "qb_value_lost_diff",
     "home_inj_impact",
     "away_inj_impact",
     "inj_impact_diff",
@@ -334,9 +340,127 @@ def qb_week_table() -> pl.DataFrame:
     return primary
 
 
+def qb_availability_table() -> pl.DataFrame | None:
+    if not os.path.exists(PLAYER_FEATURES):
+        return None
+    players = pl.read_parquet(PLAYER_FEATURES)
+    required = {"season", "week", "team", "player_id", "position", "attempts"}
+    if not required.issubset(set(players.columns)):
+        return None
+    qbs = players.filter(
+        (pl.col("position") == "QB")
+        & (pl.col("attempts").is_not_null())
+        & (pl.col("attempts") > 0)
+    )
+    primary = (
+        qbs.sort(["season", "week", "team", "attempts"], descending=[False, False, False, True])
+        .group_by(["season", "week", "team"], maintain_order=True)
+        .agg(
+            pl.col("player_id").first().alias("qb_id"),
+            pl.col("attempts").first().alias("qb_attempts"),
+            pl.col("passing_epa").first().alias("qb_epa"),
+        )
+        .sort(["season", "team", "week"])
+    )
+    # previous week's primary QB
+    primary = primary.with_columns(
+        pl.col("qb_id").shift(1).over(["season", "team"]).alias("prev_qb_id")
+    )
+
+    injuries = _load_injuries_combined()
+    if injuries is None:
+        return primary.select("season", "week", "team").with_columns(
+            pl.lit(0).cast(pl.Int8).alias("starter_out"),
+            pl.lit(0.0).alias("starter_trailing_epa"),
+        )
+    injuries = _derive_injury_status(injuries)
+    unavail = (
+        injuries.filter(pl.col("status").is_in(["out", "doubtful"]))
+        .select("season", "week", "team", "gsis_id")
+        .unique()
+        .with_columns(
+            pl.concat_str(
+                [
+                    pl.col("season").cast(pl.Utf8),
+                    pl.col("week").cast(pl.Utf8),
+                    pl.col("team"),
+                    pl.col("gsis_id"),
+                ],
+                separator="|",
+            ).alias("key")
+        )
+    )
+    unavail_keys = set(unavail["key"].to_list())
+
+    # Mark rows where previous QB is unavailable this week.
+    primary = primary.with_columns(
+        pl.concat_str(
+            [
+                pl.col("season").cast(pl.Utf8),
+                pl.col("week").cast(pl.Utf8),
+                pl.col("team"),
+                pl.col("prev_qb_id"),
+            ],
+            separator="|",
+        ).is_in(list(unavail_keys)).cast(pl.Int8).alias("starter_out")
+    )
+
+    # Trailing EPA for the injured starter, using his primary-QB weeks only so
+    # it matches the inference path and qb_week_table().
+    def trailing_epa(season, team, qb_id, current_week):
+        if qb_id is None:
+            return 0.0
+        rows = primary.filter(
+            (pl.col("season") == season)
+            & (pl.col("team") == team)
+            & (pl.col("qb_id") == qb_id)
+            & (pl.col("week") < current_week)
+        ).sort("week")
+        if rows.height == 0:
+            return 0.0
+        values = [
+            e / a
+            for e, a in zip(rows["qb_epa"].to_list()[-3:], rows["qb_attempts"].to_list()[-3:])
+            if a and e is not None
+        ]
+        return round(sum(values) / len(values), 4) if values else 0.0
+
+    # Build starter_trailing_epa list
+    trailing = []
+    for row in primary.iter_rows(named=True):
+        if row.get("starter_out") == 1:
+            trailing.append(
+                trailing_epa(row["season"], row["team"], row.get("prev_qb_id"), row["week"])
+            )
+        else:
+            trailing.append(0.0)
+    primary = primary.with_columns(pl.Series("starter_trailing_epa", trailing, dtype=pl.Float64))
+
+    return primary.select("season", "week", "team", "starter_out", "starter_trailing_epa")
+
+
 def add_qb_features(df: pl.DataFrame) -> pl.DataFrame:
     qb = qb_week_table()
     out = df
+    # Availability: starter out (injury) and value lost.
+    avail = qb_availability_table()
+    if avail is not None and "starter_out" in avail.columns:
+        qb = qb.join(
+            avail.select("season", "week", "team", "starter_out", "starter_trailing_epa"),
+            on=["season", "week", "team"],
+            how="left",
+        )
+    if "starter_out" not in qb.columns:
+        qb = qb.with_columns(pl.lit(0).cast(pl.Int8).alias("starter_out"))
+    if "starter_trailing_epa" not in qb.columns:
+        qb = qb.with_columns(pl.lit(0.0).alias("starter_trailing_epa"))
+    qb = qb.with_columns(
+        pl.col("starter_out").fill_null(0).cast(pl.Int8).alias("starter_out"),
+        pl.col("starter_trailing_epa").fill_null(0.0).alias("starter_trailing_epa"),
+        (pl.col("starter_out").fill_null(0).cast(pl.Float64)
+         * pl.col("starter_trailing_epa").fill_null(0.0)).alias("qb_value_lost"),
+    )
+
     for side in ("home", "away"):
         table = qb.select(
             "season",
@@ -346,6 +470,8 @@ def add_qb_features(df: pl.DataFrame) -> pl.DataFrame:
             pl.col("qb_prior_epa").alias(f"{side}_qb_prior_epa"),
             pl.col("qb_starts").alias(f"{side}_qb_starts"),
             pl.col("qb_changed").alias(f"{side}_qb_changed"),
+            pl.col("starter_out").alias(f"{side}_qb_starter_out"),
+            pl.col("qb_value_lost").alias(f"{side}_qb_value_lost"),
         )
         out = out.join(table, on=["season", "week", f"{side}_team"], how="left")
 
@@ -357,27 +483,75 @@ def add_qb_features(df: pl.DataFrame) -> pl.DataFrame:
                 pl.col(f"{side}_qb_starts").fill_null(0).alias(f"{side}_qb_starts"),
                 pl.col(f"{side}_qb_changed").fill_null(0).alias(f"{side}_qb_changed"),
                 pl.col(f"{side}_qb_id").is_null().cast(pl.Int8).alias(f"{side}_qb_missing"),
+                pl.col(f"{side}_qb_starter_out").fill_null(0).cast(pl.Int8).alias(f"{side}_qb_starter_out"),
+                pl.col(f"{side}_qb_value_lost").fill_null(0.0).alias(f"{side}_qb_value_lost"),
             ]
         )
     out = out.with_columns(expressions)
+    out = out.with_columns(
+        (pl.col("home_qb_starter_out") - pl.col("away_qb_starter_out")).alias("qb_starter_out_diff"),
+        (pl.col("home_qb_value_lost") - pl.col("away_qb_value_lost")).alias("qb_value_lost_diff"),
+    )
     return out
 
 
-def injury_table() -> pl.DataFrame | None:
+def _load_injuries_combined() -> pl.DataFrame | None:
+    frames = []
     for path in INJURY_PATHS:
         if os.path.exists(path):
-            break
-    else:
+            try:
+                frames.append(pl.read_parquet(path))
+            except Exception:
+                continue
+    if not frames:
         return None
-    injuries = pl.read_parquet(path)
+    combined = pl.concat(frames, how="vertical_relaxed")
+    # Prefer the most recently modified record per player-week.
+    if {"season", "week", "team", "gsis_id"}.issubset(set(combined.columns)):
+        if "date_modified" in combined.columns:
+            combined = combined.sort("date_modified").unique(
+                subset=["season", "week", "team", "gsis_id"], keep="last"
+            )
+        else:
+            combined = combined.unique(subset=["season", "week", "team", "gsis_id"], keep="last")
+    return combined
+
+
+def _derive_injury_status(df: pl.DataFrame) -> pl.DataFrame:
+    """Derive a report status from practice participation when report_status is null."""
+    report = pl.col("report_status")
+    practice = pl.col("practice_status").fill_null("").str.to_lowercase()
+    status = (
+        pl.when(report.is_not_null())
+        .then(report.str.to_lowercase())
+        .when(practice.str.contains("did not participate"))
+        .then(pl.lit("out"))
+        .when(practice.str.contains("limited participation"))
+        .then(pl.lit("questionable"))
+        .when(practice.str.contains("full participation"))
+        .then(pl.lit(None).cast(pl.Utf8))
+        .otherwise(pl.lit(None).cast(pl.Utf8))
+    )
+    return df.with_columns(status.alias("status"))
+
+
+def injury_table() -> pl.DataFrame | None:
+    injuries = _load_injuries_combined()
+    if injuries is None:
+        return None
     if "report_status" not in injuries.columns:
         return None
-    required = {"season", "week", "team", "position", "report_status"}
+    required = {"season", "week", "team", "position"}
     if not required.issubset(set(injuries.columns)):
         return None
+    # gsis_id may be missing in odd schemas; fall back to full_name for dedup key
+    # (already deduped in loader when available).
 
-    injuries = injuries.filter(pl.col("report_status").is_not_null())
-    status = pl.col("report_status").str.to_lowercase()
+    injuries = _derive_injury_status(injuries)
+    # Drop rows with no usable status (incl. full participation / "Note").
+    injuries = injuries.filter(pl.col("status").is_not_null())
+
+    status = pl.col("status")
     impact = (
         pl.when(status == "out").then(STATUS_WEIGHTS["out"])
         .when(status == "doubtful").then(STATUS_WEIGHTS["doubtful"])
@@ -541,4 +715,5 @@ if __name__ == "__main__":
         main()
     except Exception as exc:  # pragma: no cover
         print(f"Context feature error: {exc}")
+        raise
     sys.exit(0)

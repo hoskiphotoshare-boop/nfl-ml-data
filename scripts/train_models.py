@@ -69,6 +69,7 @@ REQUIRED_MATCH_CONTEXT = [
     "home_blend_win", "away_blend_win", "blend_win_diff",
     "home_qb_prior_epa", "away_qb_prior_epa", "home_qb_starts", "away_qb_starts",
     "home_qb_changed", "away_qb_changed", "home_qb_missing", "away_qb_missing",
+    "qb_starter_out_diff", "qb_value_lost_diff",
     "home_inj_impact", "away_inj_impact", "inj_impact_diff",
     "home_inj_missing", "away_inj_missing",
 ]
@@ -140,6 +141,8 @@ def prepare_match_matrix(df: pl.DataFrame):
         "away_qb_changed",
         "home_qb_missing",
         "away_qb_missing",
+        "qb_starter_out_diff",
+        "qb_value_lost_diff",
         "home_inj_impact",
         "away_inj_impact",
         "inj_impact_diff",
@@ -489,4 +492,5 @@ if __name__ == "__main__":
         main()
     except Exception as exc:  # pragma: no cover
         print(f"Training error: {exc}")
+        raise
     sys.exit(0)

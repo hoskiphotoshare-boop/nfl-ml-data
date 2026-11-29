@@ -8,10 +8,14 @@ fail if the stored vectors, models and JSON artifacts drift apart.
 from __future__ import annotations
 
 import json
+from datetime import datetime
+from zoneinfo import ZoneInfo
 from pathlib import Path
 
 import joblib
 import pytest
+
+ET = ZoneInfo("America/New_York")
 
 
 def load(path: str):
@@ -22,6 +26,29 @@ def load(path: str):
         return json.load(handle)
 
 
+def _locked(game: dict) -> bool:
+    """True when the game has kicked off.
+
+    A started game keeps the prediction and feature vector from the run before
+    kickoff, which may predate the current model bundle. Recomputing it here
+    would compare the live number against a model that never produced it.
+    """
+    gameday, gametime = game.get("gameday"), game.get("gametime")
+    try:
+        day = datetime.strptime(str(gameday)[:10], "%Y-%m-%d")
+    except Exception:
+        return False
+    hour = minute = 0
+    if gametime:
+        try:
+            parts = str(gametime).strip().split(":")
+            hour, minute = int(parts[0]), int(parts[1])
+        except Exception:
+            hour = minute = 0
+    kickoff = day.replace(hour=hour, minute=minute, tzinfo=ET)
+    return kickoff <= datetime.now(ET)
+
+
 def test_match_vectors_reproduce_predictions():
     bundle = joblib.load("models/match_model.joblib")
     vectors = load("models/upcoming_feature_vectors.json")["games"]
@@ -30,7 +57,7 @@ def test_match_vectors_reproduce_predictions():
     worst = 0.0
     for game_id, vector in vectors.items():
         game = games.get(game_id)
-        if not game or game.get("raw_home_win_prob") is None:
+        if not game or game.get("raw_home_win_prob") is None or _locked(game):
             continue
         row = [float(vector.get(feature, 0.0)) for feature in bundle["features"]]
         probability = float(bundle["model"].predict_proba([row])[0, 1])
@@ -52,7 +79,7 @@ def test_score_vectors_reproduce_totals():
             target = game.get("model_total") if game else None
         if target is None:
             target = game.get("total") if game else None
-        if not game or target is None:
+        if not game or target is None or _locked(game):
             continue
         row = [float(vector.get(feature, 0.0)) for feature in total_features]
         total = float(bundle["total_model"].predict([row])[0])
@@ -69,7 +96,7 @@ def test_shap_predictions_match_live_predictions():
         target = live.get("model_home_win_prob") if live else None
         if target is None and live:
             target = live.get("home_win_prob")
-        if live and target is not None:
+        if live and target is not None and not _locked(live):
             worst_match = max(worst_match, abs(game["prediction"] - target))
     assert worst_match < 0.002, f"match SHAP mismatch {worst_match:.4f}"
 
@@ -81,7 +108,7 @@ def test_shap_predictions_match_live_predictions():
             target = live.get("model_total")
         if target is None and live:
             target = live.get("total")
-        if live and target is not None:
+        if live and target is not None and not _locked(live):
             worst_total = max(
                 worst_total, abs(game["total"]["prediction"] - target)
             )

@@ -148,3 +148,4 @@ if __name__ == "__main__":
         main()
     except Exception as exc:  # pragma: no cover
         print(f"Player context error: {exc}")
+        raise

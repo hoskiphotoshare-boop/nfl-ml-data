@@ -52,10 +52,10 @@ jobs:
       - name: Refresh inference (context, predictions, SHAP, sim)
         run: |
           python scripts/download_data.py || true
-          python scripts/build_features.py || true
-          python scripts/add_match_context.py || true
-          python scripts/add_player_context.py || true
-          python scripts/build_predictions.py || true
+          python scripts/build_features.py
+          python scripts/add_match_context.py
+          python scripts/add_player_context.py
+          python scripts/build_predictions.py
           python scripts/train_player_models.py --predict-only
           python scripts/predict_upcoming.py
           python scripts/adjust_player_weather.py

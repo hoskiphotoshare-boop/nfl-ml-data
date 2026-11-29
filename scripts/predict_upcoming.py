@@ -186,19 +186,57 @@ def current_records(schedules: pl.DataFrame, season: int) -> dict[str, dict]:
     }
 
 
-def current_injury_context(season: int) -> dict[str, dict]:
+def _derive_status(report_status, practice_status):
+    if report_status is not None and str(report_status).strip() != "":
+        return str(report_status).strip().lower()
+    practice = str(practice_status or "").lower()
+    if "did not participate" in practice:
+        return "out"
+    if "limited participation" in practice:
+        return "questionable"
+    return None
+
+
+def current_injury_context(season: int, week: int | None = None) -> dict[str, dict]:
     try:
-        from add_match_context import injury_table
+        from add_match_context import injury_table, STATUS_WEIGHTS, POSITION_WEIGHTS
 
         table = injury_table()
         if table is None:
             return {}
-        latest = (
-            table.filter(pl.col("season") == season)
-            .sort("week")
-            .group_by("team", maintain_order=True)
-            .agg(pl.all().last())
-        )
+        if week is None:
+            # Fall back to the latest available week for the season.
+            weeks = table.filter(pl.col("season") == season)["week"]
+            week = int(weeks.max()) if weeks.len() else None
+        if week is None:
+            return {}
+        # Starter availability lookup for adding QB loss once.
+        starter_unavailable = set()
+        try:
+            import polars as pl
+            dc_path = "data/depth_charts_latest.parquet"
+            inj_path = "data/injuries_latest.parquet"
+            if os.path.exists(dc_path) and os.path.exists(inj_path):
+                dc = pl.read_parquet(dc_path)
+                latest_dt = dc["dt"].max()
+                dc_qb = dc.filter(
+                    (pl.col("dt") == latest_dt)
+                    & (pl.col("pos_abb") == "QB")
+                    & (pl.col("pos_rank") == 1)
+                )
+                inj = pl.read_parquet(inj_path)
+                inj = inj.filter(pl.col("season") == season, pl.col("week") == week)
+                for row in inj.iter_rows(named=True):
+                    st = _derive_status(row.get("report_status"), row.get("practice_status"))
+                    if st in ("out", "doubtful"):
+                        starter_unavailable.add((row.get("team"), row.get("gsis_id")))
+                for row in dc_qb.iter_rows(named=True):
+                    if (row.get("team"), row.get("gsis_id")) in starter_unavailable:
+                        starter_unavailable.add(row.get("team"))
+        except Exception:
+            starter_unavailable = set()
+
+        sub = table.filter((pl.col("season") == season) & (pl.col("week") == week))
         keys = [
             "inj_impact",
             "inj_qb",
@@ -206,13 +244,23 @@ def current_injury_context(season: int) -> dict[str, dict]:
             "inj_skill",
             "inj_def",
         ]
-        return {
-            row["team"]: {
-                **{key: float(row.get(key) or 0.0) for key in keys},
-                "inj_missing": 0,
-            }
-            for row in latest.iter_rows(named=True)
-        }
+        result = {}
+        for row in sub.iter_rows(named=True):
+            team = row["team"]
+            values = {key: float(row.get(key) or 0.0) for key in keys}
+            # Add QB loss if starter unavailable and not already counted.
+            qb_loss = 0.0
+            if team in starter_unavailable and float(row.get("inj_qb") or 0.0) == 0.0:
+                qb_loss = STATUS_WEIGHTS.get("out", 4.0) * POSITION_WEIGHTS.get("QB", 4.0)
+            if qb_loss:
+                values["inj_impact"] = values["inj_impact"] + qb_loss
+                values["inj_qb"] = values["inj_qb"] + qb_loss
+            values["inj_missing"] = 0
+            result[team] = values
+
+        # Mark teams with no usable rows as missing. We cannot enumerate all teams
+        # here; callers default missing teams to missing=1.
+        return result
     except Exception:
         return {}
 
@@ -278,26 +326,126 @@ def current_qb_context(season: int) -> dict[str, dict]:
     )
 
     # Prefer the current depth-chart starter when available.
-    starters = {}
+    starters_by_team = {}
     dc_path = "data/depth_charts_latest.parquet"
     if os.path.exists(dc_path):
         dc = pl.read_parquet(dc_path)
         latest_dt = dc["dt"].max()
-        dc = dc.filter((pl.col("dt") == latest_dt) & (pl.col("pos_abb") == "QB") & (pl.col("pos_rank") == 1))
-        for row in dc.iter_rows(named=True):
-            starters[row["team"]] = {
-                "id": row.get("gsis_id"),
-                "name": row.get("player_name"),
-            }
+        dc_qb = dc.filter(
+            (pl.col("dt") == latest_dt) & (pl.col("pos_abb") == "QB")
+        ).sort(["team", "pos_rank"])
+        for row in dc_qb.iter_rows(named=True):
+            starters_by_team.setdefault(row["team"], []).append(
+                {"id": row.get("gsis_id"), "name": row.get("player_name"), "rank": row.get("pos_rank")}
+            )
+
+    # Injury availability lookup for current week.
+    injury_lookup = {}
+    try:
+        inj_path = "data/injuries_latest.parquet"
+        if os.path.exists(inj_path):
+            inj = pl.read_parquet(inj_path)
+            cur_weeks = inj.filter(pl.col("season") == season)["week"]
+            cur_week = int(cur_weeks.max()) if cur_weeks.len() else None
+            if cur_week is not None:
+                inj = inj.filter(pl.col("season") == season, pl.col("week") == cur_week)
+                for row in inj.iter_rows(named=True):
+                    injury_lookup[(row.get("team"), row.get("gsis_id"))] = _derive_status(
+                        row.get("report_status"), row.get("practice_status")
+                    )
+    except Exception:
+        injury_lookup = {}
+
+    def trailing_for(team, qb_id):
+        """Trailing form as the team's primary QB, mirroring qb_week_table().
+
+        Training defines ``qb_starts`` as prior weeks as the attempt leader and
+        ``qb_prior_epa`` as the mean of the last three primary per-attempt EPA.
+        Inference must use the same definition: counting any appearance turns a
+        single relief attempt into a "start" with an extreme EPA (e.g. Mac Jones
+        has one attempt for -0.57 EPA in 2026, not a one-start quarterback).
+        """
+        rows = primary.filter(
+            (pl.col("team") == team) & (pl.col("qb_id") == qb_id)
+        ).sort("week")
+        if rows.height == 0:
+            return 0.0, 0
+        epa = rows["passing_epa"].to_list()[-3:]
+        att = rows["attempts"].to_list()[-3:]
+        values = [e / a for e, a in zip(epa, att) if a and e is not None]
+        prior_epa = round(sum(values) / len(values), 4) if values else 0.0
+        return prior_epa, int(rows.height)
 
     context = {}
     for row in latest.iter_rows(named=True):
         team = row["team"]
-        starter = starters.get(team)
+        starter_list = starters_by_team.get(team, [])
+        starter = starter_list[0] if starter_list else None
+
+        # default primary from player features
         qb_id = row["qb_id"]
         qb_name = row["qb_name"]
+
+        # Determine starter availability.
+        starter_unavailable = False
+        starter_id_for_lookup = starter.get("id") if starter else None
+        if starter and starter_id_for_lookup:
+            st = injury_lookup.get((team, starter_id_for_lookup))
+            if st in ("out", "doubtful"):
+                starter_unavailable = True
+
+        # starter trailing epa (for value lost) computed from player features
+        lookup_id = qb_id
         if starter and (starter.get("id") or starter.get("name")):
-            # Match the depth-chart starter in the player table.
+            candidates = qbs.filter(
+                (pl.col("team") == team)
+                & (
+                    (pl.col("player_id") == starter.get("id"))
+                    if starter.get("id")
+                    else (pl.col("player_name") == starter.get("name"))
+                )
+            )
+            if candidates.height:
+                lookup_id = candidates["player_id"][-1]
+        starter_prior_epa, _ = trailing_for(team, lookup_id)
+
+        if starter_unavailable:
+            # Find backup: next depth-chart QB with attempts history.
+            backup_found = False
+            backup_id = None
+            for cand in starter_list[1:]:
+                cid = cand.get("id")
+                if not cid:
+                    continue
+                rows = qbs.filter((pl.col("team") == team) & (pl.col("player_id") == cid))
+                if rows.height > 0:
+                    backup_id = cid
+                    backup_found = True
+                    break
+            if backup_found and backup_id:
+                backup_epa, backup_starts = trailing_for(team, backup_id)
+                qb_id = backup_id
+                # name not critical
+                hist_rows = qbs.filter((pl.col("team") == team) & (pl.col("player_id") == backup_id))
+                qb_name = hist_rows["player_name"][-1] if hist_rows.height else qb_name
+            else:
+                backup_epa, backup_starts = 0.0, 0
+
+            # changed flag
+            changed = 1
+
+            context[team] = {
+                "qb_prior_epa": backup_epa if backup_found else 0.0,
+                "qb_starts": backup_starts if backup_found else 0,
+                "qb_changed": changed,
+                "qb_missing": 1,
+                "qb_starter_out": 1,
+                "qb_value_lost": float(starter_prior_epa),
+            }
+            continue
+
+        # Normal path (starter available).
+        if starter and (starter.get("id") or starter.get("name")):
             candidates = qbs.filter(
                 (pl.col("team") == team)
                 & (
@@ -312,16 +460,23 @@ def current_qb_context(season: int) -> dict[str, dict]:
 
         hist = primary.filter((pl.col("team") == team) & (pl.col("qb_id") == qb_id)).sort("week")
         if hist.height == 0:
-            context[team] = {
-                "qb_prior_epa": 0.0,
-                "qb_starts": 0,
-                "qb_changed": 1,
-                "qb_missing": 1,
-            }
-            continue
-        epa = hist["passing_epa"].to_list()[-3:]
-        att = hist["attempts"].to_list()[-3:]
-        values = [e / a for e, a in zip(epa, att) if a and e is not None]
+            # fallback to player rows
+            prow = qbs.filter((pl.col("team") == team) & (pl.col("player_id") == qb_id))
+            if prow.height == 0:
+                context[team] = {
+                    "qb_prior_epa": 0.0,
+                    "qb_starts": 0,
+                    "qb_changed": 1,
+                    "qb_missing": 1,
+                    "qb_starter_out": 0,
+                    "qb_value_lost": 0.0,
+                }
+                continue
+
+        epa = None
+        # compute trailing from player rows
+        prior_epa, starts = trailing_for(team, qb_id)
+
         previous = primary.filter(
             (pl.col("team") == team) & (pl.col("week") < row["week"])
         ).sort("week")
@@ -330,10 +485,12 @@ def current_qb_context(season: int) -> dict[str, dict]:
             changed = int(previous["qb_id"][-1] != qb_id)
 
         context[team] = {
-            "qb_prior_epa": round(sum(values) / len(values), 4) if values else 0.0,
-            "qb_starts": int(hist.height - 1),
+            "qb_prior_epa": prior_epa,
+            "qb_starts": starts,
             "qb_changed": changed,
             "qb_missing": 0,
+            "qb_starter_out": 0,
+            "qb_value_lost": 0.0,
         }
     return context
 
@@ -503,7 +660,7 @@ def main() -> None:
     records = season_records(schedules, current_season)
     team_records = current_records(schedules, current_season)
     qb_context = current_qb_context(current_season)
-    injury_context = current_injury_context(current_season)
+    injury_contexts: dict[int, dict] = {}
     roster_context = current_roster_context(current_season)
 
     # Actual rest days for the upcoming game, using the previous scheduled game
@@ -586,14 +743,12 @@ def main() -> None:
             )
             stats_cache[home].update(team_records.get(home, {}))
             stats_cache[home].update(qb_context.get(home, {}))
-            stats_cache[home].update(injury_context.get(home, {}))
         if away not in stats_cache:
             stats_cache[away] = team_stats_from_row(
                 team_latest_row(features_df, away), away
             )
             stats_cache[away].update(team_records.get(away, {}))
             stats_cache[away].update(qb_context.get(away, {}))
-            stats_cache[away].update(injury_context.get(away, {}))
 
         # These change every week, so set them for both teams on every row.
         home_rest = rest_days(home, row.get("gameday"))
@@ -614,6 +769,23 @@ def main() -> None:
                 **roster_context.get(away, {}),
             }
         )
+
+        # Injury context is week-specific; never silently reuse an older week.
+        if week not in injury_contexts:
+            injury_contexts[week] = current_injury_context(current_season, week)
+        week_inj = injury_contexts[week]
+        for team, side_stats in ((home, stats_cache[home]), (away, stats_cache[away])):
+            ctx = week_inj.get(team)
+            if ctx is None:
+                ctx = {
+                    "inj_impact": 0.0,
+                    "inj_qb": 0.0,
+                    "inj_ol": 0.0,
+                    "inj_skill": 0.0,
+                    "inj_def": 0.0,
+                    "inj_missing": 1,
+                }
+            side_stats.update(ctx)
 
         x = build_feature_vector(
             feature_names, stats_cache[home], stats_cache[away], week, current_season
@@ -817,4 +989,5 @@ if __name__ == "__main__":
         main()
     except Exception as exc:  # pragma: no cover
         print(f"Upcoming prediction error: {exc}")
+        raise
     sys.exit(0)
