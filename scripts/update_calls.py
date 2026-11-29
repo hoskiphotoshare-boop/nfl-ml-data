@@ -527,6 +527,9 @@ def grade_pick(pick: dict, scores: dict, now: datetime) -> bool:
     """Set final and grades for one archived pick exactly once."""
     if not isinstance(pick, dict):
         return False
+    if pick.get("void"):
+        # Kept for the record, but produced by a superseded model: never graded.
+        return False
     if pick.get("final") is None:
         key = (
             int(pick.get("season") or 0),
