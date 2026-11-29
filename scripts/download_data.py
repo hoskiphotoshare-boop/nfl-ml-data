@@ -147,4 +147,5 @@ if __name__ == "__main__":
         main()
     except Exception as exc:  # pragma: no cover
         print(f"Error during data download: {exc}")
+        raise
     sys.exit(0)

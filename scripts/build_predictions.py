@@ -17,6 +17,12 @@ os.makedirs("predictions", exist_ok=True)
 
 
 def write_json(data, path: str) -> None:
+    # These are cold-start placeholders. Never overwrite a real artifact: the
+    # daily refresh runs this before the model jobs, and clobbering
+    # games_week.json with "Team A" entries would ship fake games to the board.
+    if os.path.exists(path):
+        print(f"Keeping existing {path}")
+        return
     with open(path, "w", encoding="utf-8") as f:
         json.dump(data, f, indent=2)
     print(f"Wrote {path}")

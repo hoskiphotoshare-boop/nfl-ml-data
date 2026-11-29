@@ -128,9 +128,11 @@ def enrich_context(df: pl.DataFrame) -> pl.DataFrame:
         select_cols.append("div_game")
     sched = sched.select(select_cols)
 
+    # Drop any existing flag first so the join adds exactly one `div_game`
+    # (joining twice produces `div_game_right` and raises).
+    if "div_game" in df.columns:
+        df = df.drop("div_game")
     out = df.join(sched, on="game_id", how="left")
-    if "div_game" in sched.columns:
-        out = out.join(sched.select("game_id", "div_game"), on="game_id", how="left")
     out = out.with_columns(
         (pl.col("team") == pl.col("home_team")).cast(pl.Int8).alias("is_home")
     )
@@ -808,4 +810,5 @@ if __name__ == "__main__":
             main()
     except Exception as exc:  # pragma: no cover
         print(f"Player model error: {exc}")
+        raise
     sys.exit(0)

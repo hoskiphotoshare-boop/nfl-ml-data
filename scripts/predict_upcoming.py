@@ -291,8 +291,13 @@ def current_roster_context(season: int) -> dict[str, dict]:
         return {}
 
 
-def current_qb_context(season: int) -> dict[str, dict]:
-    """Trailing starter quality and QB-change flags for each team."""
+def current_qb_context(season: int, week: int | None = None) -> dict[str, dict]:
+    """Trailing starter quality and QB-change flags for each team.
+
+    ``week`` selects the injury report to read. Availability is only applied
+    when the requested week actually has report rows: a week-12 "out" must not
+    be carried into week 13, where no report exists yet.
+    """
     path = "features/player_features.parquet"
     if not os.path.exists(path):
         return {}
@@ -339,16 +344,19 @@ def current_qb_context(season: int) -> dict[str, dict]:
                 {"id": row.get("gsis_id"), "name": row.get("player_name"), "rank": row.get("pos_rank")}
             )
 
-    # Injury availability lookup for current week.
+    # Injury availability lookup for the requested week.
     injury_lookup = {}
     try:
         inj_path = "data/injuries_latest.parquet"
         if os.path.exists(inj_path):
             inj = pl.read_parquet(inj_path)
-            cur_weeks = inj.filter(pl.col("season") == season)["week"]
-            cur_week = int(cur_weeks.max()) if cur_weeks.len() else None
+            season_inj = inj.filter(pl.col("season") == season)
+            cur_week = week
+            if cur_week is None:
+                weeks = season_inj["week"]
+                cur_week = int(weeks.max()) if weeks.len() else None
             if cur_week is not None:
-                inj = inj.filter(pl.col("season") == season, pl.col("week") == cur_week)
+                inj = season_inj.filter(pl.col("week") == cur_week)
                 for row in inj.iter_rows(named=True):
                     injury_lookup[(row.get("team"), row.get("gsis_id"))] = _derive_status(
                         row.get("report_status"), row.get("practice_status")
@@ -659,7 +667,7 @@ def main() -> None:
     stats_cache: dict[str, dict] = {}
     records = season_records(schedules, current_season)
     team_records = current_records(schedules, current_season)
-    qb_context = current_qb_context(current_season)
+    qb_contexts: dict[int, dict] = {}
     injury_contexts: dict[int, dict] = {}
     roster_context = current_roster_context(current_season)
 
@@ -742,13 +750,19 @@ def main() -> None:
                 team_latest_row(features_df, home), home
             )
             stats_cache[home].update(team_records.get(home, {}))
-            stats_cache[home].update(qb_context.get(home, {}))
         if away not in stats_cache:
             stats_cache[away] = team_stats_from_row(
                 team_latest_row(features_df, away), away
             )
             stats_cache[away].update(team_records.get(away, {}))
-            stats_cache[away].update(qb_context.get(away, {}))
+
+        # QB availability is week-specific (an "out" in week 12 must not leak
+        # into week 13), so it is applied per row rather than cached once.
+        if week not in qb_contexts:
+            qb_contexts[week] = current_qb_context(current_season, week)
+        week_qb = qb_contexts[week]
+        stats_cache[home].update(week_qb.get(home, {}))
+        stats_cache[away].update(week_qb.get(away, {}))
 
         # These change every week, so set them for both teams on every row.
         home_rest = rest_days(home, row.get("gameday"))
