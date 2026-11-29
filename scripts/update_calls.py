@@ -332,6 +332,7 @@ def grade_calls(existing: dict, now: datetime, scores=None) -> int:
 
 def summarize(calls: list[dict]) -> dict:
     graded = [call for call in calls if call.get("status") == "graded"]
+    voided = [call for call in calls if call.get("status") == "void"]
     wins = sum(1 for call in graded if call["result"] == "win")
     losses = sum(1 for call in graded if call["result"] == "loss")
     pushes = sum(1 for call in graded if call["result"] == "push")
@@ -371,7 +372,8 @@ def summarize(calls: list[dict]) -> dict:
     deltas = [
         float(call["closing_edge"]) - float(call["edge_first"])
         for call in calls
-        if call.get("closing_edge") is not None
+        if call.get("status") == "graded"
+        and call.get("closing_edge") is not None
         and call.get("edge_first") is not None
     ]
     recent = sorted(
@@ -382,6 +384,7 @@ def summarize(calls: list[dict]) -> dict:
         "calls": len(calls),
         "graded": len(graded),
         "open": sum(1 for call in calls if call.get("status") == "open"),
+        "void": len(voided),
         "wins": wins,
         "losses": losses,
         "pushes": pushes,

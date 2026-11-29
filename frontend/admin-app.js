@@ -394,7 +394,9 @@
         ]));
         const calls = h.calls || {};
         elm.appendChild(card("Call record", [
-          `${calls.graded ?? 0} graded · ${calls.open ?? 0} open`,
+          `${calls.graded ?? 0} graded · ${calls.open ?? 0} open${
+            calls.void ? ` · ${calls.void} void` : ""
+          }`,
           `${calls.wins ?? 0}–${calls.losses ?? 0}${
             calls.pushes ? `–${calls.pushes}` : ""
           } · win ${
