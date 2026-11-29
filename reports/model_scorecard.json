@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T19:51:44.604927+00:00",
+  "generated_at": "2026-11-29T20:35:01.316103+00:00",
   "headline": "Baseline-relative assessment. The market benchmark is still unverified.",
   "rows": [
     {
@@ -19,14 +19,14 @@
     {
       "model": "Margin",
       "grade": "C+",
-      "primary": "2026 MAE 10.43 pts",
+      "primary": "2026 MAE 10.37 pts",
       "baseline": "Train mean 10.92",
       "note": "Modest skill; the displayed spread is derived from win probability."
     },
     {
       "model": "Total",
       "grade": "C",
-      "primary": "2026 MAE 11.42 pts",
+      "primary": "2026 MAE 11.66 pts",
       "baseline": "Train mean 11.56",
       "note": "Small edge over a constant; still shares the match feature set."
     },
@@ -82,14 +82,14 @@
     {
       "model": "SB futures",
       "grade": "D",
-      "primary": "Mean |edge| 1.0 pp",
+      "primary": "Mean |edge| 0.9 pp",
       "baseline": "Uniform prior",
       "note": "Near-uniform skill; treat futures edges as low confidence."
     }
   ],
   "caveats": [
     "No historical closing odds, so market log loss and CLV are unmeasured.",
-    "Market board: mean |edge| 6.8 pp, 4 games at 20+ pp \u2014 signal or overconfidence is unknown.",
+    "Market board: mean |edge| 4.0 pp, 0 games at 20+ pp \u2014 signal or overconfidence is unknown.",
     "2026 is 162 games; pooled 2022\u201326 (1,298) is the more reliable sample.",
     "The call ledger is 0 graded and CLV is 0 until odds move before kickoff.",
     "Kicker projections and SB futures are the weakest outputs; total is close to a constant."
