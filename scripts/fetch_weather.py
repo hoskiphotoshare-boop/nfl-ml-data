@@ -190,6 +190,17 @@ def main() -> None:
         kickoff = kickoff_utc(game)
         if kickoff is None:
             continue
+        # predict_upcoming publishes the forecast it actually priced. Refresh
+        # only when that value is missing or a few hours old, so the card and
+        # the model never disagree because of two separate fetches.
+        fetched_at = game.get("weather_fetched_at")
+        if game.get("wind") is not None and fetched_at:
+            try:
+                age = now - datetime.fromisoformat(fetched_at)
+            except ValueError:
+                age = None
+            if age is not None and age < timedelta(hours=3):
+                continue
         # Pre-kickoff for the model; allow a short post-kickoff window so live
         # and recently finished cards still show the conditions at kickoff.
         if kickoff < now - timedelta(hours=6) or kickoff > now + timedelta(days=FORECAST_DAYS):

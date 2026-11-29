@@ -206,32 +206,88 @@ def train_match_model(df: pl.DataFrame):
         print("Using random 80/20 split (not enough seasons for time-based split).")
 
     candidates = [
-        ("logistic", LogisticRegression(max_iter=4000, C=0.03)),
-        ("hist_gradient_boosting", HistGradientBoostingClassifier(max_iter=200, random_state=42)),
+        ("logistic", lambda: LogisticRegression(max_iter=4000, C=0.03)),
+        ("hist_gradient_boosting", lambda: HistGradientBoostingClassifier(max_iter=200, random_state=42)),
     ]
 
-    best_name = None
+    # Pick the model class on pooled walk-forward over the most recent seasons,
+    # not on one split. A single season is noisy enough that gradient boosting
+    # can win it by ~0.01 while being 0.09-0.12 worse on the two before it —
+    # and flipping the class swings published probabilities by 15+ points.
+    # Logistic also stays the default unless the challenger wins clearly.
+    CHOICE_MARGIN = 0.002
+    walk_scores: dict[str, float] = {}
+    walk_detail: dict[str, list[tuple[int, float, int]]] = {}
+    eval_seasons = [
+        s
+        for s in sorted(int(x) for x in df["season"].drop_nulls().unique().to_list())[-3:]
+        if df.filter(pl.col("season") == s).height >= 30
+        and df.filter(pl.col("season") < s).height >= 200
+    ]
+    for name, factory in candidates:
+        rows = []
+        for season in eval_seasons:
+            tr = df.filter(pl.col("season") < season)
+            te = df.filter(pl.col("season") == season)
+            Xtr = tr.select(
+                [pl.col(c).cast(pl.Float64, strict=False).fill_null(0.0) for c in feature_cols]
+            ).to_numpy()
+            Xte = te.select(
+                [pl.col(c).cast(pl.Float64, strict=False).fill_null(0.0) for c in feature_cols]
+            ).to_numpy()
+            ytr = tr["home_win"].cast(pl.Int8).to_numpy()
+            yte = te["home_win"].cast(pl.Int8).to_numpy()
+            try:
+                scored = factory().fit(Xtr, ytr)
+                loss = log_loss(yte, scored.predict_proba(Xte)[:, 1])
+            except Exception as exc:  # pragma: no cover
+                print(f"{name} walk-forward {season} failed: {exc}")
+                rows = []
+                break
+            rows.append((season, float(loss), te.height))
+        if rows:
+            walk_detail[name] = rows
+            total = sum(n for _, _, n in rows)
+            walk_scores[name] = sum(l * n for _, l, n in rows) / total
+            detail = " · ".join(f"{s}:{l:.4f}" for s, l, _ in rows)
+            print(f"{name} walk-forward log loss {walk_scores[name]:.4f} ({detail})")
+
+    chosen = "logistic" if "logistic" in walk_scores else None
+    if chosen is None and walk_scores:
+        chosen = min(walk_scores, key=walk_scores.get)
+    elif chosen is not None:
+        challenger = min(
+            (n for n in walk_scores if n != "logistic"), key=walk_scores.get, default=None
+        )
+        if challenger and walk_scores[challenger] < walk_scores["logistic"] - CHOICE_MARGIN:
+            chosen = challenger
+    if chosen is None:
+        chosen = "logistic"
+
+    factory = dict(candidates)[chosen]
     best_model = None
     best_loss = None
-    for name, model in candidates:
-        try:
-            model.fit(X_train, y_train)
-            preds = model.predict_proba(X_test)[:, 1]
-            loss = log_loss(y_test, preds)
-            acc = accuracy_score(y_test, model.predict(X_test))
-            print(f"{name}: accuracy={acc:.3f} log_loss={loss:.3f}")
-            if best_loss is None or loss < best_loss:
-                best_loss = loss
-                best_model = model
-                best_name = name
-        except Exception as exc:  # pragma: no cover
-            print(f"{name} failed: {exc}")
+    best_name = None
+    try:
+        best_model = factory()
+        best_model.fit(X_train, y_train)
+        preds = best_model.predict_proba(X_test)[:, 1]
+        best_loss = log_loss(y_test, preds)
+        acc = accuracy_score(y_test, best_model.predict(X_test))
+        best_name = chosen
+        print(f"{chosen}: accuracy={acc:.3f} log_loss={best_loss:.3f} (holdout)")
+    except Exception as exc:  # pragma: no cover
+        print(f"{chosen} failed: {exc}")
 
     if best_model is None:
         print("No model trained; falling back to heuristic.")
         return None, feature_cols
 
-    print(f"Selected model: {best_name} (log loss {best_loss:.3f})")
+    print(
+        f"Selected model: {best_name} "
+        f"(walk-forward {walk_scores.get(best_name, float('nan')):.4f}, "
+        f"holdout {best_loss:.3f})"
+    )
     os.makedirs("models", exist_ok=True)
     joblib.dump(
         {"model": best_model, "features": feature_cols, "name": best_name, "n_features": len(feature_cols)},

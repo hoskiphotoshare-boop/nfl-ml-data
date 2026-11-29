@@ -22,23 +22,38 @@ def test_kickoff_utc_rejects_bad_date():
     assert kickoff_utc("not-a-date", "13:00") is None
 
 
-def test_merge_weather_keeps_previous_forecast():
+def test_merge_weather_prefers_the_forecast_that_was_priced():
+    from datetime import datetime, timedelta, timezone
+
     from predict_upcoming import merge_weather
 
+    now = datetime.now(timezone.utc)
     previous = {
         "temp": 33.5,
         "wind": 13.8,
         "gust": 40.5,
         "snow": 2.9,
-        "weather_fetched_at": "2026-11-27T05:00:00Z",
+        "weather_fetched_at": (now - timedelta(days=2)).isoformat(),
     }
+
+    # No forecast this run: keep the last published values but flag them.
     merged = merge_weather({"temp": None, "wind": None}, previous)
     assert merged["temp"] == 33.5
     assert merged["gust"] == 40.5
     assert merged["snow"] == 2.9
-    assert merged["weather_fetched_at"] == "2026-11-27T05:00:00Z"
+    assert merged["weather_stale"] is True
 
-    fresh = merge_weather({"temp": 40.0, "wind": 8.0}, previous)
+    # Recent fallback is not flagged stale.
+    recent = merge_weather({}, {**previous, "weather_fetched_at": now.isoformat()})
+    assert recent["weather_stale"] is False
+
+    # A fresh forecast wins outright and is stamped now, so the card shows
+    # exactly the conditions the total model priced.
+    fresh = merge_weather(
+        {}, previous, {"temp": 40.0, "wind": 8.0, "gust": 22.0, "snow": 0.0}
+    )
     assert fresh["temp"] == 40.0
     assert fresh["wind"] == 8.0
-    assert fresh["gust"] == 40.5
+    assert fresh["gust"] == 22.0
+    assert fresh["weather_stale"] is False
+    assert fresh["weather_fetched_at"] != previous["weather_fetched_at"]

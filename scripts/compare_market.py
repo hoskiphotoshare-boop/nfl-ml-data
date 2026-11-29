@@ -206,6 +206,18 @@ def movement_for_event(
     )
 
 
+def home_margin_edge(model_spread, market_spread):
+    """Model minus market home margin, in points.
+
+    ``model_spread`` is a home margin (positive = home favoured). The book's
+    home spread is the opposite sign (negative = home favoured), so it must be
+    negated before subtracting.
+    """
+    if model_spread is None or market_spread is None:
+        return None
+    return float(model_spread) - (-float(market_spread))
+
+
 def movement_for(movement: dict | None, market: str, side: str) -> dict | None:
     """Return the movement and whether it moved against this pick."""
     if not movement:
@@ -377,9 +389,7 @@ def main() -> None:
         if best_ev is not None:
             best_ev_side = "home" if ev_home == best_ev else "away"
 
-        spread_edge = None
-        if game.get("spread") is not None and market_spread is not None:
-            spread_edge = float(market_spread) - float(game["spread"])
+        spread_edge = home_margin_edge(game.get("spread"), market_spread)
 
         total_edge = None
         if game.get("total") is not None and market_total is not None:

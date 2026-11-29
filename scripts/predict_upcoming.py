@@ -11,7 +11,7 @@ import json
 import math
 import os
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from statistics import NormalDist
 from zoneinfo import ZoneInfo
 
@@ -66,17 +66,37 @@ WEATHER_FIELDS = (
 )
 
 
-def merge_weather(row: dict, previous: dict | None) -> dict:
-    """Keep the last fetched forecast when a prediction row is rebuilt."""
+def merge_weather(row: dict, previous: dict | None, fresh: dict | None = None) -> dict:
+    """Publish the forecast this run actually used.
+
+    The model prices the total from a forecast computed in-process. The card
+    used to be refreshed by a separate step, so the two could disagree (or go
+    stale when that step failed). ``fresh`` wins; a fallback to the previous
+    values is flagged when it is old enough to matter.
+    """
+    if fresh:
+        weather = {
+            field: fresh[field]
+            for field in WEATHER_FIELDS
+            if fresh.get(field) is not None
+        }
+        weather["weather_fetched_at"] = datetime.now(timezone.utc).isoformat()
+        weather["weather_stale"] = False
+        return weather
+
     weather = {
         field: previous.get(field)
         for field in WEATHER_FIELDS
         if previous and previous.get(field) is not None
     }
-    if row.get("temp") is not None:
-        weather["temp"] = row["temp"]
-    if row.get("wind") is not None:
-        weather["wind"] = row["wind"]
+    weather["weather_stale"] = True
+    fetched = weather.get("weather_fetched_at")
+    if fetched:
+        try:
+            age = datetime.now(timezone.utc) - datetime.fromisoformat(fetched)
+            weather["weather_stale"] = age > timedelta(hours=12)
+        except ValueError:
+            weather["weather_stale"] = True
     return weather
 
 
@@ -187,14 +207,10 @@ def current_records(schedules: pl.DataFrame, season: int) -> dict[str, dict]:
 
 
 def _derive_status(report_status, practice_status):
-    if report_status is not None and str(report_status).strip() != "":
-        return str(report_status).strip().lower()
-    practice = str(practice_status or "").lower()
-    if "did not participate" in practice:
-        return "out"
-    if "limited participation" in practice:
-        return "questionable"
-    return None
+    """Delegate to the shared resolver so all three paths agree."""
+    from add_match_context import derive_status
+
+    return derive_status(report_status, practice_status)
 
 
 def current_injury_context(season: int, week: int | None = None) -> dict[str, dict]:
@@ -375,7 +391,10 @@ def current_qb_context(season: int, week: int | None = None) -> dict[str, dict]:
         """
         rows = primary.filter(
             (pl.col("team") == team) & (pl.col("qb_id") == qb_id)
-        ).sort("week")
+        )
+        if week is not None:
+            rows = rows.filter(pl.col("week") < week)
+        rows = rows.sort("week")
         if rows.height == 0:
             return 0.0, 0
         epa = rows["passing_epa"].to_list()[-3:]
@@ -446,7 +465,10 @@ def current_qb_context(season: int, week: int | None = None) -> dict[str, dict]:
                 "qb_prior_epa": backup_epa if backup_found else 0.0,
                 "qb_starts": backup_starts if backup_found else 0,
                 "qb_changed": changed,
-                "qb_missing": 1,
+                # Training defines qb_missing as "no quarterback identified"
+                # (qb_id is null), not "the starter is out". When a backup is
+                # found the id is known, so keep it 0 to match train-time data.
+                "qb_missing": 0 if backup_found else 1,
                 "qb_starter_out": 1,
                 "qb_value_lost": float(starter_prior_epa),
             }
@@ -485,8 +507,9 @@ def current_qb_context(season: int, week: int | None = None) -> dict[str, dict]:
         # compute trailing from player rows
         prior_epa, starts = trailing_for(team, qb_id)
 
+        cutoff = week if week is not None else row["week"]
         previous = primary.filter(
-            (pl.col("team") == team) & (pl.col("week") < row["week"])
+            (pl.col("team") == team) & (pl.col("week") < cutoff)
         ).sort("week")
         changed = 0
         if previous.height:
@@ -627,6 +650,7 @@ def main() -> None:
 
     # Batch-fetch forecasts for upcoming games (reuse fetch_weather helpers).
     game_weather: dict[str, dict] = {}
+    game_weather_card: dict[str, dict] = {}
     upcoming_dicts = upcoming.to_dicts()
     _weather_cache: dict = {}
     if _fw is not None:
@@ -661,6 +685,18 @@ def main() -> None:
             game_weather[gid] = _wf.forecast_weather(
                 temp=temp, wind=wind, gust=gust, snow=snow, precip_mm=precip_mm, roof=roof
             )
+            # Same fetch, published for the card, so the displayed conditions
+            # are exactly the ones the total model priced.
+            game_weather_card[gid] = {
+                "temp": temp,
+                "wind": wind,
+                "gust": gust,
+                "snow": snow,
+                "precip_mm": precip_mm,
+                "precip": _fw.hourly_value(hourly, "precipitation_probability", kickoff),
+                "humidity": _fw.hourly_value(hourly, "relative_humidity_2m", kickoff),
+                "weather_code": _fw.hourly_value(hourly, "weather_code", kickoff),
+            }
         except Exception:
             game_weather[gid] = _wf.forecast_weather(roof=rd.get("roof")) if _wf else {}
 
@@ -761,8 +797,19 @@ def main() -> None:
         if week not in qb_contexts:
             qb_contexts[week] = current_qb_context(current_season, week)
         week_qb = qb_contexts[week]
-        stats_cache[home].update(week_qb.get(home, {}))
-        stats_cache[away].update(week_qb.get(away, {}))
+        # A team missing from the context is missing data, not a healthy
+        # starter: default to the "unknown" values the model was trained on
+        # instead of letting build_feature_vector fill zeros.
+        unknown_qb = {
+            "qb_prior_epa": 0.0,
+            "qb_starts": 0,
+            "qb_changed": 1,
+            "qb_missing": 1,
+            "qb_starter_out": 0,
+            "qb_value_lost": 0.0,
+        }
+        stats_cache[home].update(week_qb.get(home, unknown_qb))
+        stats_cache[away].update(week_qb.get(away, unknown_qb))
 
         # These change every week, so set them for both teams on every row.
         home_rest = rest_days(home, row.get("gameday"))
@@ -772,7 +819,9 @@ def main() -> None:
                 "div_game": int(row.get("div_game") or 0),
                 "rest_days": home_rest,
                 "short_week": int(home_rest <= 4),
-                **roster_context.get(home, {}),
+                **roster_context.get(
+                    home, {"roster_qb": 0, "roster_ol": 0, "roster_db": 0, "roster_missing": 1}
+                ),
             }
         )
         stats_cache[away].update(
@@ -780,7 +829,9 @@ def main() -> None:
                 "div_game": int(row.get("div_game") or 0),
                 "rest_days": away_rest,
                 "short_week": int(away_rest <= 4),
-                **roster_context.get(away, {}),
+                **roster_context.get(
+                    away, {"roster_qb": 0, "roster_ol": 0, "roster_db": 0, "roster_missing": 1}
+                ),
             }
         )
 
@@ -928,7 +979,9 @@ def main() -> None:
             except Exception:
                 pass
 
-        weather = merge_weather(row, previous_by_id.get(game_id))
+        weather = merge_weather(
+            row, previous_by_id.get(game_id), game_weather_card.get(str(game_id))
+        )
         prediction_rows.append(
             {
                 "game_id": row.get("game_id"),

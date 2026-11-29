@@ -54,8 +54,8 @@ jobs:
           git config user.email "actions@github.com"
           git add predictions/ features/ models/ reports/ market/ 2>/dev/null || true
           git commit -m "chore: daily inference refresh" || true
-          git pull --rebase origin main || true
-          git push origin main || true
+          git pull --rebase origin main
+          git push origin main
 
       - name: Prepare static site
         run: python scripts/prepare_site.py

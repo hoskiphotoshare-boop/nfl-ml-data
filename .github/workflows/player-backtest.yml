@@ -32,5 +32,5 @@ jobs:
           git config user.email "actions@github.com"
           git add predictions/players_week.json predictions/meta.json features/ models/ reports/player_backtest.json reports/model_health.json reports/model_explanations.json 2>/dev/null || true
           git commit -m "chore: update player model backtest" || true
-          git pull --rebase origin main || true
-          git push origin main || true
+          git pull --rebase origin main
+          git push origin main

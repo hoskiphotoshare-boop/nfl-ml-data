@@ -193,6 +193,8 @@ def main() -> None:
                 "snow",
                 "weather_code",
                 "humidity",
+                "weather_fetched_at",
+                "weather_stale",
             )
             if game.get(key) is not None
         }
@@ -200,6 +202,9 @@ def main() -> None:
             "game_id": game_id,
             "season": season,
             "week": week,
+            "roof": game.get("roof"),
+            "gameday": game.get("gameday"),
+            "gametime": game.get("gametime"),
             "weather": weather,
             **sides,
         }

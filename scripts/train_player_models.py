@@ -348,20 +348,49 @@ def predict_latest(
     except Exception:
         upcoming_ctx = {}
 
-    # Latest opponent-position rating, used for the upcoming matchup rather
-    # than the player's previous opponent.
+    # Opponent-position rating entering the *next* game. Training stores
+    # opp_def_rating as the mean over the prior four games entering each game
+    # (shift applied), so using `.last()` here re-used the rating entering the
+    # opponent's most recent game — one week stale. Recompute the same rolling
+    # mean including the last completed game instead.
     rating_map: dict[tuple[str, str], float] = {}
-    if {"opponent_team", "pos_group", "opp_def_rating"}.issubset(set(df.columns)):
-        ratings = (
-            df.filter(pl.col("opp_def_rating").is_not_null())
-            .sort(["season", "week"])
+    if {"opponent_team", "pos_group", "fantasy_points"}.issubset(set(df.columns)):
+        allowed = (
+            df.filter(pl.col("fantasy_points").is_not_null())
+            .group_by(["season", "week", "opponent_team", "pos_group"])
+            .agg(pl.col("fantasy_points").mean().alias("pts_allowed"))
+            .sort(["opponent_team", "pos_group", "season", "week"])
+        )
+        allowed = allowed.with_columns(
+            pl.col("pts_allowed")
+            .rolling_mean(window_size=4, min_samples=1)
+            .over(["opponent_team", "pos_group"])
+            .alias("next_rating")
+        )
+        means = allowed.group_by("pos_group").agg(
+            pl.col("pts_allowed").mean().alias("_mean")
+        )
+        allowed = (
+            allowed.join(means, on="pos_group", how="left")
+            .with_columns(pl.col("next_rating").fill_null(pl.col("_mean")))
+        )
+        latest_rating = (
+            allowed.sort(["season", "week"])
             .group_by(["opponent_team", "pos_group"])
-            .agg(pl.col("opp_def_rating").last())
+            .agg(pl.col("next_rating").last())
         )
         rating_map = {
-            (row["opponent_team"], row["pos_group"]): float(row["opp_def_rating"])
-            for row in ratings.iter_rows(named=True)
+            (row["opponent_team"], row["pos_group"]): float(row["next_rating"])
+            for row in latest_rating.iter_rows(named=True)
+            if row["next_rating"] is not None
         }
+        pos_mean = {
+            row["pos_group"]: float(row["_mean"])
+            for row in means.iter_rows(named=True)
+            if row["_mean"] is not None
+        }
+    else:
+        pos_mean = {}
 
     intervals = {}
     path = "models/player_intervals.json"
@@ -429,14 +458,13 @@ def predict_latest(
                 elif c == "rest_days":
                     values.append(float(ctx.get("rest_days", 7.0)))
                 elif c == "opp_def_rating":
-                    values.append(
-                        float(
-                            rating_map.get(
-                                (ctx.get("opponent"), stats.get("pos_group")), 0.0
-                            )
-                            or 0.0
-                        )
-                    )
+                    group_key = stats.get("pos_group")
+                    rating = rating_map.get((ctx.get("opponent"), group_key))
+                    if rating is None:
+                        # 0.0 would mean "opponent allows no points"; fall back
+                        # to the position-group average instead.
+                        rating = pos_mean.get(group_key, 0.0)
+                    values.append(float(rating))
                 elif c == "div_game":
                     values.append(float(ctx.get("div_game", 0.0)))
                 else:
@@ -559,20 +587,25 @@ def apply_injury_adjustments(records: list[dict]) -> list[dict]:
         inj = inj.filter(
             (pl.col("season") == latest_season) & (pl.col("week") == latest_week)
         )
-        status_col = next((c for c in inj.columns if "status" in c.lower()), None)
         id_col = next(
             (c for c in ["gsis_id", "player_id", "full_name", "player_name"] if c in inj.columns),
             None,
         )
-        if status_col is None or id_col is None:
+        if id_col is None:
             return records
 
+        from add_match_context import derive_status
+
+        # Resolve availability from the report *and* practice participation: a
+        # null report_status (most late-week rows) must not read as healthy.
         status_map = {}
         for row in inj.iter_rows(named=True):
             pid = row.get(id_col)
             if pid is None:
                 continue
-            status_map[pid] = str(row.get(status_col) or "").lower()
+            status = derive_status(row.get("report_status"), row.get("practice_status"))
+            if status:
+                status_map[pid] = status
 
         multipliers = {
             "out": 0.0,
@@ -588,6 +621,9 @@ def apply_injury_adjustments(records: list[dict]) -> list[dict]:
             "projected_fantasy_points",
             "projected_pass_yards",
             "projected_pass_tds",
+            "projected_rush_yards",
+            "projected_rush_tds",
+            "projected_interceptions",
             "floor_fantasy_points",
             "ceiling_fantasy_points",
         ]
@@ -650,6 +686,9 @@ def apply_depth_chart_adjustments(records: list[dict]) -> list[dict]:
             "projected_fantasy_points",
             "projected_pass_yards",
             "projected_pass_tds",
+            "projected_rush_yards",
+            "projected_rush_tds",
+            "projected_interceptions",
             "floor_fantasy_points",
             "ceiling_fantasy_points",
         ]

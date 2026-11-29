@@ -17,6 +17,7 @@ import json
 import shutil
 import subprocess
 import sys
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -50,6 +51,20 @@ def main() -> None:
             "frontend/data/predictions/meta.json is stale: "
             f"{mirror_meta.get('generated_at')} != {source_meta.get('generated_at')}"
         )
+
+    # A mirror can match the source and still be ancient if the inference step
+    # was skipped. Refuse to publish a board built more than a day ago.
+    generated = source_meta.get("generated_at")
+    if generated:
+        try:
+            age = datetime.now(timezone.utc) - datetime.fromisoformat(generated)
+        except ValueError:
+            age = None
+        if age is not None and age > timedelta(hours=24):
+            raise SystemExit(
+                f"predictions/meta.json is {age.total_seconds() / 3600:.1f}h old; "
+                "run scripts/predict_upcoming.py before deploying"
+            )
 
     players = json.loads(
         (FRONTEND / "data" / "predictions" / "players_week.json").read_text()

@@ -189,6 +189,7 @@ def main() -> None:
             print(f"Wrote features/match_features.parquet ({match_features.height} rows)")
         except Exception as exc:  # pragma: no cover – defensive
             print(f"Could not build match features: {exc}")
+            raise
 
     player_stats = load_table("player_stats_latest")
     if player_stats is None:
@@ -232,6 +233,7 @@ def main() -> None:
             print(f"Wrote features/player_features.parquet ({player_features.height} rows)")
         except Exception as exc:  # pragma: no cover
             print(f"Could not build player features: {exc}")
+            raise
 
     print("Feature build complete.")
     print("WARNING: match context (QB/injury/records) is added by scripts/add_match_context.py; "

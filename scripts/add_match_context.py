@@ -92,6 +92,24 @@ ROSTERS = ["data/rosters_weekly_history.parquet", "data/rosters_weekly_latest.pa
 
 INJURY_PATHS = ["data/injuries_history.parquet", "data/injuries_latest.parquet"]
 STATUS_WEIGHTS = {"out": 4.0, "doubtful": 2.5, "questionable": 1.2, "probable": 0.5}
+
+
+def derive_status(report_status, practice_status) -> str | None:
+    """Resolve a player's availability from the report, falling back to practice.
+
+    Most late-week rows carry a null ``report_status`` (week 12 of 2026: 198 of
+    353) while ``practice_status`` is populated. Treating null as healthy was
+    what let an injured starting QB keep a full projection.
+    """
+    if report_status is not None and str(report_status).strip() != "":
+        return str(report_status).strip().lower()
+    practice = str(practice_status or "").strip().lower()
+    if "did not participate" in practice:
+        return "out"
+    if "limited participation" in practice:
+        return "questionable"
+    return None
+
 POSITION_WEIGHTS = {
     "QB": 4.0,
     "T": 2.5,
@@ -181,7 +199,10 @@ def add_record_features(df: pl.DataFrame) -> pl.DataFrame:
             on="week",
             by=["season", f"{side}_team"],
             strategy="backward",
-            allow_exact_matches=False,
+            # Exact matches must be allowed: the week-w team row already holds
+            # pre-game records through week w-1. Excluding it makes every game
+            # train on records through w-2 and forces week 1 to nulls.
+            allow_exact_matches=True,
         )
 
     out = out.with_columns(
