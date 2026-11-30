@@ -54,33 +54,44 @@ def main() -> None:
 
     weeks = sorted({g.get("week") for g in games if g.get("week") is not None})
     current_week = weeks[0] if weeks else None
-    slate = [g for g in games if g.get("week") == current_week]
 
+    # Each player is projected for his team's *next* unplayed game, not just
+    # the earliest remaining week. On a Monday night 15 of 16 games are final;
+    # restricting to the earliest week left 233 of 250 players with no
+    # opponent at all. Sorting by week and taking the first hit per team keeps
+    # the board useful through the week boundary while tonight's game still
+    # resolves to its own week.
     by_team: dict[str, dict] = {}
-    for g in slate:
+    for g in sorted(
+        games,
+        key=lambda game: (
+            game.get("week") or 99,
+            str(game.get("gameday") or ""),
+            str(game.get("gametime") or ""),
+        ),
+    ):
         home, away = g.get("home_team"), g.get("away_team")
         if not home or not away:
             continue
-        by_team[home] = {
-            "opponent": away,
-            "home_away": "home",
-            "matchup": f"vs {away}",
+        common = {
             "game_id": g.get("game_id"),
+            "week": g.get("week"),
             "gameday": g.get("gameday"),
             "gametime": g.get("gametime"),
             "stadium": g.get("stadium"),
-            "home_win_prob": g.get("home_win_prob"),
         }
-        by_team[away] = {
-            "opponent": home,
-            "home_away": "away",
-            "matchup": f"@ {home}",
-            "game_id": g.get("game_id"),
-            "gameday": g.get("gameday"),
-            "gametime": g.get("gametime"),
-            "stadium": g.get("stadium"),
-            "home_win_prob": g.get("home_win_prob"),
-        }
+        for team, opponent, home_away in (
+            (home, away, "home"),
+            (away, home, "away"),
+        ):
+            if team in by_team:
+                continue
+            by_team[team] = {
+                **common,
+                "opponent": opponent,
+                "home_away": home_away,
+                "matchup": f"vs {opponent}" if home_away == "home" else f"@ {opponent}",
+            }
 
     enriched = 0
     for p in players:
@@ -93,10 +104,19 @@ def main() -> None:
         p["opponent"] = info["opponent"]
         p["matchup"] = info["matchup"]
         p["home_away"] = info["home_away"]
+        p["week"] = info["week"]
         p["game_id"] = info["game_id"]
         p["gameday"] = info["gameday"]
         p["gametime"] = info["gametime"]
         enriched += 1
+
+    # The board is labelled with the week most players are projected for.
+    counts: dict[int, int] = {}
+    for p in players:
+        week = p.get("week")
+        if week is not None and p.get("game_id"):
+            counts[week] = counts.get(week, 0) + 1
+    board_week = max(counts, key=counts.get) if counts else current_week
 
     with open("predictions/players_week.json", "w", encoding="utf-8") as f:
         json.dump(players, f, indent=2)
@@ -107,7 +127,8 @@ def main() -> None:
                 "generated_at": datetime.now(timezone.utc).isoformat(),
                 "games": len(games),
                 "season": games[0].get("season"),
-                "week": current_week,
+                "week": board_week,
+                "player_weeks": counts,
                 "players": len(players),
             },
             f,
@@ -116,7 +137,7 @@ def main() -> None:
 
     print(
         f"Added matchups to {enriched}/{len(players)} players "
-        f"(week {current_week})"
+        f"(board week {board_week}; weeks {sorted(counts)})"
     )
 
 

@@ -2,8 +2,9 @@
 """Build per-game QB and injury context for the Games cards.
 
 Reads the current player projections and the latest weekly injury report and
-writes reports/game_context.json. Only the current week has projections, so
-future-week cards simply have no context block.
+writes reports/game_context.json. A projection points at the player's team's
+next unplayed game, which near a week boundary can be the following week, so
+context is built per referenced game week.
 
 Output: reports/game_context.json
 """
@@ -147,7 +148,17 @@ def main() -> None:
         weeks = [game.get("week") for game in upcoming if game.get("week") is not None]
         week = min(weeks) if weeks else 0
 
-    injuries = injury_rows(season, week)
+    # A player can be projected for a different week than the board label: on a
+    # Monday night most teams' next game is the following week. Build context
+    # for every game a projection actually points at, using that game's week
+    # for the injury report.
+    referenced = {
+        str(player.get("game_id"))
+        for player in players
+        if player.get("game_id")
+    }
+    injury_cache: dict[int, dict] = {}
+
     by_id = {
         str(player.get("player_id")): player
         for player in players
@@ -155,11 +166,13 @@ def main() -> None:
     }
     games = {}
     for game in upcoming:
-        if int(game.get("week") or 0) != week:
-            continue
         game_id = game.get("game_id")
-        if not game_id:
+        if not game_id or str(game_id) not in referenced:
             continue
+        game_week = int(game.get("week") or week or 0)
+        if game_week not in injury_cache:
+            injury_cache[game_week] = injury_rows(season, game_week)
+        injuries = injury_cache[game_week]
         home, away = game.get("home_team"), game.get("away_team")
         sides = {}
         for side, team in (("home", home), ("away", away)):
@@ -201,7 +214,7 @@ def main() -> None:
         games[str(game_id)] = {
             "game_id": game_id,
             "season": season,
-            "week": week,
+            "week": game_week,
             "roof": game.get("roof"),
             "gameday": game.get("gameday"),
             "gametime": game.get("gametime"),
@@ -213,8 +226,12 @@ def main() -> None:
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "season": season,
         "week": week,
+        "weeks": sorted(injury_cache),
         "games": games,
-        "note": "Current-week player projections and the latest weekly injury report; future weeks have no context.",
+        "note": (
+            "Player projections and the latest weekly injury report for every "
+            "game a projection points at."
+        ),
     }
     os.makedirs("reports", exist_ok=True)
     with open(OUT, "w", encoding="utf-8") as handle:
