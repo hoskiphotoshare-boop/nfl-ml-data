@@ -451,19 +451,32 @@ def write_player_predictions() -> None:
     if df.height == 0:
         return
 
+    # This is a cold-start fallback, not the real player model. Never replace a
+    # board produced by train_player_models.py: that board carries game_id,
+    # depth/injury/roster filters and quantile ranges, and this one carries
+    # none of them. (Before the guard, every full retrain briefly replaced the
+    # real board with this heuristic.)
+    out_path = "predictions/players_week.json"
+    if os.path.exists(out_path):
+        try:
+            with open(out_path, encoding="utf-8") as f:
+                existing = json.load(f)
+            if isinstance(existing, list) and existing and existing[0].get("game_id"):
+                print(f"Keeping existing {out_path} (player model board)")
+                return
+        except Exception:
+            pass
+
     id_col = "gsis_id" if "gsis_id" in df.columns else ("player_id" if "player_id" in df.columns else "player_name")
 
-    # Weighted recent form: the current season counts double vs prior seasons.
+    # Restrict to the current season so a fallback board cannot resurrect a
+    # retired player from an old season (Tom Brady's 2022 Buccaneers line).
     max_season = int(df["season"].max()) if "season" in df.columns else None
     if max_season is not None:
-        df = df.with_columns(
-            pl.when(pl.col("season") == max_season)
-            .then(2.0)
-            .otherwise(1.0)
-            .alias("_weight")
-        )
-    else:
-        df = df.with_columns(pl.lit(1.0).alias("_weight"))
+        df = df.filter(pl.col("season") == max_season)
+    if df.height == 0:
+        return
+    df = df.with_columns(pl.lit(1.0).alias("_weight"))
 
     def wmean(col: str):
         return (

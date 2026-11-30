@@ -15,7 +15,7 @@ import polars as pl
 
 PLAYERS = "features/player_features.parquet"
 SCHEDULES = "data/schedules.parquet"
-ROSTERS = ["data/rosters_weekly_history.parquet", "data/rosters_weekly_latest.parquet"]
+ROSTERS = ["data/rosters_weekly_latest.parquet", "data/rosters_weekly_history.parquet"]
 
 
 def weather_table() -> pl.DataFrame | None:

@@ -65,6 +65,60 @@ def load_player_features() -> pl.DataFrame:
     return pl.read_parquet(path)
 
 
+def upcoming_week() -> tuple[int | None, int | None]:
+    """Season and week of the next unplayed game.
+
+    Used to bound player rows and roster snapshots to the games that are
+    actually being predicted. ``None`` means "unknown", and callers fall back
+    to the previous unfiltered behaviour rather than emptying the board.
+    """
+    try:
+        schedules = pl.read_parquet("data/schedules.parquet")
+    except Exception:
+        return None, None
+    if "season" not in schedules.columns:
+        return None, None
+
+    season = int(schedules["season"].max())
+    scoped = schedules.filter(pl.col("season") == season)
+    if "week" not in scoped.columns:
+        return season, None
+    if {"home_score", "away_score"}.issubset(set(scoped.columns)):
+        unplayed = scoped.filter(
+            pl.col("home_score").is_null() | pl.col("away_score").is_null()
+        )
+        if unplayed.height:
+            return season, int(unplayed["week"].min())
+    return season, int(scoped["week"].max())
+
+
+def latest_per_player(
+    df: pl.DataFrame,
+    id_col: str,
+    season: int | None,
+    keep_ids: set[str] | None = None,
+) -> pl.DataFrame:
+    """One row per player, restricted to players active in ``season``.
+
+    Taking the last row across all history kept retired players on the board
+    forever: Tom Brady's 2022 Buccaneers line was projected as a live 2026
+    game, and 39 of 250 published players had no appearance in the current
+    season. Rolling features still use full history; only the row that becomes
+    a projection is filtered.
+
+    ``keep_ids`` carries players who are on a current-season roster but have
+    not appeared yet (returning from injury, newly signed), so they are not
+    dropped along with the retired.
+    """
+    latest = df.sort(["season", "week"]).group_by(id_col).agg(pl.all().last())
+    if season is not None and "season" in latest.columns:
+        current = pl.col("season") >= season
+        if keep_ids and id_col in {"player_id", "gsis_id"}:
+            current = current | pl.col(id_col).is_in(sorted(keep_ids))
+        latest = latest.filter(current)
+    return latest
+
+
 def add_position_group(df: pl.DataFrame) -> pl.DataFrame:
     expr = pl.lit("OTHER")
     for group, positions in POSITION_GROUPS.items():
@@ -291,11 +345,12 @@ def predict_latest(
     quantiles: dict | None = None,
     offsets: dict | None = None,
 ) -> list[dict]:
+    season, _ = upcoming_week()
     upcoming_ctx: dict[str, dict] = {}
     try:
         schedules = pl.read_parquet("data/schedules.parquet")
         if {"season", "home_team", "away_team", "div_game"}.issubset(set(schedules.columns)):
-            current = schedules["season"].max()
+            current = season if season is not None else schedules["season"].max()
             team_dates: dict[str, list[datetime]] = {}
             for scheduled in schedules.filter(pl.col("season") == current).iter_rows(
                 named=True
@@ -400,12 +455,13 @@ def predict_latest(
                 intervals = json.load(f)
         except Exception:
             intervals = {}
-    # Latest row per player.
-    latest = (
-        df.sort(["season", "week"])
-        .group_by(id_col)
-        .agg(pl.all().last())
-    )
+    # Latest row per player, limited to players who have appeared this season
+    # (or are on a current roster but have not played yet).
+    snapshot = roster_snapshot() or {}
+    active_ids = {
+        gsis_id for gsis_id, row in snapshot.items() if row.get("status") == "ACT"
+    }
+    latest = latest_per_player(df, id_col, season, keep_ids=active_ids)
 
     recent_cols = [
         "fantasy_points",
@@ -440,14 +496,19 @@ def predict_latest(
     records = []
     feature_vectors: dict[str, dict] = {}
     for row in latest.iter_rows(named=True):
-        pos = row.get("position") or ""
+        stats = row
+        roster_row = snapshot.get(stats.get(id_col)) or {}
+        # The roster is authoritative for the upcoming game: a player who has
+        # not appeared this season (so his last stats row is from a prior
+        # season, possibly another team) must be placed on his current team.
+        team = roster_row.get("team") or stats.get("team") or ""
+        pos = roster_row.get("position") or stats.get("position") or ""
         group = next((g for g, ps in POSITION_GROUPS.items() if pos in ps), None)
         if group is None:
             continue
 
         model = models.get(group)
-        stats = row
-        ctx = upcoming_ctx.get(stats.get("team"), {})
+        ctx = upcoming_ctx.get(team, {})
         values = None
         if model is not None:
             cols = feature_cols(df)
@@ -516,7 +577,7 @@ def predict_latest(
             {
                 "player_id": stats.get(id_col),
                 "name": stats.get("player_name") or stats.get("player_display_name") or stats.get(id_col),
-                "team": stats.get("team") or "",
+                "team": team,
                 "position": pos,
                 "projected_targets": round(float(stats.get("roll_targets") or 0.0), 1),
                 "projected_receptions": round(float(stats.get("roll_receptions") or 0.0), 1),
@@ -709,36 +770,66 @@ def apply_depth_chart_adjustments(records: list[dict]) -> list[dict]:
     return records
 
 
-def apply_roster_status(records: list[dict]) -> list[dict]:
+def roster_snapshot() -> dict[str, dict] | None:
+    """Latest roster row per player for the season/week being predicted.
+
+    Returns ``None`` when no usable snapshot exists, so callers can fall back
+    to the unfiltered behaviour instead of emptying the board.
+    """
+    # Prefer the freshest weekly snapshot; the history file is the fallback
+    # for repos where only one file exists (it is also updated, but later).
     path = None
-    for candidate in ["data/rosters_weekly_history.parquet", "data/rosters_weekly_latest.parquet"]:
+    for candidate in [
+        "data/rosters_weekly_latest.parquet",
+        "data/rosters_weekly_history.parquet",
+    ]:
         if os.path.exists(candidate):
             path = candidate
             break
     if path is None:
-        return records
+        return None
     try:
         rosters = pl.read_parquet(path)
         required = {"season", "week", "gsis_id", "status"}
         if not required.issubset(set(rosters.columns)):
-            return records
-        latest = (
-            rosters.sort(["season", "week"])
-            .group_by("gsis_id", maintain_order=True)
-            .agg(pl.all().last())
+            return None
+
+        # Scope to the season/week being predicted. A whole-history `.last()`
+        # picked a retired player's final 2022 status ("ACT") and resurrected
+        # him on the current board.
+        season, week = upcoming_week()
+        if season is None:
+            return None
+        rosters = rosters.filter(pl.col("season") == season)
+        if week is not None:
+            rosters = rosters.filter(pl.col("week") <= week)
+        if rosters.height == 0:
+            return None
+
+        latest = rosters.sort(["season", "week"]).group_by("gsis_id").agg(
+            pl.all().last()
         )
-        status = {row["gsis_id"]: row["status"] for row in latest.iter_rows(named=True)}
-        available = {"ACT"}
-        kept = []
-        for record in records:
-            state = status.get(record.get("player_id"))
-            record["roster_status"] = state
-            if state is not None and state not in available:
-                continue
-            kept.append(record)
-        return kept
-    except Exception:
+        return {row["gsis_id"]: row for row in latest.iter_rows(named=True)}
+    except Exception as exc:
+        print(f"Roster snapshot unavailable ({path}): {exc}")
+        return None
+
+
+def apply_roster_status(records: list[dict]) -> list[dict]:
+    snapshot = roster_snapshot()
+    if snapshot is None:
         return records
+    available = {"ACT"}
+    kept = []
+    for record in records:
+        row = snapshot.get(record.get("player_id")) or {}
+        state = row.get("status")
+        record["roster_status"] = state
+        # No current-season row means no current roster spot.
+        if state not in available:
+            continue
+        kept.append(record)
+    return kept
 
 
 def predict_only() -> None:
