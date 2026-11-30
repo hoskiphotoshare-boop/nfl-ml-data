@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29T20:34:59.585912+00:00",
+  "generated_at": "2026-11-30T00:54:03.780247+00:00",
   "match_backtest": {
     "accuracy": 0.6633281972265023,
     "log_loss": 0.6251109143324759,
@@ -15,66 +15,69 @@
     "n": 1298
   },
   "market": {
-    "games": 6,
-    "outliers": 0,
-    "outlier_games": [],
-    "mean_abs_edge": 0.0404,
-    "max_abs_edge": 0.1077,
+    "games": 16,
+    "outliers": 2,
+    "outlier_games": [
+      "2026_13_WAS_TEN",
+      "2026_13_BUF_NE"
+    ],
+    "mean_abs_edge": 0.0537,
+    "max_abs_edge": 0.1592,
     "blend_conflicts": 0
   },
   "futures": {
-    "mean_abs_edge": 0.009,
-    "max_abs_edge": 0.0452,
+    "mean_abs_edge": 0.0102,
+    "max_abs_edge": 0.0667,
     "teams_matched": 32
   },
   "calls": {
-    "graded": 4,
-    "open": 24,
-    "wins": 2,
-    "losses": 2,
+    "graded": 12,
+    "open": 16,
+    "wins": 4,
+    "losses": 8,
     "pushes": 0,
-    "win_rate": 0.5,
-    "roi": 0.165,
-    "profit": 0.66,
-    "mean_edge_delta": -0.0053,
+    "win_rate": 0.3333,
+    "roi": -0.2917,
+    "profit": -3.5,
+    "mean_edge_delta": -0.0242,
     "by_market": {
       "spread": {
-        "n": 1,
+        "n": 2,
         "wins": 0,
-        "losses": 1,
+        "losses": 2,
         "pushes": 0,
-        "profit": -1.0,
+        "profit": -2.0,
         "roi": -1.0,
         "win_rate": 0.0
       },
       "total": {
-        "n": 2,
-        "wins": 1,
-        "losses": 1,
+        "n": 6,
+        "wins": 3,
+        "losses": 3,
         "pushes": 0,
-        "profit": -0.14,
-        "roi": -0.07,
+        "profit": -0.3,
+        "roi": -0.05,
         "win_rate": 0.5
       },
       "ml": {
-        "n": 1,
+        "n": 4,
         "wins": 1,
-        "losses": 0,
+        "losses": 3,
         "pushes": 0,
-        "profit": 1.8,
-        "roi": 1.8,
-        "win_rate": 1.0
+        "profit": -1.2,
+        "roi": -0.3,
+        "win_rate": 0.25
       }
     },
     "by_edge": {
       "10%+": {
-        "n": 3,
-        "wins": 2,
-        "losses": 1,
+        "n": 11,
+        "wins": 4,
+        "losses": 7,
         "pushes": 0,
-        "profit": 1.66,
-        "roi": 0.5533,
-        "win_rate": 0.6667
+        "profit": -2.5,
+        "roi": -0.2273,
+        "win_rate": 0.3636
       },
       "5\u201310%": {
         "n": 1,
@@ -136,8 +139,8 @@
     "active": 250
   },
   "weather": {
-    "games_with_forecast": 32,
-    "games": 104
+    "games_with_forecast": 26,
+    "games": 95
   },
   "injuries": {
     "seasons": [
@@ -152,11 +155,11 @@
     "rows": 27398
   },
   "odds": {
-    "fetched_at": "2026-11-29T20:18:48.969913+00:00",
-    "events": 6,
+    "fetched_at": "2026-11-30T00:53:21.199721+00:00",
+    "events": 16,
     "credits": 3,
-    "requests_used": 62,
-    "requests_remaining": 438
+    "requests_used": 65,
+    "requests_remaining": 435
   },
   "futures_api": {
     "fetched_at": "2026-11-29T13:08:19.370297+00:00",
@@ -166,13 +169,13 @@
     "requests_remaining": 444
   },
   "line_movement": {
-    "snapshots": 14,
+    "snapshots": 15,
     "games": 30,
     "summary": {
       "games_with_movement": 30,
-      "mean_abs_spread_move": 0.933,
+      "mean_abs_spread_move": 1.158,
       "max_abs_spread_move": 4.0,
-      "mean_abs_total_move": 0.958,
+      "mean_abs_total_move": 1.192,
       "max_abs_total_move": 4.5
     }
   },
