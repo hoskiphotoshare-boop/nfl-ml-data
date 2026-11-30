@@ -257,11 +257,25 @@ def main() -> None:
     games = load_json("predictions/upcoming_games.json", [])
     meta = load_json("predictions/meta.json", {})
     if not playoffs:
-        print("No playoff predictions found; skipping team pages.")
-        return
+        raise SystemExit(
+            "No playoff predictions found; refusing to leave stale team pages deployed."
+        )
+    valid = {team.get("team") for team in playoffs if team.get("team") in TEAMS}
+    if len(valid) != len(TEAMS):
+        missing = sorted(set(TEAMS) - valid)
+        raise SystemExit(
+            f"playoffs.json has {len(valid)}/32 valid teams (missing {missing}); "
+            "refusing to generate placeholder team pages."
+        )
 
     out_dir = "frontend/teams"
     os.makedirs(out_dir, exist_ok=True)
+    # Prune first: placeholder pages from cold-start data ("Team A.html") would
+    # otherwise stay in the deploy forever because this script only overwrites
+    # files it regenerates.
+    for name in os.listdir(out_dir):
+        if name.endswith(".html"):
+            os.remove(os.path.join(out_dir, name))
     updated, lastmod = updated_info(meta)
 
     ordered = sorted(playoffs, key=lambda t: (t.get("super_bowl_prob") or 0), reverse=True)

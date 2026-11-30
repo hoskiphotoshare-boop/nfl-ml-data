@@ -355,7 +355,13 @@ def score_explanations() -> dict | None:
     return output
 
 
-def latest_player_rows(data: pl.DataFrame, id_col: str) -> pl.DataFrame:
+def latest_player_rows(data: pl.DataFrame, id_col: str, season: int | None = None) -> pl.DataFrame:
+    # Whole-history ``keep="last"`` resurfaces players who retired years ago
+    # (his final 2022 row wins). Restrict to the season being explained.
+    if "season" in data.columns and data.height:
+        if season is None:
+            season = int(data["season"].max())
+        data = data.filter(pl.col("season") == season)
     return data.sort(["season", "week"]).unique(subset=[id_col], keep="last")
 
 

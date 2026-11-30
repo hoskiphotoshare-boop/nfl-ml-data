@@ -1020,6 +1020,15 @@ def main() -> None:
     os.makedirs("predictions", exist_ok=True)
     with open("predictions/upcoming_games.json", "w", encoding="utf-8") as f:
         json.dump(prediction_rows, f, indent=2)
+
+    # Current-slate fallback. The frontend and compare_market fall back to
+    # games_week.json when upcoming_games.json cannot be read; keeping it as the
+    # earliest unplayed week means the fallback is never a stale completed slate.
+    if prediction_rows:
+        slate_week = min(int(row["week"]) for row in prediction_rows if row.get("week") is not None)
+        slate = [row for row in prediction_rows if row.get("week") == slate_week]
+        with open("predictions/games_week.json", "w", encoding="utf-8") as f:
+            json.dump(slate, f, indent=2)
     os.makedirs("models", exist_ok=True)
     _total_features = None
     if score_bundle:

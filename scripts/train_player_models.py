@@ -22,6 +22,32 @@ import polars as pl
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 
+try:
+    from zoneinfo import ZoneInfo
+except Exception:  # pragma: no cover
+    ZoneInfo = None
+
+_ET = ZoneInfo("America/New_York") if ZoneInfo is not None else None
+
+
+def _kickoff_utc(gameday, gametime) -> datetime | None:
+    """Schedule gameday/gametime (ET) as an aware UTC timestamp."""
+    try:
+        day = datetime.strptime(str(gameday)[:10], "%Y-%m-%d")
+    except Exception:
+        return None
+    hour = minute = 0
+    if gametime:
+        try:
+            parts = str(gametime).strip().split(":")
+            hour, minute = int(parts[0]), int(parts[1])
+        except Exception:
+            hour = minute = 0
+    if _ET is None:
+        return day.replace(hour=hour, minute=minute, tzinfo=timezone.utc)
+    return day.replace(hour=hour, minute=minute, tzinfo=_ET).astimezone(timezone.utc)
+
+
 WINDOW = 4
 POSITION_GROUPS = {
     "QB": ["QB"],
@@ -371,12 +397,20 @@ def predict_latest(
                 (pl.col("season") == current)
                 & (pl.col("home_score").is_null() | pl.col("away_score").is_null())
             ).sort(["week", "gameday"] if "gameday" in schedules.columns else ["week"])
+            now = datetime.now(timezone.utc)
             for game in unplayed.iter_rows(named=True):
                 day = game.get("gameday")
                 try:
                     game_day = datetime.fromisoformat(str(day)[:10]) if day else None
                 except ValueError:
                     game_day = None
+                # A game can be unscored for hours after it ends (or, mid-slate,
+                # days later because the score feed lags). Without this guard
+                # every team's "next game" was a completed week-12 game, so
+                # week-13 projections priced the wrong opponent and venue.
+                kickoff = _kickoff_utc(day, game.get("gametime"))
+                if kickoff is not None and kickoff <= now:
+                    continue
                 for team, opponent, is_home in (
                     (game["home_team"], game["away_team"], 1),
                     (game["away_team"], game["home_team"], 0),
@@ -398,10 +432,14 @@ def predict_latest(
                         "is_home": is_home,
                         "rest_days": rest,
                         "div_game": int(game.get("div_game") or 0),
+                        "week": int(game.get("week") or 0),
                         "gameday": str(day) if day else None,
                     }
-    except Exception:
-        upcoming_ctx = {}
+    except Exception as exc:
+        # Missing/broken schedules used to leave an empty context, which
+        # silently priced every player with a neutral opponent and venue.
+        print(f"Upcoming game context unavailable: {exc}")
+        raise
 
     # Opponent-position rating entering the *next* game. Training stores
     # opp_def_rating as the mean over the prior four games entering each game
@@ -579,6 +617,9 @@ def predict_latest(
                 "name": stats.get("player_name") or stats.get("player_display_name") or stats.get(id_col),
                 "team": team,
                 "position": pos,
+                "season": season,
+                "week": ctx.get("week"),
+                "opponent": ctx.get("opponent"),
                 "projected_targets": round(float(stats.get("roll_targets") or 0.0), 1),
                 "projected_receptions": round(float(stats.get("roll_receptions") or 0.0), 1),
                 "projected_yards": round(float(stats.get("roll_yards") or 0.0), 1),
@@ -643,11 +684,10 @@ def apply_injury_adjustments(records: list[dict]) -> list[dict]:
         required = {"season", "week"}
         if not required.issubset(set(inj.columns)):
             return records
-        latest_season = inj["season"].max()
-        latest_week = inj.filter(pl.col("season") == latest_season)["week"].max()
-        inj = inj.filter(
-            (pl.col("season") == latest_season) & (pl.col("week") == latest_week)
-        )
+        season, _ = upcoming_week()
+        if season is None:
+            season = inj["season"].max()
+        inj = inj.filter(pl.col("season") == season)
         id_col = next(
             (c for c in ["gsis_id", "player_id", "full_name", "player_name"] if c in inj.columns),
             None,
@@ -657,16 +697,20 @@ def apply_injury_adjustments(records: list[dict]) -> list[dict]:
 
         from add_match_context import derive_status
 
-        # Resolve availability from the report *and* practice participation: a
-        # null report_status (most late-week rows) must not read as healthy.
+        # Key by (week, player). The report for the week a player is actually
+        # projected for is the only valid one: on Monday of week 12 the board
+        # already points most teams at week 13, and applying the week-12 report
+        # there both dropped players already ruled out last week and discounted
+        # others who are healthy for the upcoming game.
         status_map = {}
         for row in inj.iter_rows(named=True):
             pid = row.get(id_col)
-            if pid is None:
+            week = row.get("week")
+            if pid is None or week is None:
                 continue
             status = derive_status(row.get("report_status"), row.get("practice_status"))
             if status:
-                status_map[pid] = status
+                status_map[(int(week), pid)] = status
 
         multipliers = {
             "out": 0.0,
@@ -689,7 +733,12 @@ def apply_injury_adjustments(records: list[dict]) -> list[dict]:
             "ceiling_fantasy_points",
         ]
         for record in records:
-            status = status_map.get(record.get("player_id"))
+            week = record.get("week")
+            if week is None:
+                continue
+            # No report yet for this game week: leave the projection intact
+            # rather than reusing an older week's injury status.
+            status = status_map.get((int(week), record.get("player_id")))
             if not status:
                 continue
             mult = multipliers.get(status, 1.0)
@@ -730,13 +779,22 @@ def apply_depth_chart_adjustments(records: list[dict]) -> list[dict]:
             return records
 
         latest = dc.filter(pl.col("dt") == dc["dt"].max())
-        rank_map = {}
+        # Depth charts list a player at several slots (returner, guard/tackle,
+        # etc.). Iterating rows and letting the last one win made the multiplier
+        # depend on parquet row order; a WR5 who also returns punts could inherit
+        # his special-teams rank 1 and keep full volume. Restrict to the base
+        # offensive formation and take his best offensive rank.
+        if "pos_grp" in latest.columns:
+            offense = latest.filter(pl.col("pos_grp") == "3WR 1TE")
+            if offense.height:
+                latest = offense
+        rank_map: dict[str, int] = {}
         for row in latest.iter_rows(named=True):
             pid = row.get("gsis_id")
             rank = row.get("pos_rank")
             if pid is None or rank is None:
                 continue
-            rank_map[pid] = int(rank)
+            rank_map[pid] = min(rank_map.get(pid, int(rank)), int(rank))
 
         multipliers = {1: 1.0, 2: 0.7, 3: 0.4}
         stat_keys = [

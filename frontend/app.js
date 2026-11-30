@@ -1793,17 +1793,17 @@ function renderOddsFreshness() {
 function renderModelFreshness() {
   const meta = state.meta || {};
   const stamps = [
-    ['#games-updated', 'Predictions updated', meta.games ?? state.games.length, 'games'],
-    ['#players-freshness', 'Projections updated', meta.players ?? state.players.length, 'players'],
+    ['#games-updated', 'Predictions updated', meta.games ?? state.games.length, 'games', meta.week],
+    ['#players-freshness', 'Projections updated', meta.players ?? state.players.length, 'players', meta.player_week ?? meta.week],
   ];
-  stamps.forEach(([selector, label, count, unit]) => {
+  stamps.forEach(([selector, label, count, unit, weekValue]) => {
     const node = $(selector);
     if (!node) return;
     if (!meta.generated_at) {
       node.textContent = '';
       return;
     }
-    const week = meta.week ? ` · Week ${meta.week}` : '';
+    const week = weekValue ? ` · Week ${weekValue}` : '';
     node.textContent = `${label} ${relativeTime(meta.generated_at)}${week} · ${count} ${unit}`;
     node.title = new Date(meta.generated_at).toLocaleString();
   });
@@ -2092,7 +2092,7 @@ function renderPlayers() {
         ? ' Green ✓ = final stat met the projection.'
         : '';
     sub.textContent = state.players.length
-      ? `Projected fantasy points and stat lines${state.meta?.week ? ` for week ${state.meta.week}` : ''}.${gameNote} ${historyNote}${liveNote}${gradeNote}`
+      ? `Projected fantasy points and stat lines${state.meta?.player_week || state.meta?.week ? ` for week ${state.meta.player_week || state.meta.week}` : ''}.${gameNote} ${historyNote}${liveNote}${gradeNote}`
       : 'Projected fantasy points and stat lines for this week’s matchups.';
   }
 

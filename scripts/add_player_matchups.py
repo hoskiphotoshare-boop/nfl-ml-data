@@ -121,13 +121,21 @@ def main() -> None:
     with open("predictions/players_week.json", "w", encoding="utf-8") as f:
         json.dump(players, f, indent=2)
 
+    # meta.week stays the game week written by predict_upcoming (the earliest
+    # unplayed slate, e.g. 12 on Monday night); the player board can point at
+    # the following week for teams whose game is already final.
+    existing_meta = load("predictions/meta.json", {}) or {}
+    game_week = existing_meta.get("week")
+    if game_week is None:
+        game_week = current_week
     with open("predictions/meta.json", "w", encoding="utf-8") as f:
         json.dump(
             {
                 "generated_at": datetime.now(timezone.utc).isoformat(),
                 "games": len(games),
-                "season": games[0].get("season"),
-                "week": board_week,
+                "season": existing_meta.get("season") or games[0].get("season"),
+                "week": game_week,
+                "player_week": board_week,
                 "player_weeks": counts,
                 "players": len(players),
             },
@@ -137,7 +145,7 @@ def main() -> None:
 
     print(
         f"Added matchups to {enriched}/{len(players)} players "
-        f"(board week {board_week}; weeks {sorted(counts)})"
+        f"(games week {game_week}; player week {board_week}; weeks {sorted(counts)})"
     )
 
 

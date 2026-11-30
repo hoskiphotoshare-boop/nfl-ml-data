@@ -6,6 +6,10 @@ on:
 permissions:
   contents: write
 
+concurrency:
+  group: ingest-and-train
+  cancel-in-progress: false
+
 jobs:
   player:
     runs-on: ubuntu-latest

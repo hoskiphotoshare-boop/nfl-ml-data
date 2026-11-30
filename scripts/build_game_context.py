@@ -69,8 +69,11 @@ def injury_rows(season: int, week: int) -> dict[str, list[dict]]:
     )
     if frame.height == 0:
         return {}
-    # One row per player, latest first.
-    frame = frame.sort("date_modified", nulls_last=True).group_by(
+    # One row per player, latest first. Ascending sort with nulls_last=False
+    # keeps dated rows last, so the subsequent `.last()` prefers a row with a
+    # timestamp over one with a null date_modified (the opposite order could
+    # publish a stale status).
+    frame = frame.sort("date_modified", nulls_last=False).group_by(
         ["gsis_id"], maintain_order=True
     ).agg(pl.all().last())
     by_team: dict[str, list[dict]] = {}

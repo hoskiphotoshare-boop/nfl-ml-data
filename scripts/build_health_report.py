@@ -87,7 +87,7 @@ def main() -> None:
             sigma = {}
 
     injuries = {"seasons": [], "latest_week": None}
-    for path in ("data/injuries_history.parquet", "data/injuries_latest.parquet"):
+    for path in ("data/injuries_latest.parquet", "data/injuries_history.parquet"):
         if not os.path.exists(path):
             continue
         try:
@@ -137,6 +137,7 @@ def main() -> None:
         "calls": {
             "graded": calls.get("graded"),
             "open": calls.get("open"),
+            "void": calls.get("void"),
             "wins": calls.get("wins"),
             "losses": calls.get("losses"),
             "pushes": calls.get("pushes"),

@@ -72,12 +72,23 @@ def match_numbers() -> dict:
     }
 
 
-def player_numbers() -> dict:
+def evaluation_season() -> int | None:
+    """Season the scorecard is evaluating, from the live metadata."""
+    meta = load("predictions/meta.json", {})
+    try:
+        return int(meta.get("season"))
+    except (TypeError, ValueError):
+        return None
+
+
+def player_numbers(season: int | None = None) -> dict:
     if not os.path.exists(PLAYER):
         return {}
     df = pl.read_parquet(PLAYER).filter(pl.col("fantasy_points").is_not_null())
     if df.height == 0:
         return {}
+    if season is None:
+        season = int(df["season"].max())
     df = df.sort(["player_id", "season", "week"]).with_columns(
         pl.col("fantasy_points")
         .shift(1)
@@ -85,9 +96,9 @@ def player_numbers() -> dict:
         .over("player_id")
         .alias("persistence")
     )
-    test = df.filter((pl.col("season") == 2026) & pl.col("persistence").is_not_null())
-    train = df.filter(pl.col("season") < 2026)
-    out = {}
+    test = df.filter((pl.col("season") == season) & pl.col("persistence").is_not_null())
+    train = df.filter(pl.col("season") < season)
+    out = {"season": season}
     for group, positions in GROUPS.items():
         tr = train.filter(pl.col("position").is_in(positions))
         te = test.filter(pl.col("position").is_in(positions))
@@ -103,7 +114,7 @@ def player_numbers() -> dict:
     return out
 
 
-def score_numbers() -> dict:
+def score_numbers(season: int | None = None) -> dict:
     if not (os.path.exists(SCORE_BUNDLE) and os.path.exists(MATCH)):
         return {}
     try:
@@ -114,14 +125,16 @@ def score_numbers() -> dict:
             & pl.col("away_score").is_not_null()
             & (pl.col("season") >= 2022)
         )
+        if season is None:
+            season = int(frame["season"].max())
         X = np.nan_to_num(
             frame.select(features).to_numpy().astype(float), nan=0.0
         )
         total = (frame["home_score"] + frame["away_score"]).to_numpy()
         margin = (frame["home_score"] - frame["away_score"]).to_numpy()
         seasons = frame["season"].to_numpy()
-        train = seasons < 2026
-        test = seasons == 2026
+        train = seasons < season
+        test = seasons == season
         if train.sum() < 100 or test.sum() < 20:
             return {}
         model_total = HistGradientBoostingRegressor(
@@ -131,6 +144,8 @@ def score_numbers() -> dict:
             max_iter=300, learning_rate=0.05, max_depth=3, random_state=42
         ).fit(X[train], margin[train])
         return {
+            "season": season,
+            "test_rows": int(test.sum()),
             "total_mae": float(mean_absolute_error(model_total.predict(X[test]), total[test])),
             "margin_mae": float(mean_absolute_error(model_margin.predict(X[test]), margin[test])),
             "total_naive": float(np.abs(total[test] - total[train].mean()).mean()),
@@ -141,9 +156,11 @@ def score_numbers() -> dict:
 
 
 def main() -> None:
+    team_season = evaluation_season()
     match = match_numbers()
-    players = player_numbers()
-    scores = score_numbers()
+    players = player_numbers(team_season)
+    scores = score_numbers(team_season)
+    label_season = scores.get("season") or players.get("season") or team_season or ""
     per_position = load("reports/player_backtest.json", {})
     playoff = (load("reports/playoff_backtest.json", {}) or {}).get("pooled") or {}
     futures = (load("reports/futures_comparison.json", {}) or {}).get("summary") or {}
@@ -176,7 +193,7 @@ def main() -> None:
             {
                 "model": "Margin",
                 "grade": "C+",
-                "primary": f"2026 MAE {num(scores.get('margin_mae')):.2f} pts",
+                "primary": f"{label_season} MAE {num(scores.get('margin_mae')):.2f} pts",
                 "baseline": f"Train mean {num(scores.get('margin_naive')):.2f}",
                 "note": "Modest skill; the displayed spread is derived from win probability.",
             }
@@ -185,7 +202,7 @@ def main() -> None:
             {
                 "model": "Total",
                 "grade": "C",
-                "primary": f"2026 MAE {num(scores.get('total_mae')):.2f} pts",
+                "primary": f"{label_season} MAE {num(scores.get('total_mae')):.2f} pts",
                 "baseline": f"Train mean {num(scores.get('total_naive')):.2f}",
                 "note": "Small edge over a constant; still shares the match feature set.",
             }
@@ -206,7 +223,7 @@ def main() -> None:
             {
                 "model": f"Player · {group}",
                 "grade": grade,
-                "primary": f"2026 MAE {num(model.get('mae')):.2f} (n={int(num(base.get('rows')))})",
+                "primary": f"{label_season} MAE {num(model.get('mae')):.2f} (n={int(num(base.get('rows')))})",
                 "baseline": f"Persistence {num(base.get('persistence')):.2f} · position mean {num(base.get('position_mean')):.2f}",
                 "note": note,
             }
@@ -253,7 +270,7 @@ def main() -> None:
     caveats = [
         "No historical closing odds, so market log loss and CLV are unmeasured.",
         f"Market board: mean |edge| {num(market.get('mean_abs_edge')) * 100:.1f} pp, {int(num(market.get('outliers')))} games at 20+ pp — signal or overconfidence is unknown.",
-        "2026 is 162 games; pooled 2022–26 (1,298) is the more reliable sample.",
+        f"{label_season} is a partial-season sample; the pooled multi-season figure is the more reliable one.",
         "The call ledger is 0 graded and CLV is 0 until odds move before kickoff.",
         "Kicker projections and SB futures are the weakest outputs; total is close to a constant.",
     ]

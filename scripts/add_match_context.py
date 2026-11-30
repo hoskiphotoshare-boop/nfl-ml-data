@@ -88,7 +88,11 @@ ADDED_COLUMNS = [
     "away_roster_missing",
 ]
 
-ROSTERS = ["data/rosters_weekly_history.parquet", "data/rosters_weekly_latest.parquet"]
+# Prefer the freshest weekly snapshot. The history file is a fallback for repos
+# that only ship one file; reading it first meant live roster counts came from a
+# days-old snapshot (week 12 of 2026: 129 status differences and 20 of 32 teams
+# with different active/QB counts, e.g. PIT 4 QBs vs the correct 2).
+ROSTERS = ["data/rosters_weekly_latest.parquet", "data/rosters_weekly_history.parquet"]
 
 INJURY_PATHS = ["data/injuries_history.parquet", "data/injuries_latest.parquet"]
 STATUS_WEIGHTS = {"out": 4.0, "doubtful": 2.5, "questionable": 1.2, "probable": 0.5}

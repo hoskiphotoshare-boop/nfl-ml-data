@@ -107,6 +107,15 @@ def guard_allows_fetch() -> bool:
     return True
 
 
+def current_slate() -> str | None:
+    """Season-week label of the slate currently being predicted."""
+    meta = read_json("predictions/meta.json", {})
+    season, week = meta.get("season"), meta.get("week")
+    if season is None or week is None:
+        return None
+    return f"{season}-{week}"
+
+
 def recent_cache() -> bool:
     """Return True when a recent odds snapshot exists and force-fetch is off."""
     if os.environ.get("FORCE_ODDS_FETCH") == "1":
@@ -120,6 +129,14 @@ def recent_cache() -> bool:
     except Exception:
         return False
     if age_hours < CACHE_HOURS:
+        slate = current_slate()
+        cached_slate = meta.get("slate")
+        if slate and cached_slate and slate != cached_slate:
+            print(
+                f"Odds cache is for slate {cached_slate}, current slate {slate}; "
+                "fetching instead of reusing it."
+            )
+            return False
         print(
             f"Odds cache is {age_hours * 60:.0f}m old (< {CACHE_HOURS * 60:g}m); "
             "skipping Odds API call."
@@ -343,6 +360,7 @@ def main() -> None:
         json.dump(
             {
                 "fetched_at": now.isoformat(),
+                "slate": current_slate(),
                 "events": len(events),
                 "credits": CREDIT_COST,
                 "requests_used": int(used) if str(used).isdigit() else used,

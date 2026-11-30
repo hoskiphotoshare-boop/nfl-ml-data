@@ -27,9 +27,25 @@ FRONTEND = ROOT / "frontend"
 def mirror(source: Path, target: Path) -> int:
     target.mkdir(parents=True, exist_ok=True)
     files = sorted(source.glob("*.json"))
+    keep = {path.name for path in files}
+    # Prune first: a report/prediction deleted upstream would otherwise stay
+    # deployed forever because a plain copy never removes orphans.
+    for stale in target.glob("*.json"):
+        if stale.name not in keep:
+            stale.unlink()
     for path in files:
         shutil.copy2(path, target / path.name)
     return len(files)
+
+
+def _timestamp(payload: dict) -> datetime | None:
+    raw = payload.get("generated_at") or payload.get("odds_fetched_at")
+    if not raw:
+        return None
+    try:
+        return datetime.fromisoformat(str(raw).replace("Z", "+00:00"))
+    except ValueError:
+        return None
 
 
 def main() -> None:
@@ -75,6 +91,50 @@ def main() -> None:
             "players_week.json has no game_id values; run "
             "scripts/add_player_matchups.py before deploying"
         )
+
+    # Every published player must belong to the season being served. A
+    # regression like the retired-player board (2022 rows under a 2026 stamp)
+    # would otherwise pass every other check.
+    meta_season = source_meta.get("season")
+    wrong_season = [
+        player.get("name")
+        for player in players
+        if meta_season is not None
+        and player.get("season") is not None
+        and player.get("season") != meta_season
+    ]
+    if wrong_season:
+        raise SystemExit(
+            f"players_week.json has {len(wrong_season)} players outside season "
+            f"{meta_season} (e.g. {wrong_season[:5]}); rerun train_player_models.py"
+        )
+
+    # Artifact stamp check. Steps are allowed to be best-effort so one optional
+    # report cannot fail the whole run, but silently deploying yesterday's copy
+    # is not acceptable: each published report must have been rebuilt alongside
+    # the predictions it describes.
+    built = _timestamp(source_meta)
+    if built is not None:
+        tolerance = timedelta(hours=3)
+        required = {
+            "game_context.json": FRONTEND / "data" / "reports" / "game_context.json",
+            "model_explanations.json": FRONTEND / "data" / "reports" / "model_explanations.json",
+            "model_health.json": FRONTEND / "data" / "reports" / "model_health.json",
+            "model_scorecard.json": FRONTEND / "data" / "reports" / "model_scorecard.json",
+        }
+        stale = {}
+        for name, path in required.items():
+            if not path.exists():
+                stale[name] = "missing"
+                continue
+            stamp = _timestamp(json.loads(path.read_text()))
+            if stamp is None or stamp < built - tolerance:
+                stale[name] = None if stamp is None else stamp.isoformat()
+        if stale:
+            raise SystemExit(
+                "published reports are older than predictions/meta.json "
+                f"({source_meta.get('generated_at')}): {stale}"
+            )
 
     context_path = FRONTEND / "data" / "reports" / "game_context.json"
     if not context_path.exists():

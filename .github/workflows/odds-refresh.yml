@@ -61,7 +61,7 @@ jobs:
           python scripts/adjust_player_weather.py
           python scripts/add_player_matchups.py
           python scripts/fetch_weather.py || true
-          python scripts/build_game_context.py || true
+          python scripts/build_game_context.py
           python scripts/explain_models.py || true
           python scripts/simulate_playoffs.py || true
 
@@ -84,7 +84,11 @@ jobs:
       - name: Check for new odds
         id: changes
         run: |
-          if [ -n "$(git status --porcelain market reports predictions features models)" ]; then
+          # Gate the refresh on the market snapshot, not on the worktree: the
+          # inference steps rewrite predictions every run, so `git status` was
+          # always dirty and a skipped/failed odds fetch still deployed a fresh
+          # board priced against stale lines.
+          if [ -n "$(git status --porcelain market)" ]; then
             echo "changed=true" >> "$GITHUB_OUTPUT"
           else
             echo "changed=false" >> "$GITHUB_OUTPUT"

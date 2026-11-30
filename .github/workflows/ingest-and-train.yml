@@ -72,7 +72,7 @@ jobs:
       - run: python scripts/adjust_player_weather.py
       - run: python scripts/add_player_matchups.py
       - run: python scripts/fetch_weather.py || true
-      - run: python scripts/build_game_context.py || true
+      - run: python scripts/build_game_context.py
       - run: python scripts/explain_models.py || true
 
       # Fetch current NFL odds from The Odds API (secret only available here).

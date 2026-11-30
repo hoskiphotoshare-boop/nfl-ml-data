@@ -37,11 +37,11 @@ def test_scorecard_survives_null_report_fields(tmp_path, monkeypatch):
             "games": None,
         },
     )
-    monkeypatch.setattr(scorecard, "player_numbers", lambda: {})
+    monkeypatch.setattr(scorecard, "player_numbers", lambda *_: {})
     monkeypatch.setattr(
         scorecard,
         "score_numbers",
-        lambda: {
+        lambda *_: {
             "total_mae": None,
             "margin_mae": None,
             "total_naive": None,

@@ -437,9 +437,16 @@ def write_games_predictions(df: pl.DataFrame, model, feature_cols) -> None:
             }
         )
 
-    with open("predictions/games_week.json", "w", encoding="utf-8") as f:
+    # Cold-start fallback only. predict_upcoming.py owns this file for live use;
+    # this trainer runs first and can otherwise leave the board on last week's
+    # completed slate (week 12 games already final while the site says week 12).
+    path = "predictions/games_week.json"
+    if os.path.exists(path):
+        print(f"Keeping existing {path} (upcoming slate)")
+        return
+    with open(path, "w", encoding="utf-8") as f:
         json.dump(records, f, indent=2)
-    print(f"Wrote predictions/games_week.json ({len(records)} games)")
+    print(f"Wrote predictions/games_week.json ({len(records)} games, cold start)")
 
 
 def write_player_predictions() -> None:

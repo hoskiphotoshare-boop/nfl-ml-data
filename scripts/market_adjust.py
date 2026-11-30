@@ -104,6 +104,22 @@ def apply_market_adjustment(predictions, now):
 
     odds_meta = load_json("market/odds_meta.json") or {}
     source_ts = odds_meta.get("fetched_at")
+    max_age = float(os.environ.get("MAX_ODDS_AGE_HOURS", "72"))
+    odds_age = None
+    if source_ts:
+        try:
+            odds_age = (
+                now - datetime.fromisoformat(str(source_ts).replace("Z", "+00:00"))
+            ).total_seconds() / 3600
+        except Exception:
+            odds_age = None
+    if odds_age is None or odds_age > max_age:
+        print(
+            "Market adjustment skipped: odds snapshot "
+            f"{'has no timestamp' if odds_age is None else f'is {odds_age:.1f}h old'} "
+            f"(limit {max_age:g}h); publishing pure model values."
+        )
+        return predictions
 
     for game in predictions:
         if not isinstance(game, dict):
