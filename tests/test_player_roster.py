@@ -176,3 +176,23 @@ def test_injury_adjustment_uses_the_week_each_player_is_projected_for(
 def test_kickoff_utc_converts_eastern_schedule_time():
     kickoff = tpm._kickoff_utc("2026-11-30", "20:15")
     assert kickoff.isoformat() == "2026-12-01T01:15:00+00:00"
+
+
+def test_inference_rolling_includes_the_most_recent_game():
+    """The next-game features must not skip the player's last completed game."""
+    df = pl.DataFrame(
+        {
+            "player_id": ["p"] * 5,
+            "season": [2026] * 5,
+            "week": [1, 2, 3, 4, 5],
+            "fantasy_points": [0.0, 0.0, 0.0, 16.8, 10.0],
+        }
+    )
+    # The stored week-5 row is pre-game: it averages weeks 1-4.
+    rolling, _ = tpm.build_rolling(df)
+    assert rolling.filter(pl.col("week") == 5)["roll_fantasy_points"][0] == pytest.approx(4.2)
+
+    infer = tpm.inference_rolling(df, "player_id")["p"]
+    # The next game averages weeks 2-5, so the 16.8-point game counts.
+    assert infer["roll_fantasy_points"] == pytest.approx(6.7)
+    assert infer["_last_fantasy_points"] == pytest.approx(10.0)

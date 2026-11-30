@@ -271,6 +271,41 @@ def build_rolling(df: pl.DataFrame) -> tuple[pl.DataFrame, str]:
     return out, id_col
 
 
+def inference_rolling(df: pl.DataFrame, id_col: str) -> dict[str, dict]:
+    """Rolling features for the next game, including the last completed one.
+
+    ``build_rolling`` shifts each row by one game because a row's features must
+    not see its own result. The newest row therefore excludes the most recent
+    game, which is exactly the game the next projection should learn from.
+    """
+    infer_stats = (
+        df.sort(["season", "week"])
+        .group_by(id_col)
+        .agg(
+            [
+                pl.col(c)
+                .cast(pl.Float64, strict=False)
+                .fill_null(0.0)
+                .tail(WINDOW)
+                .mean()
+                .alias(f"roll_{c}")
+                for c in ROLL_COLS
+                if c in df.columns
+            ]
+            + [
+                pl.col(c)
+                .cast(pl.Float64, strict=False)
+                .fill_null(0.0)
+                .last()
+                .alias(f"_last_{c}")
+                for c in TREND_COLS
+                if c in df.columns
+            ]
+        )
+    )
+    return {row[id_col]: row for row in infer_stats.iter_rows(named=True)}
+
+
 def feature_cols(df: pl.DataFrame) -> list[str]:
     cols = [c for c in df.columns if c.startswith("roll_")]
     cols += [c for c in df.columns if c.startswith("trend_")]
@@ -501,6 +536,12 @@ def predict_latest(
     }
     latest = latest_per_player(df, id_col, season, keep_ids=active_ids)
 
+    # Training builds each row's roll_* from the games *before* that row, so the
+    # newest row's stored features still exclude the most recent completed game.
+    # The next game's features must include it (a QB who threw for 300 yards in
+    # his last start was being priced as if that game never happened).
+    infer_map = inference_rolling(df, id_col)
+
     recent_cols = [
         "fantasy_points",
         "targets",
@@ -547,6 +588,7 @@ def predict_latest(
 
         model = models.get(group)
         ctx = upcoming_ctx.get(team, {})
+        infer = infer_map.get(stats.get(id_col)) or {}
         values = None
         if model is not None:
             cols = feature_cols(df)
@@ -566,6 +608,16 @@ def predict_latest(
                     values.append(float(rating))
                 elif c == "div_game":
                     values.append(float(ctx.get("div_game", 0.0)))
+                elif c.startswith("roll_"):
+                    values.append(float(infer.get(c) or 0.0))
+                elif c.startswith("trend_"):
+                    base = c[len("trend_"):]
+                    values.append(
+                        float(
+                            (infer.get(f"_last_{base}") or 0.0)
+                            - (infer.get(f"roll_{base}") or 0.0)
+                        )
+                    )
                 else:
                     values.append(float(stats.get(c) or 0.0))
             fantasy = float(model.predict([values])[0])
@@ -573,7 +625,7 @@ def predict_latest(
                 c: float(v) for c, v in zip(cols, values)
             }
         else:
-            fantasy = float(stats.get("roll_fantasy_points") or 0.0)
+            fantasy = float(infer.get("roll_fantasy_points") or 0.0)
 
         interval = intervals.get(group, {})
         residual_floor = max(0.0, fantasy + float(interval.get("q10", 0.0)))
@@ -620,37 +672,37 @@ def predict_latest(
                 "season": season,
                 "week": ctx.get("week"),
                 "opponent": ctx.get("opponent"),
-                "projected_targets": round(float(stats.get("roll_targets") or 0.0), 1),
-                "projected_receptions": round(float(stats.get("roll_receptions") or 0.0), 1),
-                "projected_yards": round(float(stats.get("roll_yards") or 0.0), 1),
-                "projected_tds": round(float(stats.get("roll_touchdowns") or 0.0), 2),
+                "projected_targets": round(float(infer.get("roll_targets") or 0.0), 1),
+                "projected_receptions": round(float(infer.get("roll_receptions") or 0.0), 1),
+                "projected_yards": round(float(infer.get("roll_yards") or 0.0), 1),
+                "projected_tds": round(float(infer.get("roll_touchdowns") or 0.0), 2),
                 "projected_fantasy_points": round(fantasy, 1),
                 "floor_fantasy_points": round(floor, 1),
                 "ceiling_fantasy_points": round(ceiling, 1),
-                "projected_pass_yards": round(float(stats.get("roll_passing_yards") or 0.0), 1)
+                "projected_pass_yards": round(float(infer.get("roll_passing_yards") or 0.0), 1)
                 if pos == "QB"
                 else None,
-                "projected_pass_tds": round(float(stats.get("roll_passing_tds") or 0.0), 2)
+                "projected_pass_tds": round(float(infer.get("roll_passing_tds") or 0.0), 2)
                 if pos == "QB"
                 else None,
                 "projected_interceptions": round(
-                    float(stats.get("roll_passing_interceptions") or 0.0), 2
+                    float(infer.get("roll_passing_interceptions") or 0.0), 2
                 )
                 if pos == "QB"
                 else None,
-                "projected_rush_yards": round(float(stats.get("roll_rushing_yards") or 0.0), 1)
+                "projected_rush_yards": round(float(infer.get("roll_rushing_yards") or 0.0), 1)
                 if pos == "QB"
                 else None,
-                "projected_rush_tds": round(float(stats.get("roll_rushing_tds") or 0.0), 2)
+                "projected_rush_tds": round(float(infer.get("roll_rushing_tds") or 0.0), 2)
                 if pos == "QB"
                 else None,
-                "projected_fg": round(float(stats.get("roll_fg_made") or 0.0), 1)
+                "projected_fg": round(float(infer.get("roll_fg_made") or 0.0), 1)
                 if pos == "K"
                 else None,
-                "projected_fg_att": round(float(stats.get("roll_fg_att") or 0.0), 1)
+                "projected_fg_att": round(float(infer.get("roll_fg_att") or 0.0), 1)
                 if pos == "K"
                 else None,
-                "projected_xp": round(float(stats.get("roll_pat_made") or 0.0), 1)
+                "projected_xp": round(float(infer.get("roll_pat_made") or 0.0), 1)
                 if pos == "K"
                 else None,
                 "recent_fantasy_points": recent_stats.get("fantasy_points", []),
