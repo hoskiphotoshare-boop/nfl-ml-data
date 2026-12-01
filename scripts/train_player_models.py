@@ -399,12 +399,26 @@ def train_group(df: pl.DataFrame, group: str, positions: list[str]):
     return model, metrics, quantiles
 
 
+def trained_feature_names() -> list[str] | None:
+    """Feature order the saved models were trained with."""
+    path = "models/player_features.json"
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            features = json.load(f).get("features")
+        return list(features) if features else None
+    except Exception:
+        return None
+
+
 def predict_latest(
     df: pl.DataFrame,
     models: dict,
     id_col: str,
     quantiles: dict | None = None,
     offsets: dict | None = None,
+    feature_names: list[str] | None = None,
 ) -> list[dict]:
     season, _ = upcoming_week()
     upcoming_ctx: dict[str, dict] = {}
@@ -591,7 +605,7 @@ def predict_latest(
         infer = infer_map.get(stats.get(id_col)) or {}
         values = None
         if model is not None:
-            cols = feature_cols(df)
+            cols = list(feature_names) if feature_names else feature_cols(df)
             values = []
             for c in cols:
                 if c == "is_home":
@@ -957,6 +971,18 @@ def predict_only() -> None:
     df = enrich_defense_rating(df)
     rolling, id_col = build_rolling(df)
     models = joblib.load("models/player_models.joblib")
+    feature_names = trained_feature_names()
+    if feature_names:
+        missing = [c for c in feature_names if c not in rolling.columns]
+        if missing:
+            # A partial nflverse download (e.g. one stats release arrives
+            # truncated) silently produced a narrower feature table. Refuse to
+            # publish projections built from the wrong inputs.
+            raise SystemExit(
+                f"player feature table is missing {len(missing)} trained columns "
+                f"({missing[:6]}); refusing to publish degraded projections. "
+                "Check scripts/download_data.py output."
+            )
     quantiles = {}
     if os.path.exists("models/player_quantiles.joblib"):
         try:
@@ -972,7 +998,9 @@ def predict_only() -> None:
         except Exception:
             offsets = {}
 
-    records = predict_latest(rolling, models, id_col, quantiles, offsets)
+    records = predict_latest(
+        rolling, models, id_col, quantiles, offsets, feature_names
+    )
     records = apply_depth_chart_adjustments(records)
     records = apply_injury_adjustments(records)
     records = apply_roster_status(records)
@@ -1008,8 +1036,9 @@ def main() -> None:
     os.makedirs("models", exist_ok=True)
     joblib.dump(models, "models/player_models.joblib")
     joblib.dump(quantiles, "models/player_quantiles.joblib")
+    feature_names = feature_cols(rolling)
     with open("models/player_features.json", "w", encoding="utf-8") as f:
-        json.dump({"features": feature_cols(rolling)}, f, indent=2)
+        json.dump({"features": feature_names}, f, indent=2)
 
     os.makedirs("reports", exist_ok=True)
     with open("reports/player_backtest.json", "w", encoding="utf-8") as f:
@@ -1028,7 +1057,9 @@ def main() -> None:
     with open("models/player_offsets.json", "w", encoding="utf-8") as f:
         json.dump(offsets, f, indent=2)
 
-    records = predict_latest(rolling, models, id_col, quantiles, offsets)
+    records = predict_latest(
+        rolling, models, id_col, quantiles, offsets, feature_names
+    )
     records = apply_depth_chart_adjustments(records)
     records = apply_injury_adjustments(records)
     records = apply_roster_status(records)

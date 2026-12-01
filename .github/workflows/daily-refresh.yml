@@ -28,7 +28,7 @@ jobs:
       # Refresh current data and context, but keep the trained model weights.
       # Feature/context steps must succeed: a silent failure publishes stale
       # numbers (this is how the QB-availability bug went unnoticed).
-      - run: python scripts/download_data.py || true
+      - run: python scripts/download_data.py
       - run: python scripts/build_features.py
       - run: python scripts/add_match_context.py
       - run: python scripts/add_player_context.py

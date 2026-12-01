@@ -37,7 +37,7 @@ jobs:
 
       # Attempt to fetch real data. If the APIs are unreachable,
       # the script exits 0 so the workflow can still build predictions.
-      - run: python scripts/download_data.py || true
+      - run: python scripts/download_data.py
 
       - name: Wait for the latest NFL week
         run: |
