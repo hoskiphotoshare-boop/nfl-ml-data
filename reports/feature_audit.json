@@ -1,77 +1,77 @@
 {
-  "generated_at": "2026-11-26T22:25:19.272423+00:00",
+  "generated_at": "2026-12-01T11:10:26.669256+00:00",
   "method": "logistic C=0.03 train 2022-2025, permutation importance on 2026",
   "baseline_2026": {
-    "log_loss": 0.6135,
-    "accuracy": 0.681,
-    "auc": 0.7266,
-    "n": 163
+    "log_loss": 0.6197,
+    "accuracy": 0.6517,
+    "auc": 0.7211,
+    "n": 178
   },
   "features": {
     "blend_diff_diff": {
-      "mean_delta_log_loss": 0.05052,
-      "std": 0.0142,
-      "coef": 0.0522
+      "mean_delta_log_loss": 0.059,
+      "std": 0.01435,
+      "coef": 0.0616
     },
     "home_blend_diff": {
-      "mean_delta_log_loss": 0.01229,
-      "std": 0.00513,
-      "coef": 0.0226
+      "mean_delta_log_loss": 0.01585,
+      "std": 0.00434,
+      "coef": 0.0257
     },
     "home_qb_starts": {
-      "mean_delta_log_loss": 0.01056,
-      "std": 0.00586,
-      "coef": 0.068
-    },
-    "away_qb_starts": {
-      "mean_delta_log_loss": 0.00964,
-      "std": 0.00384,
-      "coef": -0.0556
-    },
-    "away_prior_games": {
-      "mean_delta_log_loss": 0.00554,
-      "std": 0.0047,
-      "coef": 0.0467
+      "mean_delta_log_loss": 0.01137,
+      "std": 0.00801,
+      "coef": 0.0662
     },
     "home_prior_games": {
-      "mean_delta_log_loss": 0.0045,
-      "std": 0.00396,
-      "coef": -0.0458
-    },
-    "home_passing_epa": {
-      "mean_delta_log_loss": 0.00283,
-      "std": 0.00339,
-      "coef": 0.0243
+      "mean_delta_log_loss": 0.00475,
+      "std": 0.00414,
+      "coef": -0.0449
     },
     "home_inj_impact": {
-      "mean_delta_log_loss": 0.00232,
-      "std": 0.00256,
-      "coef": -0.0057
+      "mean_delta_log_loss": 0.00365,
+      "std": 0.00298,
+      "coef": -0.0052
+    },
+    "away_qb_starts": {
+      "mean_delta_log_loss": 0.00357,
+      "std": 0.00482,
+      "coef": -0.0549
+    },
+    "away_prior_games": {
+      "mean_delta_log_loss": 0.00327,
+      "std": 0.00493,
+      "coef": 0.0437
+    },
+    "home_passing_epa": {
+      "mean_delta_log_loss": 0.00163,
+      "std": 0.00094,
+      "coef": 0.0181
     },
     "away_passing_epa": {
-      "mean_delta_log_loss": 0.00185,
-      "std": 0.0024,
-      "coef": -0.0295
-    },
-    "away_blend_diff": {
-      "mean_delta_log_loss": 0.00167,
-      "std": 0.00535,
-      "coef": -0.0296
+      "mean_delta_log_loss": 0.00078,
+      "std": 0.00278,
+      "coef": -0.0264
     },
     "away_inj_impact": {
-      "mean_delta_log_loss": 0.00049,
-      "std": 0.00206,
-      "coef": 0.0034
-    },
-    "away_win_pct": {
-      "mean_delta_log_loss": -0.00015,
-      "std": 0.00127,
-      "coef": -0.1291
+      "mean_delta_log_loss": 0.00045,
+      "std": 0.00084,
+      "coef": 0.0017
     },
     "home_win_pct": {
-      "mean_delta_log_loss": -0.00212,
-      "std": 0.00097,
-      "coef": -0.0923
+      "mean_delta_log_loss": -0.0001,
+      "std": 5e-05,
+      "coef": -0.005
+    },
+    "away_win_pct": {
+      "mean_delta_log_loss": -0.00047,
+      "std": 0.00026,
+      "coef": -0.0294
+    },
+    "away_blend_diff": {
+      "mean_delta_log_loss": -0.00447,
+      "std": 0.00543,
+      "coef": -0.0359
     }
   },
   "note": "Positive mean delta = shuffling the feature hurts log loss, i.e. the model used it. Diagnostic only."

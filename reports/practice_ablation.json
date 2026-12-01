@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-26T22:39:35.340877+00:00",
+  "generated_at": "2026-12-01T11:10:22.272109+00:00",
   "study": "walk-forward match-model ablation: injury practice participation",
   "features": [
     "home_practice_dnp_rate",
@@ -18,10 +18,10 @@
     "away_practice_missing"
   ],
   "coverage": {
-    "team_weeks": 2597,
-    "games": 1299,
-    "home_missing_rate": 0.0077,
-    "away_missing_rate": 0.0069,
+    "team_weeks": 2619,
+    "games": 1314,
+    "home_missing_rate": 0.0076,
+    "away_missing_rate": 0.0068,
     "seasons": [
       2022,
       2023,
@@ -38,24 +38,24 @@
     }
   },
   "baseline": {
-    "n": 1017,
-    "log_loss": 0.6306,
-    "accuracy": 0.6608,
-    "auc": 0.7046
+    "n": 1032,
+    "log_loss": 0.6354,
+    "accuracy": 0.6725,
+    "auc": 0.706
   },
   "with_practice": {
-    "n": 1017,
-    "log_loss": 0.6284,
-    "accuracy": 0.6716,
-    "auc": 0.7082
+    "n": 1032,
+    "log_loss": 0.6369,
+    "accuracy": 0.6705,
+    "auc": 0.7038
   },
   "delta": {
-    "log_loss": 0.0022,
-    "accuracy": 0.0108,
-    "auc": 0.0036,
+    "log_loss": -0.0015,
+    "accuracy": -0.002,
+    "auc": -0.0022,
     "log_loss_ci95": [
-      -0.0048,
-      0.0093
+      -0.0076,
+      0.0056
     ]
   },
   "accepted": false,
@@ -64,60 +64,60 @@
     "baseline": {
       "2023": {
         "n": 285,
-        "log_loss": 0.6807,
-        "accuracy": 0.6351,
-        "auc": 0.648,
+        "log_loss": 0.6813,
+        "accuracy": 0.6281,
+        "auc": 0.657,
         "season": 2023
       },
       "2024": {
         "n": 285,
-        "log_loss": 0.5861,
-        "accuracy": 0.6947,
-        "auc": 0.7573,
+        "log_loss": 0.5747,
+        "accuracy": 0.7053,
+        "auc": 0.7703,
         "season": 2024
       },
       "2025": {
         "n": 284,
-        "log_loss": 0.6285,
-        "accuracy": 0.6514,
-        "auc": 0.7062,
+        "log_loss": 0.6496,
+        "accuracy": 0.6831,
+        "auc": 0.6965,
         "season": 2025
       },
       "2026": {
-        "n": 163,
-        "log_loss": 0.6246,
-        "accuracy": 0.6626,
-        "auc": 0.7089,
+        "n": 178,
+        "log_loss": 0.6367,
+        "accuracy": 0.6742,
+        "auc": 0.6969,
         "season": 2026
       }
     },
     "with_practice": {
       "2023": {
         "n": 285,
-        "log_loss": 0.6788,
+        "log_loss": 0.6915,
         "accuracy": 0.6421,
-        "auc": 0.6521,
+        "auc": 0.6396,
         "season": 2023
       },
       "2024": {
         "n": 285,
-        "log_loss": 0.5806,
-        "accuracy": 0.7158,
-        "auc": 0.7623,
+        "log_loss": 0.5724,
+        "accuracy": 0.6877,
+        "auc": 0.771,
         "season": 2024
       },
       "2025": {
         "n": 284,
-        "log_loss": 0.6317,
-        "accuracy": 0.6479,
-        "auc": 0.7044,
+        "log_loss": 0.6535,
+        "accuracy": 0.669,
+        "auc": 0.6931,
         "season": 2025
       },
       "2026": {
-        "n": 163,
-        "log_loss": 0.6184,
-        "accuracy": 0.6871,
-        "auc": 0.7185,
+        "n": 178,
+        "log_loss": 0.626,
+        "accuracy": 0.691,
+        "auc": 0.7158,
         "season": 2026
       }
     }
