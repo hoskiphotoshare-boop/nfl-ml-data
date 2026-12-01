@@ -357,8 +357,24 @@
         const metaEl = document.getElementById("meta");
         metaEl.innerHTML = "";
         metaEl.appendChild(card("Last generated", [new Date(meta.generated_at).toLocaleString()]));
-        metaEl.appendChild(card("Games", [String(meta.games)]));
+        metaEl.appendChild(card("Games", [`${meta.games} on the board`]));
         metaEl.appendChild(card("Season", [String(meta.season)]));
+        metaEl.appendChild(
+          card("Weeks", [
+            `games ${meta.week ?? "—"}`,
+            `players ${meta.player_week ?? meta.week ?? "—"}`,
+          ])
+        );
+        try {
+          const picks = await getJSON(`${P}/game_picks.json`);
+          const archived = picks.games || [];
+          const graded = archived.filter((g) => g && g.final).length;
+          metaEl.appendChild(
+            card("Results", [`${graded} graded`, `${archived.length} archived`])
+          );
+        } catch {
+          /* results archive not published yet */
+        }
       } catch (e) {
         document.getElementById("meta").appendChild(card("Meta unavailable", [String(e)]));
       }
@@ -428,7 +444,7 @@
         ]));
         elm.appendChild(card("Weather", [
           `${h.weather?.games_with_forecast ?? 0} of ${h.weather?.games ?? 0} games`,
-          "Open-Meteo forecasts · display only (outdoor, 16-day horizon)",
+          "Open-Meteo at kickoff · model input for totals (outdoor, 16-day horizon)",
         ]));
         elm.appendChild(card("Score models", [
           `margin σ ${score.margin ?? "—"}`,
