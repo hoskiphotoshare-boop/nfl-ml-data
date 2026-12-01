@@ -2668,3 +2668,54 @@ html.standalone .appbar {
   align-items: center;
   flex-wrap: wrap;
 }
+
+/* ---------- players → game card return ---------- */
+
+.back-to-game {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 0.78rem;
+  font-weight: 650;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.back-to-game:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.back-to-game:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.game-card.flash {
+  border-color: var(--accent);
+  animation: game-card-flash 1.7s ease-out;
+}
+
+@keyframes game-card-flash {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-soft);
+  }
+  35% {
+    box-shadow: 0 0 0 6px var(--accent-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .game-card.flash {
+    animation: none;
+  }
+}

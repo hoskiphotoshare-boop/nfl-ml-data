@@ -1477,9 +1477,57 @@ function openGamePlayers(gameId) {
   const teamSelect = $('#players-team-filter');
   if (teamSelect) teamSelect.value = '';
   setPosition('all');
+  renderPlayers();
+  // Put the game id on the games entry so the browser Back button can return
+  // to that exact card, then push the players view on top of it.
+  history.replaceState({ tab: 'games', gameId }, '', '#games');
   activateTab('players');
-  history.replaceState(null, '', '#players');
+  history.pushState({ tab: 'players', gameId }, '', '#players');
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function updatePlayersBackLink() {
+  const button = $('#players-back-to-game');
+  if (!button) return;
+  const gameId =
+    state.playersGame && state.playersGame !== 'all'
+      ? state.playersGame
+      : $('#players-game-filter')?.value;
+  const game = gameId && gameId !== 'all' ? state.gamesById.get(gameId) : null;
+  if (!game) {
+    button.hidden = true;
+    button.removeAttribute('data-game-id');
+    return;
+  }
+  const label = `${teamAbbr(game.away_team)} @ ${teamAbbr(game.home_team)}`;
+  button.hidden = false;
+  button.dataset.gameId = gameId;
+  button.textContent = `← Back to ${label}`;
+  button.title = `Show the ${label} game card`;
+}
+
+function goToGameCard(gameId, updateHistory = true) {
+  const game = state.gamesById.get(gameId);
+  if (!game) return false;
+  if (state.gamesView !== 'games') setGamesView('games');
+  const weekSelect = $('#games-week-filter');
+  if (weekSelect && game.week !== undefined && game.week !== null) {
+    weekSelect.value = String(game.week);
+  }
+  const teamSelect = $('#games-team-filter');
+  if (teamSelect) teamSelect.value = '';
+  activateTab('games');
+  renderGames();
+  if (updateHistory) history.replaceState({ tab: 'games', gameId }, '', '#games');
+  requestAnimationFrame(() => {
+    const selector = `[data-game-id="${window.CSS?.escape ? CSS.escape(gameId) : gameId}"]`;
+    const card = document.querySelector(selector);
+    if (!card) return;
+    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    card.classList.add('flash');
+    setTimeout(() => card.classList.remove('flash'), 1700);
+  });
+  return true;
 }
 
 function setPick(gameId, side) {
@@ -2059,6 +2107,7 @@ function recentAvg(player) {
 function renderPlayers() {
   const wrap = $('#players-table-wrap');
   if (!wrap) return;
+  updatePlayersBackLink();
   const previousScroll = wrap.querySelector('.table-scroll')?.scrollLeft || 0;
   const list = filteredPlayers();
   const liveIndex = buildLiveIndex();
@@ -2911,6 +2960,7 @@ function setupFilters() {
   $('#games-week-filter')?.addEventListener('change', (event) => {
     window.nflTrack?.('filter_change', `week:${event.target.value}`);
     rerenderGames();
+    renderSeasonChip();
   });
   $('#games-team-filter')?.addEventListener('change', (event) => {
     window.nflTrack?.('filter_change', `team:${event.target.value || 'all'}`);
@@ -2938,6 +2988,22 @@ function setupFilters() {
     const team = $('#players-team-filter');
     if (team) team.value = '';
     renderPlayers();
+  });
+  $('#players-back-to-game')?.addEventListener('click', () => {
+    const gameId =
+      state.playersGame && state.playersGame !== 'all'
+        ? state.playersGame
+        : $('#players-game-filter')?.value;
+    if (!gameId || gameId === 'all') return;
+    const game = state.gamesById.get(gameId);
+    if (game) window.nflTrack?.('game_back', `${game.away_team}@${game.home_team}`);
+    // Pop the entry we pushed when opening the game so history does not grow
+    // one duplicate games entry per round trip; popstate restores the card.
+    if (history.state?.tab === 'players' && history.state?.gameId === gameId) {
+      history.back();
+      return;
+    }
+    goToGameCard(gameId);
   });
   $('#players-history-toggle')?.addEventListener('click', () => {
     state.historyWindow = state.historyWindow === 6 ? 3 : 6;
@@ -3021,6 +3087,7 @@ function activateTab(name, focus = false) {
     btn.setAttribute('aria-current', active ? 'page' : 'false');
   });
   panels.forEach((panel) => panel.classList.toggle('active', panel.id === name));
+  renderSeasonChip();
 
   if (name === 'players') {
     if (state.scoresById.size) {
@@ -3066,6 +3133,21 @@ function setupTabs() {
   } else {
     window.nflTrack?.('tab_view', 'games');
   }
+
+  window.addEventListener('popstate', (event) => {
+    const entry = event.state || {};
+    if (entry.tab === 'games' && entry.gameId && state.gamesById?.has(entry.gameId)) {
+      goToGameCard(entry.gameId, false);
+      return;
+    }
+    const name = entry.tab || window.location.hash.replace('#', '');
+    if (['games', 'players', 'playoffs'].includes(name)) {
+      activateTab(name);
+      if (name === 'players') renderPlayers();
+    } else {
+      activateTab('games');
+    }
+  });
 
   document.addEventListener('visibilitychange', () => {
     if (document.hidden) {
@@ -3157,21 +3239,35 @@ function populateGameFilters() {
   select.value = games.some((game) => game.game_id === current) ? current : 'all';
 }
 
-function applyMeta(meta) {
-  state.meta = meta || {};
-  const metaData = state.meta;
+function renderSeasonChip() {
+  const metaData = state.meta || {};
   const season = metaData.season || state.games?.[0]?.season || null;
-  const week =
+  const active = document.querySelector('.tab-panel.active')?.id;
+  let week =
     metaData.week ||
     (window.__filteredGames && window.__filteredGames[0]?.week) ||
     null;
-  const seasonChip = $('#season-chip');
-  if (seasonChip) {
-    seasonChip.innerHTML = '';
-    const strong = el('strong', '', season ? String(season) : '—');
-    seasonChip.appendChild(strong);
-    if (week) seasonChip.appendChild(document.createTextNode(` · Week ${week}`));
+  // The players board can point at the next week while the games board is
+  // still finishing the current one (Monday night). Label whichever the
+  // visible tab actually shows.
+  if (active === 'players' && metaData.player_week) week = metaData.player_week;
+  else if (active === 'playoffs') week = null;
+  else if (active === 'games') {
+    const selected = $('#games-week-filter')?.value;
+    if (selected && selected !== 'all') week = selected;
   }
+  const seasonChip = $('#season-chip');
+  if (!seasonChip) return;
+  seasonChip.innerHTML = '';
+  const strong = el('strong', '', season ? String(season) : '—');
+  seasonChip.appendChild(strong);
+  if (week) seasonChip.appendChild(document.createTextNode(` · Week ${week}`));
+}
+
+function applyMeta(meta) {
+  state.meta = meta || {};
+  const metaData = state.meta;
+  renderSeasonChip();
   if (metaData.generated_at) {
     const chip = $('#freshness-text');
     if (chip) {
@@ -3281,6 +3377,7 @@ async function loadAll() {
     }
 
     if (!state.meta.week && currentWeek !== null) state.meta.week = currentWeek;
+    renderSeasonChip();
 
     // Default position filter to QB when available.
     const positions = new Set(state.players.map((p) => p.position));
