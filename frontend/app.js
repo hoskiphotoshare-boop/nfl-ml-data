@@ -1509,7 +1509,9 @@ function updatePlayersBackLink() {
 function goToGameCard(gameId, updateHistory = true) {
   const game = state.gamesById.get(gameId);
   if (!game) return false;
-  if (state.gamesView !== 'games') setGamesView('games');
+  const finished = Boolean(game.final || completedScore(gameId));
+  const targetView = finished ? 'results' : 'schedule';
+  if (state.gamesView !== targetView) setGamesView(targetView);
   const weekSelect = $('#games-week-filter');
   if (weekSelect && game.week !== undefined && game.week !== null) {
     weekSelect.value = String(game.week);
@@ -1588,17 +1590,6 @@ function gameEdge(game) {
   return bestMarket(state.marketById.get(game.game_id))?.market.edge ?? -1;
 }
 
-function showFirstOddsWeek() {
-  const weeks = [...new Set((state.market?.games || []).map((g) => g.week))]
-    .filter((w) => w !== undefined && w !== null)
-    .sort((a, b) => a - b);
-  const weekSelect = $('#games-week-filter');
-  const teamInput = $('#games-team-filter');
-  if (teamInput) teamInput.value = '';
-  if (weekSelect && weeks.length) weekSelect.value = String(weeks[0]);
-  renderGames();
-}
-
 function filteredGames() {
   const week = $('#games-week-filter')?.value || 'all';
   const team = ($('#games-team-filter')?.value || '').trim();
@@ -1633,27 +1624,23 @@ function filteredGames() {
   list = state.games.filter((g) => {
     const weekOk = week === 'all' || String(g.week) === week;
     const teamOk = !team || g.home_team === team || g.away_team === team;
-    return weekOk && teamOk;
+    // A finished game belongs in Results, not Schedule. The archive/live score
+    // is authoritative even before the next pipeline refresh drops the row.
+    const finished = Boolean(g.final || completedScore(g.game_id));
+    return weekOk && teamOk && !finished;
   });
 
-  if (state.gamesView === 'edges') {
-    list = list.filter((g) => bestMarket(state.marketById.get(g.game_id)));
-    let compare;
-    if (sort === 'ev') {
-      compare = (a, b) =>
-        (state.marketById.get(b.game_id)?.best_market_ev ?? -999) -
-        (state.marketById.get(a.game_id)?.best_market_ev ?? -999);
-    } else if (sort === 'kickoff') {
-      compare = (a, b) =>
-        `${a.gameday || ''}${a.gametime || ''}`.localeCompare(`${b.gameday || ''}${b.gametime || ''}`);
-    } else {
-      compare = (a, b) => gameEdge(b) - gameEdge(a);
-    }
-    list.sort(compare);
-    return list;
-  }
-
-  if (sort === 'confidence') {
+  if (sort === 'edge') {
+    // Priced games first (biggest edge), then games without a line by kickoff.
+    list.sort((a, b) => {
+      const ae = gameEdge(a);
+      const be = gameEdge(b);
+      if (be !== ae) return be - ae;
+      return `${a.gameday || ''}${a.gametime || ''}`.localeCompare(
+        `${b.gameday || ''}${b.gametime || ''}`
+      );
+    });
+  } else if (sort === 'confidence') {
     list.sort(
       (a, b) =>
         Math.abs((b.home_win_prob ?? 0.5) - 0.5) - Math.abs((a.home_win_prob ?? 0.5) - 0.5)
@@ -1731,16 +1718,16 @@ function renderGameStats(list) {
     .filter((item) => item.best);
   const top = [...ranked].sort((a, b) => b.best.market.edge - a.best.market.edge)[0];
 
-  if (state.gamesView === 'edges') {
+  if (state.gamesView !== 'results' && ($('#games-sort')?.value || '') === 'edge') {
     const edges = ranked.map((item) => item.best.market.edge);
     const sorted = [...edges].sort((a, b) => a - b);
     const median = sorted.length ? sorted[Math.floor(sorted.length / 2)] : null;
     row.appendChild(
       statTile({
-        label: 'Priced games',
+        label: 'Games',
         value: list.length,
-        sub: 'with a market line',
-        title: 'Games in this filter that have at least one market line from a sportsbook.',
+        sub: `${ranked.length} with a line`,
+        title: 'Games in this filter, and how many of them have a market line.',
       })
     );
     row.appendChild(
@@ -1840,8 +1827,15 @@ function renderOddsFreshness() {
 
 function renderModelFreshness() {
   const meta = state.meta || {};
+  const selectedWeek = $('#games-week-filter')?.value;
+  const gameWeek =
+    selectedWeek && selectedWeek !== 'all' ? selectedWeek : meta.week;
+  const visibleGames =
+    state.gamesView === 'results'
+      ? state.resultGames?.length ?? meta.games ?? state.games.length
+      : window.__filteredGames?.length ?? meta.games ?? state.games.length;
   const stamps = [
-    ['#games-updated', 'Predictions updated', meta.games ?? state.games.length, 'games', meta.week],
+    ['#games-updated', 'Predictions updated', visibleGames, 'games', gameWeek],
     ['#players-freshness', 'Projections updated', meta.players ?? state.players.length, 'players', meta.player_week ?? meta.week],
   ];
   stamps.forEach(([selector, label, count, unit, weekValue]) => {
@@ -1861,24 +1855,26 @@ function renderGames() {
   const container = $('#games-list');
   if (!container) return;
   const list = filteredGames();
+  window.__filteredGames = list;
   const view = state.gamesView;
+  const sort = $('#games-sort')?.value || 'kickoff';
+  const edgeMode = view !== 'results' && sort === 'edge';
 
   renderGameStats(list);
+  renderModelFreshness();
   renderPicks();
   renderOddsFreshness();
 
   const extras = $('#edges-extras');
-  if (extras) extras.style.display = view === 'edges' ? 'block' : 'none';
-  if (view === 'edges') renderDistribution(list);
+  if (extras) extras.style.display = edgeMode ? 'block' : 'none';
+  if (edgeMode) renderDistribution(list);
 
   const count = $('#games-count');
   if (count) {
     if (view === 'results') {
       count.textContent = `${list.length} graded game${list.length === 1 ? '' : 's'}`;
     } else {
-      count.textContent = `${list.length} ${view === 'edges' ? 'priced game' : 'game'}${
-        list.length === 1 ? '' : 's'
-      }`;
+      count.textContent = `${list.length} game${list.length === 1 ? '' : 's'}`;
     }
   }
 
@@ -1888,17 +1884,17 @@ function renderGames() {
     sub.textContent =
       view === 'results'
         ? 'Archived model picks graded against the final score. ✓ correct, ✗ missed, = push. Tracking persists after a game leaves the schedule.'
-        : view === 'edges'
-        ? 'Every priced game ranked by the model’s edge against vig-free market probabilities, with the best decimal price for each pick.'
+        : edgeMode
+        ? 'Every remaining game ranked by the model’s edge against vig-free market probabilities. Games without a market line fall to the bottom. Click any card to see the players in that game.'
         : 'Win probability, model spread and total for every remaining game, with the model’s edge on each market. Click any card to see the players in that game.';
   }
   const week = $('#games-week-filter')?.value || 'all';
   if (title) {
     if (view === 'results') {
       title.textContent = 'Results · graded model calls';
-    } else if (view === 'edges') {
+    } else if (edgeMode) {
       title.textContent =
-        week === 'all' ? 'Model edges · all priced games' : `Model edges · Week ${week}`;
+        week === 'all' ? 'Edges · all remaining games' : `Edges · Week ${week}`;
     } else {
       const season = state.meta?.season || state.games?.[0]?.season;
       title.textContent =
@@ -1919,37 +1915,29 @@ function renderGames() {
       return;
     }
     container.appendChild(
-      view === 'edges'
-        ? emptyState({
-            icon: '📉',
-            title: 'No odds for this week yet',
-            message:
-              'Books post lines through the week. Try a week that already has prices, or switch back to the schedule.',
-            actionLabel: 'Show priced weeks',
-            onAction: showFirstOddsWeek,
-          })
-        : emptyState({
-            icon: '🏈',
-            title: 'No games match those filters',
-            message: 'Try another week or clear the team filter.',
-            actionLabel: 'Clear filters',
-            onAction: () => {
-              const w = $('#games-week-filter');
-              const t = $('#games-team-filter');
-              if (w) w.value = 'all';
-              if (t) t.value = '';
-              renderGames();
-            },
-          })
+      emptyState({
+        icon: '🏈',
+        title: 'No games match those filters',
+        message: 'Try another week or clear the team filter.',
+        actionLabel: 'Clear filters',
+        onAction: () => {
+          const w = $('#games-week-filter');
+          const t = $('#games-team-filter');
+          if (w) w.value = 'all';
+          if (t) t.value = '';
+          renderGames();
+        },
+      })
     );
     return;
   }
 
-  const sort = $('#games-sort')?.value || 'kickoff';
-  if (view === 'edges' || sort !== 'kickoff') {
-    list.forEach((game, index) =>
-      container.appendChild(gameCard(game, view === 'edges' ? index + 1 : null))
-    );
+  if (view === 'results' || sort !== 'kickoff') {
+    let rank = 0;
+    list.forEach((game) => {
+      const priced = Boolean(bestMarket(state.marketById.get(game.game_id)));
+      container.appendChild(gameCard(game, edgeMode && priced ? ++rank : null));
+    });
     return;
   }
 
@@ -2848,13 +2836,9 @@ function renderDistribution(games) {
 const SORT_OPTIONS = {
   schedule: [
     ['kickoff', 'Kickoff order'],
+    ['edge', 'Edge'],
     ['confidence', 'Most confident'],
     ['close', 'Closest games'],
-  ],
-  edges: [
-    ['edge', 'Biggest edge'],
-    ['ev', 'Best price (EV)'],
-    ['kickoff', 'Kickoff order'],
   ],
   results: [
     ['recent', 'Most recent'],
@@ -2939,17 +2923,6 @@ function setGamesView(view) {
       }
     }
     state.weekFilterBeforeResults = null;
-  }
-
-  if (view === 'edges') {
-    const oddsWeeks = [...new Set((state.market?.games || []).map((g) => g.week))]
-      .filter((w) => w !== undefined && w !== null)
-      .map(String);
-    const select = $('#games-week-filter');
-    const current = select?.value;
-    if (select && current && current !== 'all' && !oddsWeeks.includes(current) && oddsWeeks.length) {
-      select.value = oddsWeeks.sort((a, b) => Number(a) - Number(b))[0];
-    }
   }
 
   renderGames();
@@ -3124,7 +3097,10 @@ function setupTabs() {
   const hash = window.location.hash.replace('#', '');
   if (hash === 'market') {
     activateTab('games');
-    setGamesView('edges');
+    setGamesView('schedule');
+    const sortSelect = $('#games-sort');
+    if (sortSelect) sortSelect.value = 'edge';
+    renderGames();
   } else if (['games', 'players', 'playoffs'].includes(hash)) {
     activateTab(hash);
     // The hash matches a section id, so the browser jumps to it on load.
