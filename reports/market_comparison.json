@@ -1,30 +1,30 @@
 {
   "summary": {
     "games_compared": 29,
-    "mean_edge": 0.0051,
-    "mean_abs_edge": 0.0606,
+    "mean_edge": -0.003,
+    "mean_abs_edge": 0.0679,
     "max_abs_edge": 0.236,
-    "mean_best_edge": 0.1053,
+    "mean_best_edge": 0.1116,
     "max_best_edge": 0.236,
-    "strong_edges": 26,
+    "strong_edges": 27,
     "blend_conflicts": 0,
-    "movement_flags": 8,
+    "movement_flags": 7,
     "weather_flags": 1,
-    "edge_suppressed_total_disagreement": 6,
-    "edge_capped": 14,
+    "edge_suppressed_total_disagreement": 5,
+    "edge_capped": 12,
     "suppressed_edges": 13,
     "best_market_counts": {
-      "ml": 6,
-      "spread": 8,
-      "total": 15
+      "ml": 7,
+      "spread": 12,
+      "total": 10
     }
   },
   "total_calibration": {
     "n": 29,
-    "over": 10,
-    "under": 19,
-    "mean_edge": 0.1359,
-    "mean_total_minus_market": -1.64
+    "over": 12,
+    "under": 17,
+    "mean_edge": 0.126,
+    "mean_total_minus_market": -0.06
   },
   "odds_fetched_at": "2026-12-02T22:34:32.857165+00:00",
   "odds_events": 29,
@@ -37,23 +37,23 @@
       "commence_time": "2026-12-04T01:15:00Z",
       "home_team": "LA",
       "away_team": "KC",
-      "model_home_win_prob": 0.522,
+      "model_home_win_prob": 0.543,
       "market_home_win_prob": 0.4508,
-      "edge": 0.0712,
-      "abs_edge": 0.0712,
-      "ev_home_ml": 12.23,
-      "ev_away_ml": -14.438,
-      "best_ev": 12.23,
+      "edge": 0.0922,
+      "abs_edge": 0.0922,
+      "ev_home_ml": 16.745,
+      "ev_away_ml": -18.197,
+      "best_ev": 16.745,
       "best_ev_side": "home",
-      "best_market_ev": 26.04,
+      "best_market_ev": 29.88,
       "markets": {
         "ml": {
           "side": "home",
           "team": "LA",
           "line": null,
-          "model_prob": 0.522,
+          "model_prob": 0.543,
           "market_prob": 0.4508,
-          "edge": 0.0712,
+          "edge": 0.0922,
           "price": 2.15,
           "bookmaker": "betus",
           "movement": {
@@ -72,18 +72,18 @@
             "reason": "home price drifted 3.6 pp"
           },
           "weather_risk": false,
-          "actionable_edge": 0.0712,
+          "actionable_edge": 0.0922,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 12.23
+          "ev": 16.75
         },
         "spread": {
           "side": "home",
           "team": "LA",
           "line": 2.5,
-          "model_prob": 0.5948,
+          "model_prob": 0.6179,
           "market_prob": 0.5,
-          "edge": 0.0948,
+          "edge": 0.1179,
           "price": 1.91,
           "bookmaker": "lowvig",
           "movement": {
@@ -102,18 +102,18 @@
             "reason": "home line moved +2.5"
           },
           "weather_risk": false,
-          "actionable_edge": 0.0948,
+          "actionable_edge": 0.1179,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 13.61
+          "ev": 18.02
         },
         "total": {
           "side": "over",
           "team": "Over",
           "line": 42.5,
-          "model_prob": 0.6669,
+          "model_prob": 0.6872,
           "market_prob": 0.5,
-          "edge": 0.1669,
+          "edge": 0.1872,
           "price": 1.89,
           "bookmaker": "betmgm",
           "movement": {
@@ -135,11 +135,11 @@
           "actionable_edge": 0.1,
           "edge_capped": true,
           "edge_suppressed": null,
-          "ev": 26.04
+          "ev": 29.88
         }
       },
-      "best_market": "total",
-      "best_edge": 0.1,
+      "best_market": "spread",
+      "best_edge": 0.1179,
       "market_movement": {
         "commence_time": "2026-12-04T01:15:00Z",
         "snapshots": 21,
@@ -161,19 +161,19 @@
         "total"
       ],
       "outlier": false,
-      "outlier_edge": 0.1669,
+      "outlier_edge": 0.1872,
       "outlier_market": "total",
-      "best_team": "Over",
+      "best_team": "LA",
       "blend_diff": -2.8,
       "blend_conflict": false,
-      "model_spread": 0.7,
+      "model_spread": 1.5,
       "market_spread": 2.5,
-      "spread_edge": 3.2,
-      "model_total": 48.6,
+      "spread_edge": 4.0,
+      "model_total": 49.4,
       "market_total": 43.0,
-      "model_home_win_prob_pure": 0.552,
-      "model_spread_pure": 1.7,
-      "model_total_pure": 50.6,
+      "model_home_win_prob_pure": 0.583,
+      "model_spread_pure": 2.8,
+      "model_total_pure": 51.8,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -194,7 +194,7 @@
         "spread_move": 2.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": 5.6,
+      "total_edge": 6.4,
       "best_home_ml": {
         "price": 2.15,
         "bookmaker": "betus"
@@ -231,23 +231,23 @@
       "commence_time": "2026-12-06T18:00:00Z",
       "home_team": "ATL",
       "away_team": "DET",
-      "model_home_win_prob": 0.304,
+      "model_home_win_prob": 0.293,
       "market_home_win_prob": 0.3096,
-      "edge": -0.0056,
-      "abs_edge": 0.0056,
-      "ev_home_ml": 0.32,
-      "ev_away_ml": -2.56,
-      "best_ev": 0.32,
-      "best_ev_side": "home",
-      "best_market_ev": 27.55,
+      "edge": -0.0166,
+      "abs_edge": 0.0166,
+      "ev_home_ml": -3.31,
+      "ev_away_ml": -1.02,
+      "best_ev": -1.02,
+      "best_ev_side": "away",
+      "best_market_ev": 8.94,
       "markets": {
         "ml": {
           "side": "away",
           "team": "DET",
           "line": null,
-          "model_prob": 0.696,
+          "model_prob": 0.707,
           "market_prob": 0.6904,
-          "edge": 0.0056,
+          "edge": 0.0166,
           "price": 1.4,
           "bookmaker": "lowvig",
           "movement": {
@@ -266,18 +266,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0056,
+          "actionable_edge": 0.0166,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": -2.56
+          "ev": -1.02
         },
         "spread": {
           "side": "away",
           "team": "DET",
           "line": -5.5,
-          "model_prob": 0.5418,
+          "model_prob": 0.5537,
           "market_prob": 0.5,
-          "edge": 0.0418,
+          "edge": 0.0537,
           "price": 1.95,
           "bookmaker": "lowvig",
           "movement": {
@@ -296,18 +296,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0418,
+          "actionable_edge": 0.0537,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 5.65
+          "ev": 7.97
         },
         "total": {
           "side": "under",
           "team": "Under",
           "line": 55.0,
-          "model_prob": 0.6643,
+          "model_prob": 0.5674,
           "market_prob": 0.5,
-          "edge": 0.1643,
+          "edge": 0.0674,
           "price": 1.92,
           "bookmaker": "lowvig",
           "movement": {
@@ -326,14 +326,14 @@
             "reason": "total rose 4.5"
           },
           "weather_risk": false,
-          "actionable_edge": 0.1,
-          "edge_capped": true,
+          "actionable_edge": 0.0674,
+          "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 27.55
+          "ev": 8.94
         }
       },
       "best_market": "total",
-      "best_edge": 0.1,
+      "best_edge": 0.0674,
       "market_movement": {
         "commence_time": "2026-12-06T18:00:00Z",
         "snapshots": 19,
@@ -353,19 +353,19 @@
         "total"
       ],
       "outlier": false,
-      "outlier_edge": 0.1643,
+      "outlier_edge": 0.0674,
       "outlier_market": "total",
       "best_team": "Under",
       "blend_diff": -11.5539,
       "blend_conflict": false,
-      "model_spread": -6.9,
+      "model_spread": -7.3,
       "market_spread": 5.5,
-      "spread_edge": -1.4,
-      "model_total": 49.0,
+      "spread_edge": -1.8,
+      "model_total": 52.6,
       "market_total": 55.0,
-      "model_home_win_prob_pure": 0.301,
-      "model_spread_pure": -7.0,
-      "model_total_pure": 46.5,
+      "model_home_win_prob_pure": 0.286,
+      "model_spread_pure": -7.6,
+      "model_total_pure": 51.6,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -386,7 +386,7 @@
         "spread_move": 2.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -6.0,
+      "total_edge": -2.4,
       "best_home_ml": {
         "price": 3.3,
         "bookmaker": "betrivers"
@@ -423,23 +423,23 @@
       "commence_time": "2026-12-06T18:00:00Z",
       "home_team": "CHI",
       "away_team": "JAX",
-      "model_home_win_prob": 0.483,
+      "model_home_win_prob": 0.553,
       "market_home_win_prob": 0.5919,
-      "edge": -0.1089,
-      "abs_edge": 0.1089,
-      "ev_home_ml": -20.788,
-      "ev_away_ml": 24.08,
-      "best_ev": 24.08,
+      "edge": -0.0389,
+      "abs_edge": 0.0389,
+      "ev_home_ml": -9.308,
+      "ev_away_ml": 7.28,
+      "best_ev": 7.28,
       "best_ev_side": "away",
-      "best_market_ev": 24.08,
+      "best_market_ev": 7.28,
       "markets": {
         "ml": {
           "side": "away",
           "team": "JAX",
           "line": null,
-          "model_prob": 0.517,
+          "model_prob": 0.447,
           "market_prob": 0.4081,
-          "edge": 0.1089,
+          "edge": 0.0389,
           "price": 2.4,
           "bookmaker": "lowvig",
           "movement": {
@@ -458,18 +458,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.1089,
+          "actionable_edge": 0.0389,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 24.08
+          "ev": 7.28
         },
         "spread": {
           "side": "away",
           "team": "JAX",
           "line": 3.0,
-          "model_prob": 0.6064,
+          "model_prob": 0.5359,
           "market_prob": 0.5,
-          "edge": 0.1064,
+          "edge": 0.0359,
           "price": 1.94,
           "bookmaker": "lowvig",
           "movement": {
@@ -488,20 +488,20 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.1064,
+          "actionable_edge": 0.0359,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 17.64
+          "ev": 3.96
         },
         "total": {
-          "side": "under",
-          "team": "Under",
-          "line": 46.0,
-          "model_prob": 0.5366,
+          "side": "over",
+          "team": "Over",
+          "line": 45.5,
+          "model_prob": 0.5506,
           "market_prob": 0.5,
-          "edge": 0.0366,
-          "price": 1.93,
-          "bookmaker": "betrivers",
+          "edge": 0.0506,
+          "price": 1.89,
+          "bookmaker": "lowvig",
           "movement": {
             "commence_time": "2026-12-06T18:00:00Z",
             "snapshots": 19,
@@ -514,18 +514,18 @@
             "open_home_ml": 1.67,
             "latest_home_ml": 1.62,
             "ml_move": 0.0185,
-            "against": false,
-            "reason": null
+            "against": true,
+            "reason": "total fell 4.0"
           },
           "weather_risk": false,
-          "actionable_edge": 0.0366,
+          "actionable_edge": 0.0506,
           "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 3.56
+          "ev": 4.06
         }
       },
-      "best_market": "ml",
-      "best_edge": 0.1089,
+      "best_market": "total",
+      "best_edge": 0.0506,
       "market_movement": {
         "commence_time": "2026-12-06T18:00:00Z",
         "snapshots": 19,
@@ -539,23 +539,25 @@
         "latest_home_ml": 1.62,
         "ml_move": 0.0185
       },
-      "movement_against_any": false,
+      "movement_against_any": true,
       "weather_risk": false,
-      "suppressed_edges": [],
+      "suppressed_edges": [
+        "total"
+      ],
       "outlier": false,
-      "outlier_edge": 0.1089,
-      "outlier_market": "ml",
-      "best_team": "JAX",
+      "outlier_edge": 0.0506,
+      "outlier_market": "total",
+      "best_team": "Over",
       "blend_diff": -5.5965,
       "blend_conflict": false,
-      "model_spread": -0.6,
+      "model_spread": 1.8,
       "market_spread": -3.0,
-      "spread_edge": -3.6,
-      "model_total": 44.7,
+      "spread_edge": -1.2,
+      "model_total": 47.3,
       "market_total": 46.0,
-      "model_home_win_prob_pure": 0.483,
-      "model_spread_pure": -0.6,
-      "model_total_pure": 44.2,
+      "model_home_win_prob_pure": 0.553,
+      "model_spread_pure": 1.8,
+      "model_total_pure": 47.8,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -576,7 +578,7 @@
         "spread_move": 0.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -1.3,
+      "total_edge": 1.3,
       "best_home_ml": {
         "price": 1.64,
         "bookmaker": "fanduel"
@@ -613,23 +615,23 @@
       "commence_time": "2026-12-06T18:00:00Z",
       "home_team": "CLE",
       "away_team": "CIN",
-      "model_home_win_prob": 0.236,
+      "model_home_win_prob": 0.194,
       "market_home_win_prob": 0.256,
-      "edge": -0.02,
-      "abs_edge": 0.02,
-      "ev_home_ml": -6.78,
-      "ev_away_ml": 0.084,
-      "best_ev": 0.084,
+      "edge": -0.062,
+      "abs_edge": 0.062,
+      "ev_home_ml": -23.37,
+      "ev_away_ml": 5.586,
+      "best_ev": 5.586,
       "best_ev_side": "away",
-      "best_market_ev": 29.33,
+      "best_market_ev": 24.52,
       "markets": {
         "ml": {
           "side": "away",
           "team": "CIN",
           "line": null,
-          "model_prob": 0.764,
+          "model_prob": 0.806,
           "market_prob": 0.744,
-          "edge": 0.02,
+          "edge": 0.062,
           "price": 1.31,
           "bookmaker": "mybookieag",
           "movement": {
@@ -648,18 +650,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.02,
+          "actionable_edge": 0.062,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 0.08
+          "ev": 5.59
         },
         "spread": {
           "side": "away",
           "team": "CIN",
           "line": -7.0,
-          "model_prob": 0.5773,
+          "model_prob": 0.6321,
           "market_prob": 0.5,
-          "edge": 0.0773,
+          "edge": 0.1321,
           "price": 1.97,
           "bookmaker": "lowvig",
           "movement": {
@@ -678,18 +680,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0773,
+          "actionable_edge": 0.1321,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 13.73
+          "ev": 24.52
         },
         "total": {
           "side": "under",
           "team": "Under",
           "line": 42.5,
-          "model_prob": 0.6771,
+          "model_prob": 0.531,
           "market_prob": 0.5,
-          "edge": 0.1771,
+          "edge": 0.031,
           "price": 1.91,
           "bookmaker": "draftkings",
           "movement": {
@@ -708,14 +710,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.1,
-          "edge_capped": true,
+          "actionable_edge": 0.031,
+          "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 29.33
+          "ev": 1.42
         }
       },
-      "best_market": "total",
-      "best_edge": 0.1,
+      "best_market": "spread",
+      "best_edge": 0.1321,
       "market_movement": {
         "commence_time": "2026-12-06T18:00:00Z",
         "snapshots": 20,
@@ -733,19 +735,19 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.1771,
-      "outlier_market": "total",
-      "best_team": "Under",
+      "outlier_edge": 0.1321,
+      "outlier_market": "spread",
+      "best_team": "CIN",
       "blend_diff": -9.799,
       "blend_conflict": false,
-      "model_spread": -9.6,
+      "model_spread": -11.5,
       "market_spread": 7.0,
-      "spread_edge": -2.6,
-      "model_total": 36.0,
+      "spread_edge": -4.5,
+      "model_total": 41.4,
       "market_total": 42.0,
-      "model_home_win_prob_pure": 0.228,
-      "model_spread_pure": -9.9,
-      "model_total_pure": 33.4,
+      "model_home_win_prob_pure": 0.168,
+      "model_spread_pure": -12.9,
+      "model_total_pure": 41.1,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -766,7 +768,7 @@
         "spread_move": 2.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -6.0,
+      "total_edge": -0.6,
       "best_home_ml": {
         "price": 3.95,
         "bookmaker": "fanduel"
@@ -803,23 +805,23 @@
       "commence_time": "2026-12-06T18:00:00Z",
       "home_team": "NO",
       "away_team": "GB",
-      "model_home_win_prob": 0.283,
+      "model_home_win_prob": 0.233,
       "market_home_win_prob": 0.2903,
-      "edge": -0.0073,
-      "abs_edge": 0.0073,
-      "ev_home_ml": -4.346,
-      "ev_away_ml": -1.054,
-      "best_ev": -1.054,
+      "edge": -0.0573,
+      "abs_edge": 0.0573,
+      "ev_home_ml": -21.246,
+      "ev_away_ml": 5.846,
+      "best_ev": 5.846,
       "best_ev_side": "away",
-      "best_market_ev": 26.4,
+      "best_market_ev": 21.25,
       "markets": {
         "ml": {
           "side": "away",
           "team": "GB",
           "line": null,
-          "model_prob": 0.717,
+          "model_prob": 0.767,
           "market_prob": 0.7097,
-          "edge": 0.0073,
+          "edge": 0.0573,
           "price": 1.38,
           "bookmaker": "betrivers",
           "movement": {
@@ -838,18 +840,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0073,
+          "actionable_edge": 0.0573,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": -1.05
+          "ev": 5.85
         },
         "spread": {
           "side": "away",
           "team": "GB",
           "line": -6.0,
-          "model_prob": 0.5507,
+          "model_prob": 0.6093,
           "market_prob": 0.5,
-          "edge": 0.0507,
+          "edge": 0.1093,
           "price": 1.99,
           "bookmaker": "lowvig",
           "movement": {
@@ -868,18 +870,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0507,
+          "actionable_edge": 0.1093,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 9.59
+          "ev": 21.25
         },
         "total": {
           "side": "under",
           "team": "Under",
           "line": 43.5,
-          "model_prob": 0.6618,
+          "model_prob": 0.5702,
           "market_prob": 0.5,
-          "edge": 0.1618,
+          "edge": 0.0702,
           "price": 1.91,
           "bookmaker": "draftkings",
           "movement": {
@@ -898,14 +900,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.1,
-          "edge_capped": true,
+          "actionable_edge": 0.0702,
+          "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 26.4
+          "ev": 8.91
         }
       },
-      "best_market": "total",
-      "best_edge": 0.1,
+      "best_market": "spread",
+      "best_edge": 0.1093,
       "market_movement": {
         "commence_time": "2026-12-06T18:00:00Z",
         "snapshots": 20,
@@ -923,19 +925,19 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.1618,
-      "outlier_market": "total",
-      "best_team": "Under",
+      "outlier_edge": 0.1093,
+      "outlier_market": "spread",
+      "best_team": "GB",
       "blend_diff": -4.9363,
       "blend_conflict": false,
-      "model_spread": -7.7,
+      "model_spread": -9.7,
       "market_spread": 6.0,
-      "spread_edge": -1.7,
-      "model_total": 37.6,
+      "spread_edge": -3.7,
+      "model_total": 41.0,
       "market_total": 43.5,
-      "model_home_win_prob_pure": 0.281,
-      "model_spread_pure": -7.8,
-      "model_total_pure": 35.5,
+      "model_home_win_prob_pure": 0.222,
+      "model_spread_pure": -10.2,
+      "model_total_pure": 40.1,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -956,7 +958,7 @@
         "spread_move": 0.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -5.9,
+      "total_edge": -2.5,
       "best_home_ml": {
         "price": 3.38,
         "bookmaker": "betus"
@@ -993,23 +995,23 @@
       "commence_time": "2026-12-06T18:00:00Z",
       "home_team": "NYG",
       "away_team": "SF",
-      "model_home_win_prob": 0.341,
+      "model_home_win_prob": 0.319,
       "market_home_win_prob": 0.2839,
-      "edge": 0.0571,
-      "abs_edge": 0.0571,
-      "ev_home_ml": 17.304,
-      "ev_away_ml": -10.376,
-      "best_ev": 17.304,
+      "edge": 0.0351,
+      "abs_edge": 0.0351,
+      "ev_home_ml": 9.736,
+      "ev_away_ml": -7.384,
+      "best_ev": 9.736,
       "best_ev_side": "home",
-      "best_market_ev": 17.3,
+      "best_market_ev": 24.4,
       "markets": {
         "ml": {
           "side": "home",
           "team": "NYG",
           "line": null,
-          "model_prob": 0.341,
+          "model_prob": 0.319,
           "market_prob": 0.2839,
-          "edge": 0.0571,
+          "edge": 0.0351,
           "price": 3.44,
           "bookmaker": "draftkings",
           "movement": {
@@ -1028,20 +1030,20 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0571,
+          "actionable_edge": 0.0351,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 17.3
+          "ev": 9.74
         },
         "spread": {
-          "side": "home",
-          "team": "NYG",
-          "line": 6.5,
-          "model_prob": 0.5299,
+          "side": "away",
+          "team": "SF",
+          "line": -6.0,
+          "model_prob": 0.509,
           "market_prob": 0.5,
-          "edge": 0.0299,
-          "price": 1.93,
-          "bookmaker": "lowvig",
+          "edge": 0.009,
+          "price": 1.88,
+          "bookmaker": "betrivers",
           "movement": {
             "commence_time": "2026-12-06T18:00:00Z",
             "snapshots": 16,
@@ -1058,18 +1060,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0299,
+          "actionable_edge": 0.009,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 2.27
+          "ev": -4.31
         },
         "total": {
           "side": "over",
           "team": "Over",
           "line": 45.5,
-          "model_prob": 0.595,
+          "model_prob": 0.6513,
           "market_prob": 0.5,
-          "edge": 0.095,
+          "edge": 0.1513,
           "price": 1.91,
           "bookmaker": "lowvig",
           "movement": {
@@ -1088,14 +1090,14 @@
             "reason": "total fell 1.5"
           },
           "weather_risk": false,
-          "actionable_edge": 0.095,
-          "edge_capped": false,
+          "actionable_edge": 0.1,
+          "edge_capped": true,
           "edge_suppressed": null,
-          "ev": 13.64
+          "ev": 24.4
         }
       },
       "best_market": "total",
-      "best_edge": 0.095,
+      "best_edge": 0.1,
       "market_movement": {
         "commence_time": "2026-12-06T18:00:00Z",
         "snapshots": 16,
@@ -1115,19 +1117,19 @@
         "total"
       ],
       "outlier": false,
-      "outlier_edge": 0.095,
+      "outlier_edge": 0.1513,
       "outlier_market": "total",
       "best_team": "Over",
       "blend_diff": -9.0031,
       "blend_conflict": false,
-      "model_spread": -5.5,
+      "model_spread": -6.3,
       "market_spread": 6.5,
-      "spread_edge": 1.0,
-      "model_total": 48.9,
+      "spread_edge": 0.2,
+      "model_total": 51.0,
       "market_total": 46.0,
-      "model_home_win_prob_pure": 0.341,
-      "model_spread_pure": -5.5,
-      "model_total_pure": 49.5,
+      "model_home_win_prob_pure": 0.319,
+      "model_spread_pure": -6.3,
+      "model_total_pure": 51.9,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -1148,7 +1150,7 @@
         "spread_move": 0.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": 2.9,
+      "total_edge": 5.0,
       "best_home_ml": {
         "price": 3.44,
         "bookmaker": "draftkings"
@@ -1185,25 +1187,25 @@
       "commence_time": "2026-12-06T18:00:00Z",
       "home_team": "TB",
       "away_team": "LAC",
-      "model_home_win_prob": 0.72,
+      "model_home_win_prob": 0.795,
       "market_home_win_prob": 0.7273,
-      "edge": -0.0073,
-      "abs_edge": 0.0073,
-      "ev_home_ml": -3.52,
-      "ev_away_ml": 2.2,
-      "best_ev": 2.2,
-      "best_ev_side": "away",
-      "best_market_ev": 24.96,
+      "edge": 0.0677,
+      "abs_edge": 0.0677,
+      "ev_home_ml": 6.53,
+      "ev_away_ml": -25.175,
+      "best_ev": 6.53,
+      "best_ev_side": "home",
+      "best_market_ev": 20.73,
       "markets": {
         "ml": {
-          "side": "away",
-          "team": "LAC",
+          "side": "home",
+          "team": "TB",
           "line": null,
-          "model_prob": 0.28,
-          "market_prob": 0.2727,
-          "edge": 0.0073,
-          "price": 3.65,
-          "bookmaker": "betrivers",
+          "model_prob": 0.795,
+          "market_prob": 0.7273,
+          "edge": 0.0677,
+          "price": 1.34,
+          "bookmaker": "betus",
           "movement": {
             "commence_time": "2026-12-06T18:00:00Z",
             "snapshots": 20,
@@ -1216,22 +1218,22 @@
             "open_home_ml": 1.38,
             "latest_home_ml": 1.32,
             "ml_move": 0.0329,
-            "against": true,
-            "reason": "away price drifted 3.3 pp"
+            "against": false,
+            "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0073,
+          "actionable_edge": 0.0677,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 2.2
+          "ev": 6.53
         },
         "spread": {
           "side": "home",
           "team": "TB",
           "line": -6.5,
-          "model_prob": 0.5388,
+          "model_prob": 0.6321,
           "market_prob": 0.5,
-          "edge": 0.0388,
+          "edge": 0.1321,
           "price": 1.91,
           "bookmaker": "betus",
           "movement": {
@@ -1250,18 +1252,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0388,
+          "actionable_edge": 0.1321,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 2.91
+          "ev": 20.73
         },
         "total": {
           "side": "under",
           "team": "Under",
           "line": 40.5,
-          "model_prob": 0.6408,
+          "model_prob": 0.5646,
           "market_prob": 0.5,
-          "edge": 0.1408,
+          "edge": 0.0646,
           "price": 1.95,
           "bookmaker": "fanduel",
           "movement": {
@@ -1280,14 +1282,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.1,
-          "edge_capped": true,
+          "actionable_edge": 0.0646,
+          "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 24.96
+          "ev": 10.1
         }
       },
-      "best_market": "total",
-      "best_edge": 0.1,
+      "best_market": "spread",
+      "best_edge": 0.1321,
       "market_movement": {
         "commence_time": "2026-12-06T18:00:00Z",
         "snapshots": 20,
@@ -1301,25 +1303,23 @@
         "latest_home_ml": 1.32,
         "ml_move": 0.0329
       },
-      "movement_against_any": true,
+      "movement_against_any": false,
       "weather_risk": false,
-      "suppressed_edges": [
-        "ml"
-      ],
+      "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.1408,
-      "outlier_market": "total",
-      "best_team": "Under",
+      "outlier_edge": 0.1321,
+      "outlier_market": "spread",
+      "best_team": "TB",
       "blend_diff": 8.8905,
       "blend_conflict": false,
-      "model_spread": 7.8,
+      "model_spread": 11.0,
       "market_spread": -6.5,
-      "spread_edge": 1.3,
-      "model_total": 35.4,
+      "spread_edge": 4.5,
+      "model_total": 38.2,
       "market_total": 40.5,
-      "model_home_win_prob_pure": 0.718,
-      "model_spread_pure": 7.7,
-      "model_total_pure": 35.4,
+      "model_home_win_prob_pure": 0.808,
+      "model_spread_pure": 11.6,
+      "model_total_pure": 38.2,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -1340,7 +1340,7 @@
         "spread_move": -1.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -5.1,
+      "total_edge": -2.3,
       "best_home_ml": {
         "price": 1.34,
         "bookmaker": "betus"
@@ -1377,23 +1377,23 @@
       "commence_time": "2026-12-06T18:00:00Z",
       "home_team": "TEN",
       "away_team": "WAS",
-      "model_home_win_prob": 0.486,
+      "model_home_win_prob": 0.495,
       "market_home_win_prob": 0.3357,
-      "edge": 0.1503,
-      "abs_edge": 0.1503,
-      "ev_home_ml": 44.828,
-      "ev_away_ml": -24.956,
-      "best_ev": 44.828,
+      "edge": 0.1593,
+      "abs_edge": 0.1593,
+      "ev_home_ml": 47.51,
+      "ev_away_ml": -26.27,
+      "best_ev": 47.51,
       "best_ev_side": "home",
-      "best_market_ev": 44.83,
+      "best_market_ev": 47.51,
       "markets": {
         "ml": {
           "side": "home",
           "team": "TEN",
           "line": null,
-          "model_prob": 0.486,
+          "model_prob": 0.495,
           "market_prob": 0.3357,
-          "edge": 0.1503,
+          "edge": 0.1593,
           "price": 2.98,
           "bookmaker": "fanduel",
           "movement": {
@@ -1412,18 +1412,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.1503,
+          "actionable_edge": 0.1593,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 44.83
+          "ev": 47.51
         },
         "spread": {
           "side": "home",
           "team": "TEN",
           "line": 4.5,
-          "model_prob": 0.6179,
+          "model_prob": 0.6265,
           "market_prob": 0.5,
-          "edge": 0.1179,
+          "edge": 0.1265,
           "price": 1.92,
           "bookmaker": "betrivers",
           "movement": {
@@ -1442,18 +1442,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.1179,
+          "actionable_edge": 0.1265,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 18.64
+          "ev": 20.29
         },
         "total": {
           "side": "under",
           "team": "Under",
           "line": 45.0,
-          "model_prob": 0.7142,
+          "model_prob": 0.5394,
           "market_prob": 0.5,
-          "edge": 0.2142,
+          "edge": 0.0394,
           "price": 1.92,
           "bookmaker": "lowvig",
           "movement": {
@@ -1472,13 +1472,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0,
-          "edge_suppressed": "total_disagreement",
-          "ev": 37.13
+          "actionable_edge": 0.0394,
+          "edge_capped": false,
+          "edge_suppressed": null,
+          "ev": 3.56
         }
       },
       "best_market": "ml",
-      "best_edge": 0.1503,
+      "best_edge": 0.1593,
       "market_movement": {
         "commence_time": "2026-12-06T18:00:00Z",
         "snapshots": 20,
@@ -1495,20 +1496,20 @@
       "movement_against_any": false,
       "weather_risk": false,
       "suppressed_edges": [],
-      "outlier": true,
-      "outlier_edge": 0.2142,
-      "outlier_market": "total",
+      "outlier": false,
+      "outlier_edge": 0.1593,
+      "outlier_market": "ml",
       "best_team": "TEN",
       "blend_diff": -6.3632,
       "blend_conflict": false,
-      "model_spread": -0.5,
+      "model_spread": -0.2,
       "market_spread": 4.0,
-      "spread_edge": 3.5,
-      "model_total": 37.0,
+      "spread_edge": 3.8,
+      "model_total": 43.6,
       "market_total": 45.0,
-      "model_home_win_prob_pure": 0.486,
-      "model_spread_pure": -0.5,
-      "model_total_pure": 35.5,
+      "model_home_win_prob_pure": 0.495,
+      "model_spread_pure": -0.2,
+      "model_total_pure": 43.3,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -1529,7 +1530,7 @@
         "spread_move": -0.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -8.0,
+      "total_edge": -1.4,
       "best_home_ml": {
         "price": 2.98,
         "bookmaker": "fanduel"
@@ -1566,25 +1567,25 @@
       "commence_time": "2026-12-06T21:05:00Z",
       "home_team": "ARI",
       "away_team": "PHI",
-      "model_home_win_prob": 0.363,
+      "model_home_win_prob": 0.278,
       "market_home_win_prob": 0.338,
-      "edge": 0.025,
-      "abs_edge": 0.025,
-      "ev_home_ml": 7.085,
-      "ev_away_ml": -5.087,
-      "best_ev": 7.085,
-      "best_ev_side": "home",
-      "best_market_ev": 7.09,
+      "edge": -0.06,
+      "abs_edge": 0.06,
+      "ev_home_ml": -17.99,
+      "ev_away_ml": 7.578,
+      "best_ev": 7.578,
+      "best_ev_side": "away",
+      "best_market_ev": 29.91,
       "markets": {
         "ml": {
-          "side": "home",
-          "team": "ARI",
+          "side": "away",
+          "team": "PHI",
           "line": null,
-          "model_prob": 0.363,
-          "market_prob": 0.338,
-          "edge": 0.025,
-          "price": 2.95,
-          "bookmaker": "betus",
+          "model_prob": 0.722,
+          "market_prob": 0.662,
+          "edge": 0.06,
+          "price": 1.49,
+          "bookmaker": "draftkings",
           "movement": {
             "commence_time": "2026-12-06T21:05:00Z",
             "snapshots": 20,
@@ -1597,22 +1598,22 @@
             "open_home_ml": 2.325,
             "latest_home_ml": 2.82,
             "ml_move": -0.0755,
-            "against": true,
-            "reason": "home price drifted 7.5 pp"
+            "against": false,
+            "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.025,
+          "actionable_edge": 0.06,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 7.09
+          "ev": 7.58
         },
         "spread": {
           "side": "away",
           "team": "PHI",
           "line": -4.5,
-          "model_prob": 0.506,
+          "model_prob": 0.5977,
           "market_prob": 0.5,
-          "edge": 0.006,
+          "edge": 0.0977,
           "price": 1.95,
           "bookmaker": "lowvig",
           "movement": {
@@ -1631,18 +1632,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.006,
+          "actionable_edge": 0.0977,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": -1.33
+          "ev": 16.55
         },
         "total": {
           "side": "over",
           "team": "Over",
           "line": 37.5,
-          "model_prob": 0.531,
+          "model_prob": 0.6947,
           "market_prob": 0.5,
-          "edge": 0.031,
+          "edge": 0.1947,
           "price": 1.87,
           "bookmaker": "betrivers",
           "movement": {
@@ -1661,14 +1662,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.031,
-          "edge_capped": false,
+          "actionable_edge": 0.1,
+          "edge_capped": true,
           "edge_suppressed": null,
-          "ev": -0.7
+          "ev": 29.91
         }
       },
       "best_market": "total",
-      "best_edge": 0.031,
+      "best_edge": 0.1,
       "market_movement": {
         "commence_time": "2026-12-06T21:05:00Z",
         "snapshots": 20,
@@ -1682,25 +1683,23 @@
         "latest_home_ml": 2.82,
         "ml_move": -0.0755
       },
-      "movement_against_any": true,
+      "movement_against_any": false,
       "weather_risk": false,
-      "suppressed_edges": [
-        "ml"
-      ],
+      "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.031,
+      "outlier_edge": 0.1947,
       "outlier_market": "total",
       "best_team": "Over",
       "blend_diff": -5.9871,
       "blend_conflict": false,
-      "model_spread": -4.7,
+      "model_spread": -7.8,
       "market_spread": 4.5,
-      "spread_edge": -0.2,
-      "model_total": 38.6,
+      "spread_edge": -3.3,
+      "model_total": 44.7,
       "market_total": 38.0,
-      "model_home_win_prob_pure": 0.374,
-      "model_spread_pure": -4.3,
-      "model_total_pure": 38.7,
+      "model_home_win_prob_pure": 0.253,
+      "model_spread_pure": -8.9,
+      "model_total_pure": 46.0,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -1721,7 +1720,7 @@
         "spread_move": 2.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": 0.6,
+      "total_edge": 6.7,
       "best_home_ml": {
         "price": 2.95,
         "bookmaker": "betus"
@@ -1758,23 +1757,23 @@
       "commence_time": "2026-12-06T21:05:00Z",
       "home_team": "DEN",
       "away_team": "MIA",
-      "model_home_win_prob": 0.857,
+      "model_home_win_prob": 0.884,
       "market_home_win_prob": 0.9079,
-      "edge": -0.0509,
-      "abs_edge": 0.0509,
-      "ev_home_ml": -8.301,
-      "ev_away_ml": 71.6,
-      "best_ev": 71.6,
+      "edge": -0.0239,
+      "abs_edge": 0.0239,
+      "ev_home_ml": -5.412,
+      "ev_away_ml": 39.2,
+      "best_ev": 39.2,
       "best_ev_side": "away",
-      "best_market_ev": 71.6,
+      "best_market_ev": 39.2,
       "markets": {
         "ml": {
           "side": "away",
           "team": "MIA",
           "line": null,
-          "model_prob": 0.143,
+          "model_prob": 0.116,
           "market_prob": 0.0921,
-          "edge": 0.0509,
+          "edge": 0.0239,
           "price": 12.0,
           "bookmaker": "fanduel",
           "movement": {
@@ -1793,18 +1792,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0509,
+          "actionable_edge": 0.0239,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 71.6
+          "ev": 39.2
         },
         "spread": {
           "side": "away",
           "team": "MIA",
           "line": 16.5,
-          "model_prob": 0.5685,
+          "model_prob": 0.5179,
           "market_prob": 0.5,
-          "edge": 0.0685,
+          "edge": 0.0179,
           "price": 2.0,
           "bookmaker": "lowvig",
           "movement": {
@@ -1823,18 +1822,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0685,
+          "actionable_edge": 0.0179,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 13.7
+          "ev": 3.58
         },
         "total": {
           "side": "over",
           "team": "Over",
           "line": 35.0,
-          "model_prob": 0.6972,
+          "model_prob": 0.8173,
           "market_prob": 0.5,
-          "edge": 0.1972,
+          "edge": 0.3173,
           "price": 1.88,
           "bookmaker": "lowvig",
           "movement": {
@@ -1853,14 +1852,13 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.1,
-          "edge_capped": true,
-          "edge_suppressed": null,
-          "ev": 31.07
+          "actionable_edge": 0.0,
+          "edge_suppressed": "total_disagreement",
+          "ev": 53.65
         }
       },
-      "best_market": "total",
-      "best_edge": 0.1,
+      "best_market": "ml",
+      "best_edge": 0.0239,
       "market_movement": {
         "commence_time": "2026-12-06T21:05:00Z",
         "snapshots": 2,
@@ -1877,20 +1875,20 @@
       "movement_against_any": false,
       "weather_risk": false,
       "suppressed_edges": [],
-      "outlier": false,
-      "outlier_edge": 0.1972,
+      "outlier": true,
+      "outlier_edge": 0.3173,
       "outlier_market": "total",
-      "best_team": "Over",
+      "best_team": "MIA",
       "blend_diff": 11.461,
       "blend_conflict": false,
-      "model_spread": 14.2,
+      "model_spread": 15.9,
       "market_spread": -16.5,
-      "spread_edge": -2.3,
-      "model_total": 42.3,
+      "spread_edge": -0.6,
+      "model_total": 47.8,
       "market_total": 36.0,
-      "model_home_win_prob_pure": 0.857,
-      "model_spread_pure": 14.2,
-      "model_total_pure": 42.3,
+      "model_home_win_prob_pure": 0.884,
+      "model_spread_pure": 15.9,
+      "model_total_pure": 47.8,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -1911,7 +1909,7 @@
         "spread_move": 0.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": 6.3,
+      "total_edge": 11.8,
       "best_home_ml": {
         "price": 1.07,
         "bookmaker": "draftkings"
@@ -1948,23 +1946,23 @@
       "commence_time": "2026-12-06T21:25:00Z",
       "home_team": "MIN",
       "away_team": "CAR",
-      "model_home_win_prob": 0.627,
+      "model_home_win_prob": 0.613,
       "market_home_win_prob": 0.7352,
-      "edge": -0.1082,
-      "abs_edge": 0.1082,
-      "ev_home_ml": -17.863,
-      "ev_away_ml": 38.01,
-      "best_ev": 38.01,
+      "edge": -0.1222,
+      "abs_edge": 0.1222,
+      "ev_home_ml": -19.697,
+      "ev_away_ml": 43.19,
+      "best_ev": 43.19,
       "best_ev_side": "away",
-      "best_market_ev": 38.01,
+      "best_market_ev": 43.19,
       "markets": {
         "ml": {
           "side": "away",
           "team": "CAR",
           "line": null,
-          "model_prob": 0.373,
+          "model_prob": 0.387,
           "market_prob": 0.2648,
-          "edge": 0.1082,
+          "edge": 0.1222,
           "price": 3.7,
           "bookmaker": "betus",
           "movement": {
@@ -1983,18 +1981,18 @@
             "reason": "away price drifted 6.2 pp"
           },
           "weather_risk": false,
-          "actionable_edge": 0.1082,
+          "actionable_edge": 0.1222,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 38.01
+          "ev": 43.19
         },
         "spread": {
           "side": "away",
           "team": "CAR",
           "line": 7.0,
-          "model_prob": 0.5802,
+          "model_prob": 0.5948,
           "market_prob": 0.5,
-          "edge": 0.0802,
+          "edge": 0.0948,
           "price": 1.94,
           "bookmaker": "lowvig",
           "movement": {
@@ -2013,18 +2011,18 @@
             "reason": "away line moved -2.5"
           },
           "weather_risk": false,
-          "actionable_edge": 0.0802,
+          "actionable_edge": 0.0948,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 12.56
+          "ev": 15.39
         },
         "total": {
           "side": "under",
           "team": "Under",
           "line": 44.5,
-          "model_prob": 0.6275,
+          "model_prob": 0.584,
           "market_prob": 0.5,
-          "edge": 0.1275,
+          "edge": 0.084,
           "price": 1.91,
           "bookmaker": "betus",
           "movement": {
@@ -2043,14 +2041,14 @@
             "reason": "total rose 2.0"
           },
           "weather_risk": false,
-          "actionable_edge": 0.1,
-          "edge_capped": true,
+          "actionable_edge": 0.084,
+          "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 19.85
+          "ev": 11.54
         }
       },
       "best_market": "ml",
-      "best_edge": 0.1082,
+      "best_edge": 0.1222,
       "market_movement": {
         "commence_time": "2026-12-06T21:25:00Z",
         "snapshots": 20,
@@ -2072,19 +2070,19 @@
         "total"
       ],
       "outlier": false,
-      "outlier_edge": 0.1275,
-      "outlier_market": "total",
+      "outlier_edge": 0.1222,
+      "outlier_market": "ml",
       "best_team": "CAR",
       "blend_diff": 4.1078,
       "blend_conflict": false,
-      "model_spread": 4.3,
+      "model_spread": 3.8,
       "market_spread": -7.0,
-      "spread_edge": -2.7,
-      "model_total": 39.9,
+      "spread_edge": -3.2,
+      "model_total": 41.5,
       "market_total": 44.0,
-      "model_home_win_prob_pure": 0.581,
-      "model_spread_pure": 2.7,
-      "model_total_pure": 38.8,
+      "model_home_win_prob_pure": 0.56,
+      "model_spread_pure": 2.0,
+      "model_total_pure": 40.8,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -2105,7 +2103,7 @@
         "spread_move": -2.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -4.1,
+      "total_edge": -2.5,
       "best_home_ml": {
         "price": 1.31,
         "bookmaker": "draftkings"
@@ -2142,25 +2140,25 @@
       "commence_time": "2026-12-06T21:25:00Z",
       "home_team": "NE",
       "away_team": "BUF",
-      "model_home_win_prob": 0.213,
+      "model_home_win_prob": 0.152,
       "market_home_win_prob": 0.2,
-      "edge": 0.013,
-      "abs_edge": 0.013,
-      "ev_home_ml": 19.28,
-      "ev_away_ml": -4.773,
-      "best_ev": 19.28,
-      "best_ev_side": "home",
-      "best_market_ev": 19.28,
+      "edge": -0.048,
+      "abs_edge": 0.048,
+      "ev_home_ml": -14.88,
+      "ev_away_ml": 2.608,
+      "best_ev": 2.608,
+      "best_ev_side": "away",
+      "best_market_ev": 22.85,
       "markets": {
         "ml": {
-          "side": "home",
-          "team": "NE",
+          "side": "away",
+          "team": "BUF",
           "line": null,
-          "model_prob": 0.213,
-          "market_prob": 0.2,
-          "edge": 0.013,
-          "price": 5.6,
-          "bookmaker": "fanduel",
+          "model_prob": 0.848,
+          "market_prob": 0.8,
+          "edge": 0.048,
+          "price": 1.21,
+          "bookmaker": "betonlineag",
           "movement": {
             "commence_time": "2026-12-06T21:25:00Z",
             "snapshots": 20,
@@ -2173,22 +2171,22 @@
             "open_home_ml": 6.795,
             "latest_home_ml": 4.8,
             "ml_move": 0.0612,
-            "against": false,
-            "reason": null
+            "against": true,
+            "reason": "away price drifted 6.1 pp"
           },
           "weather_risk": false,
-          "actionable_edge": 0.013,
+          "actionable_edge": 0.048,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 19.28
+          "ev": 2.61
         },
         "spread": {
           "side": "away",
           "team": "BUF",
           "line": -9.5,
-          "model_prob": 0.5329,
+          "model_prob": 0.6236,
           "market_prob": 0.5,
-          "edge": 0.0329,
+          "edge": 0.1236,
           "price": 1.97,
           "bookmaker": "lowvig",
           "movement": {
@@ -2207,18 +2205,18 @@
             "reason": "away line moved -4.0"
           },
           "weather_risk": false,
-          "actionable_edge": 0.0329,
+          "actionable_edge": 0.1236,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 4.98
+          "ev": 22.85
         },
         "total": {
           "side": "under",
           "team": "Under",
           "line": 43.5,
-          "model_prob": 0.7536,
+          "model_prob": 0.6355,
           "market_prob": 0.5,
-          "edge": 0.2536,
+          "edge": 0.1355,
           "price": 1.83,
           "bookmaker": "fanduel",
           "movement": {
@@ -2237,13 +2235,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0,
-          "edge_suppressed": "total_disagreement",
-          "ev": 37.91
+          "actionable_edge": 0.1,
+          "edge_capped": true,
+          "edge_suppressed": null,
+          "ev": 16.3
         }
       },
       "best_market": "spread",
-      "best_edge": 0.0329,
+      "best_edge": 0.1236,
       "market_movement": {
         "commence_time": "2026-12-06T21:25:00Z",
         "snapshots": 20,
@@ -2260,22 +2259,23 @@
       "movement_against_any": true,
       "weather_risk": false,
       "suppressed_edges": [
+        "ml",
         "spread"
       ],
-      "outlier": true,
-      "outlier_edge": 0.2536,
+      "outlier": false,
+      "outlier_edge": 0.1355,
       "outlier_market": "total",
       "best_team": "BUF",
       "blend_diff": -10.0731,
       "blend_conflict": false,
-      "model_spread": -10.6,
+      "model_spread": -13.7,
       "market_spread": 9.5,
-      "spread_edge": -1.1,
-      "model_total": 33.8,
+      "spread_edge": -4.2,
+      "model_total": 38.6,
       "market_total": 43.0,
-      "model_home_win_prob_pure": 0.219,
-      "model_spread_pure": -10.3,
-      "model_total_pure": 32.0,
+      "model_home_win_prob_pure": 0.132,
+      "model_spread_pure": -14.9,
+      "model_total_pure": 37.7,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -2296,7 +2296,7 @@
         "spread_move": -4.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -9.2,
+      "total_edge": -4.4,
       "best_home_ml": {
         "price": 5.6,
         "bookmaker": "fanduel"
@@ -2333,23 +2333,23 @@
       "commence_time": "2026-12-07T01:20:00Z",
       "home_team": "PIT",
       "away_team": "HOU",
-      "model_home_win_prob": 0.409,
+      "model_home_win_prob": 0.419,
       "market_home_win_prob": 0.4473,
-      "edge": -0.0383,
-      "abs_edge": 0.0383,
-      "ev_home_ml": -10.838,
-      "ev_away_ml": 2.834,
-      "best_ev": 2.834,
+      "edge": -0.0283,
+      "abs_edge": 0.0283,
+      "ev_home_ml": -8.658,
+      "ev_away_ml": 1.094,
+      "best_ev": 1.094,
       "best_ev_side": "away",
-      "best_market_ev": 7.84,
+      "best_market_ev": 15.73,
       "markets": {
         "ml": {
           "side": "away",
           "team": "HOU",
           "line": null,
-          "model_prob": 0.591,
+          "model_prob": 0.581,
           "market_prob": 0.5527,
-          "edge": 0.0383,
+          "edge": 0.0283,
           "price": 1.74,
           "bookmaker": "draftkings",
           "movement": {
@@ -2368,18 +2368,18 @@
             "reason": "away price drifted 3.4 pp"
           },
           "weather_risk": false,
-          "actionable_edge": 0.0383,
+          "actionable_edge": 0.0283,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 2.83
+          "ev": 1.09
         },
         "spread": {
           "side": "away",
           "team": "HOU",
           "line": -2.0,
-          "model_prob": 0.5329,
+          "model_prob": 0.5209,
           "market_prob": 0.5,
-          "edge": 0.0329,
+          "edge": 0.0209,
           "price": 1.89,
           "bookmaker": "bovada",
           "movement": {
@@ -2398,18 +2398,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0329,
+          "actionable_edge": 0.0209,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 0.72
+          "ev": -1.55
         },
         "total": {
           "side": "over",
           "team": "Over",
           "line": 38.5,
-          "model_prob": 0.5646,
+          "model_prob": 0.6059,
           "market_prob": 0.5,
-          "edge": 0.0646,
+          "edge": 0.1059,
           "price": 1.91,
           "bookmaker": "betus",
           "movement": {
@@ -2428,14 +2428,14 @@
             "reason": "total fell 5.0"
           },
           "weather_risk": true,
-          "actionable_edge": 0.0646,
-          "edge_capped": false,
+          "actionable_edge": 0.1,
+          "edge_capped": true,
           "edge_suppressed": null,
-          "ev": 7.84
+          "ev": 15.73
         }
       },
       "best_market": "total",
-      "best_edge": 0.0646,
+      "best_edge": 0.1,
       "market_movement": {
         "commence_time": "2026-12-07T01:20:00Z",
         "snapshots": 15,
@@ -2456,19 +2456,19 @@
         "total"
       ],
       "outlier": false,
-      "outlier_edge": 0.0646,
+      "outlier_edge": 0.1059,
       "outlier_market": "total",
       "best_team": "Over",
       "blend_diff": -3.191,
       "blend_conflict": false,
-      "model_spread": -3.1,
+      "model_spread": -2.7,
       "market_spread": 2.5,
-      "spread_edge": -0.6,
-      "model_total": 40.8,
+      "spread_edge": -0.2,
+      "model_total": 42.3,
       "market_total": 38.5,
-      "model_home_win_prob_pure": 0.401,
-      "model_spread_pure": -3.3,
-      "model_total_pure": 41.8,
+      "model_home_win_prob_pure": 0.413,
+      "model_spread_pure": -2.9,
+      "model_total_pure": 43.9,
       "market_adjustment": {
         "applied": true,
         "weights": {
@@ -2489,7 +2489,7 @@
         "spread_move": -0.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": 2.3,
+      "total_edge": 3.8,
       "best_home_ml": {
         "price": 2.18,
         "bookmaker": "fanduel"
@@ -2600,9 +2600,9 @@
           "side": "under",
           "team": "Under",
           "line": 52.0,
-          "model_prob": 0.6355,
+          "model_prob": 0.6275,
           "market_prob": 0.5,
-          "edge": 0.1355,
+          "edge": 0.1275,
           "price": 1.91,
           "bookmaker": "betmgm",
           "movement": {
@@ -2624,7 +2624,7 @@
           "actionable_edge": 0.1,
           "edge_capped": true,
           "edge_suppressed": null,
-          "ev": 21.38
+          "ev": 19.85
         }
       },
       "best_market": "ml",
@@ -2646,7 +2646,7 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.1355,
+      "outlier_edge": 0.1275,
       "outlier_market": "total",
       "best_team": "DAL",
       "blend_diff": 4.5115,
@@ -2654,11 +2654,11 @@
       "model_spread": 3.4,
       "market_spread": -6.5,
       "spread_edge": -3.1,
-      "model_total": 47.1,
+      "model_total": 47.4,
       "market_total": 51.5,
       "model_home_win_prob_pure": 0.602,
       "model_spread_pure": 3.4,
-      "model_total_pure": 47.1,
+      "model_total_pure": 47.4,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -2679,7 +2679,7 @@
         "spread_move": -0.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -4.4,
+      "total_edge": -4.1,
       "best_home_ml": {
         "price": 1.34,
         "bookmaker": "draftkings"
@@ -2790,9 +2790,9 @@
           "side": "under",
           "team": "Under",
           "line": 39.5,
-          "model_prob": 0.6168,
+          "model_prob": 0.6059,
           "market_prob": 0.5,
-          "edge": 0.1168,
+          "edge": 0.1059,
           "price": 1.88,
           "bookmaker": "lowvig",
           "movement": {
@@ -2814,7 +2814,7 @@
           "actionable_edge": 0.1,
           "edge_capped": true,
           "edge_suppressed": null,
-          "ev": 15.96
+          "ev": 13.91
         }
       },
       "best_market": "ml",
@@ -2844,11 +2844,11 @@
       "model_spread": 1.0,
       "market_spread": 5.75,
       "spread_edge": 6.75,
-      "model_total": 35.3,
+      "model_total": 35.7,
       "market_total": 39.0,
       "model_home_win_prob_pure": 0.531,
       "model_spread_pure": 1.0,
-      "model_total_pure": 35.3,
+      "model_total_pure": 35.7,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -2869,7 +2869,7 @@
         "spread_move": -0.75,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -3.7,
+      "total_edge": -3.3,
       "best_home_ml": {
         "price": 3.4,
         "bookmaker": "draftkings"
@@ -2980,9 +2980,9 @@
           "side": "over",
           "team": "Over",
           "line": 43.5,
-          "model_prob": 0.6059,
+          "model_prob": 0.5895,
           "market_prob": 0.5,
-          "edge": 0.1059,
+          "edge": 0.0895,
           "price": 1.87,
           "bookmaker": "draftkings",
           "movement": {
@@ -3001,14 +3001,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.1,
-          "edge_capped": true,
+          "actionable_edge": 0.0895,
+          "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 13.3
+          "ev": 10.24
         }
       },
-      "best_market": "total",
-      "best_edge": 0.1,
+      "best_market": "spread",
+      "best_edge": 0.0948,
       "market_movement": {
         "commence_time": "2026-12-13T18:00:00Z",
         "snapshots": 3,
@@ -3026,19 +3026,19 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.1059,
-      "outlier_market": "total",
-      "best_team": "Over",
+      "outlier_edge": 0.0948,
+      "outlier_market": "spread",
+      "best_team": "TB",
       "blend_diff": -4.6275,
       "blend_conflict": false,
       "model_spread": -0.7,
       "market_spread": -2.25,
       "spread_edge": -2.95,
-      "model_total": 47.3,
+      "model_total": 46.7,
       "market_total": 44.0,
       "model_home_win_prob_pure": 0.48,
       "model_spread_pure": -0.7,
-      "model_total_pure": 47.3,
+      "model_total_pure": 46.7,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -3059,7 +3059,7 @@
         "spread_move": 0.25,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": 3.3,
+      "total_edge": 2.7,
       "best_home_ml": {
         "price": 1.78,
         "bookmaker": "draftkings"
@@ -3096,25 +3096,25 @@
       "commence_time": "2026-12-13T18:00:00Z",
       "home_team": "CAR",
       "away_team": "NO",
-      "model_home_win_prob": 0.759,
+      "model_home_win_prob": 0.597,
       "market_home_win_prob": 0.7097,
-      "edge": 0.0493,
-      "abs_edge": 0.0493,
-      "ev_home_ml": 3.224,
-      "ev_away_ml": -18.06,
-      "best_ev": 3.224,
-      "best_ev_side": "home",
-      "best_market_ev": 14.29,
+      "edge": -0.1127,
+      "abs_edge": 0.1127,
+      "ev_home_ml": -18.808,
+      "ev_away_ml": 37.02,
+      "best_ev": 37.02,
+      "best_ev_side": "away",
+      "best_market_ev": 37.02,
       "markets": {
         "ml": {
-          "side": "home",
-          "team": "CAR",
+          "side": "away",
+          "team": "NO",
           "line": null,
-          "model_prob": 0.759,
-          "market_prob": 0.7097,
-          "edge": 0.0493,
-          "price": 1.36,
-          "bookmaker": "fanduel",
+          "model_prob": 0.403,
+          "market_prob": 0.2903,
+          "edge": 0.1127,
+          "price": 3.4,
+          "bookmaker": "draftkings",
           "movement": {
             "commence_time": "2026-12-13T18:00:00Z",
             "snapshots": 3,
@@ -3131,20 +3131,20 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0493,
+          "actionable_edge": 0.1127,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 3.22
+          "ev": 37.02
         },
         "spread": {
-          "side": "home",
-          "team": "CAR",
-          "line": -6.5,
-          "model_prob": 0.5861,
+          "side": "away",
+          "team": "NO",
+          "line": 6.5,
+          "model_prob": 0.5948,
           "market_prob": 0.5,
-          "edge": 0.0861,
-          "price": 1.95,
-          "bookmaker": "fanduel",
+          "edge": 0.0948,
+          "price": 2.0,
+          "bookmaker": "lowvig",
           "movement": {
             "commence_time": "2026-12-13T18:00:00Z",
             "snapshots": 3,
@@ -3161,18 +3161,18 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0861,
+          "actionable_edge": 0.0948,
           "edge_suppressed": null,
           "edge_capped": false,
-          "ev": 14.29
+          "ev": 18.96
         },
         "total": {
           "side": "over",
           "team": "Over",
           "line": 44.5,
-          "model_prob": 0.5197,
+          "model_prob": 0.559,
           "market_prob": 0.5,
-          "edge": 0.0197,
+          "edge": 0.059,
           "price": 1.96,
           "bookmaker": "draftkings",
           "movement": {
@@ -3191,14 +3191,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0197,
+          "actionable_edge": 0.059,
           "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 1.86
+          "ev": 9.56
         }
       },
-      "best_market": "spread",
-      "best_edge": 0.0861,
+      "best_market": "ml",
+      "best_edge": 0.1127,
       "market_movement": {
         "commence_time": "2026-12-13T18:00:00Z",
         "snapshots": 3,
@@ -3216,19 +3216,19 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.0861,
-      "outlier_market": "spread",
-      "best_team": "CAR",
+      "outlier_edge": 0.1127,
+      "outlier_market": "ml",
+      "best_team": "NO",
       "blend_diff": 2.3382,
       "blend_conflict": false,
-      "model_spread": 9.4,
+      "model_spread": 3.3,
       "market_spread": -6.5,
-      "spread_edge": 2.9,
-      "model_total": 45.2,
+      "spread_edge": -3.2,
+      "model_total": 46.6,
       "market_total": 44.75,
-      "model_home_win_prob_pure": 0.759,
-      "model_spread_pure": 9.4,
-      "model_total_pure": 45.2,
+      "model_home_win_prob_pure": 0.597,
+      "model_spread_pure": 3.3,
+      "model_total_pure": 46.6,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -3249,7 +3249,7 @@
         "spread_move": 0.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": 0.45,
+      "total_edge": 1.85,
       "best_home_ml": {
         "price": 1.36,
         "bookmaker": "fanduel"
@@ -3360,9 +3360,9 @@
           "side": "under",
           "team": "Under",
           "line": 40.5,
-          "model_prob": 0.7355,
+          "model_prob": 0.7446,
           "market_prob": 0.5,
-          "edge": 0.2355,
+          "edge": 0.2446,
           "price": 1.95,
           "bookmaker": "fanduel",
           "movement": {
@@ -3383,7 +3383,7 @@
           "weather_risk": false,
           "actionable_edge": 0.0,
           "edge_suppressed": "total_disagreement",
-          "ev": 43.42
+          "ev": 45.2
         }
       },
       "best_market": "spread",
@@ -3405,7 +3405,7 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": true,
-      "outlier_edge": 0.2355,
+      "outlier_edge": 0.2446,
       "outlier_market": "total",
       "best_team": "ATL",
       "blend_diff": 1.5735,
@@ -3413,11 +3413,11 @@
       "model_spread": -1.3,
       "market_spread": -1.5,
       "spread_edge": -2.8,
-      "model_total": 31.6,
+      "model_total": 31.2,
       "market_total": 40.5,
       "model_home_win_prob_pure": 0.461,
       "model_spread_pure": -1.3,
-      "model_total_pure": 31.6,
+      "model_total_pure": 31.2,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -3438,7 +3438,7 @@
         "spread_move": 0.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -8.9,
+      "total_edge": -9.3,
       "best_home_ml": {
         "price": 1.86,
         "bookmaker": "draftkings"
@@ -3739,9 +3739,9 @@
           "side": "under",
           "team": "Under",
           "line": 44.5,
-          "model_prob": 0.7166,
+          "model_prob": 0.7424,
           "market_prob": 0.5,
-          "edge": 0.2166,
+          "edge": 0.2424,
           "price": 1.92,
           "bookmaker": "draftkings",
           "movement": {
@@ -3762,7 +3762,7 @@
           "weather_risk": false,
           "actionable_edge": 0.0,
           "edge_suppressed": "total_disagreement",
-          "ev": 37.59
+          "ev": 42.54
         }
       },
       "best_market": "spread",
@@ -3784,7 +3784,7 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": true,
-      "outlier_edge": 0.2166,
+      "outlier_edge": 0.2424,
       "outlier_market": "total",
       "best_team": "MIA",
       "blend_diff": -14.1584,
@@ -3792,11 +3792,11 @@
       "model_spread": -9.3,
       "market_spread": 16.0,
       "spread_edge": 6.7,
-      "model_total": 36.4,
+      "model_total": 35.3,
       "market_total": 44.0,
       "model_home_win_prob_pure": 0.243,
       "model_spread_pure": -9.3,
-      "model_total_pure": 36.4,
+      "model_total_pure": 35.3,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -3817,7 +3817,7 @@
         "spread_move": -0.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -7.6,
+      "total_edge": -8.7,
       "best_home_ml": {
         "price": 10.8,
         "bookmaker": "fanduel"
@@ -4051,7 +4051,7 @@
       "ev_away_ml": -8.22,
       "best_ev": -0.362,
       "best_ev_side": "home",
-      "best_market_ev": 19.56,
+      "best_market_ev": 21.11,
       "markets": {
         "ml": {
           "side": "home",
@@ -4117,9 +4117,9 @@
           "side": "under",
           "team": "Under",
           "line": 42.5,
-          "model_prob": 0.6195,
+          "model_prob": 0.6275,
           "market_prob": 0.5,
-          "edge": 0.1195,
+          "edge": 0.1275,
           "price": 1.93,
           "bookmaker": "lowvig",
           "movement": {
@@ -4141,7 +4141,7 @@
           "actionable_edge": 0.1,
           "edge_capped": true,
           "edge_suppressed": null,
-          "ev": 19.56
+          "ev": 21.11
         }
       },
       "best_market": "total",
@@ -4163,7 +4163,7 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.1195,
+      "outlier_edge": 0.1275,
       "outlier_market": "total",
       "best_team": "Under",
       "blend_diff": null,
@@ -4171,11 +4171,11 @@
       "model_spread": 5.0,
       "market_spread": -3.25,
       "spread_edge": 1.75,
-      "model_total": 38.2,
+      "model_total": 37.9,
       "market_total": 42.5,
       "model_home_win_prob_pure": 0.647,
       "model_spread_pure": 5.0,
-      "model_total_pure": 38.2,
+      "model_total_pure": 37.9,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -4196,7 +4196,7 @@
         "spread_move": 0.25,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -4.3,
+      "total_edge": -4.6,
       "best_home_ml": {
         "price": 1.54,
         "bookmaker": "draftkings"
@@ -4241,7 +4241,7 @@
       "ev_away_ml": -0.834,
       "best_ev": -0.834,
       "best_ev_side": "away",
-      "best_market_ev": 10.49,
+      "best_market_ev": 14.7,
       "markets": {
         "ml": {
           "side": "away",
@@ -4307,9 +4307,9 @@
           "side": "under",
           "team": "Under",
           "line": 46.5,
-          "model_prob": 0.5785,
+          "model_prob": 0.6005,
           "market_prob": 0.5,
-          "edge": 0.0785,
+          "edge": 0.1005,
           "price": 1.91,
           "bookmaker": "draftkings",
           "movement": {
@@ -4328,14 +4328,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0785,
-          "edge_capped": false,
+          "actionable_edge": 0.1,
+          "edge_capped": true,
           "edge_suppressed": null,
-          "ev": 10.49
+          "ev": 14.7
         }
       },
       "best_market": "total",
-      "best_edge": 0.0785,
+      "best_edge": 0.1,
       "market_movement": {
         "commence_time": "2026-12-13T18:00:00Z",
         "snapshots": 3,
@@ -4353,7 +4353,7 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.0785,
+      "outlier_edge": 0.1005,
       "outlier_market": "total",
       "best_team": "Under",
       "blend_diff": -7.4335,
@@ -4361,11 +4361,11 @@
       "model_spread": -1.8,
       "market_spread": 2.0,
       "spread_edge": 0.2,
-      "model_total": 43.7,
+      "model_total": 42.9,
       "market_total": 46.0,
       "model_home_win_prob_pure": 0.446,
       "model_spread_pure": -1.8,
-      "model_total_pure": 43.7,
+      "model_total_pure": 42.9,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -4386,7 +4386,7 @@
         "spread_move": -0.5,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -2.3,
+      "total_edge": -3.1,
       "best_home_ml": {
         "price": 2.16,
         "bookmaker": "draftkings"
@@ -4621,7 +4621,7 @@
       "ev_away_ml": 0.86,
       "best_ev": 0.86,
       "best_ev_side": "away",
-      "best_market_ev": 22.78,
+      "best_market_ev": 18.61,
       "markets": {
         "ml": {
           "side": "away",
@@ -4687,9 +4687,9 @@
           "side": "over",
           "team": "Over",
           "line": 49.5,
-          "model_prob": 0.6329,
+          "model_prob": 0.6114,
           "market_prob": 0.5,
-          "edge": 0.1329,
+          "edge": 0.1114,
           "price": 1.94,
           "bookmaker": "draftkings",
           "movement": {
@@ -4711,7 +4711,7 @@
           "actionable_edge": 0.1,
           "edge_capped": true,
           "edge_suppressed": null,
-          "ev": 22.78
+          "ev": 18.61
         }
       },
       "best_market": "total",
@@ -4733,7 +4733,7 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.1329,
+      "outlier_edge": 0.1114,
       "outlier_market": "total",
       "best_team": "Over",
       "blend_diff": -3.1814,
@@ -4741,11 +4741,11 @@
       "model_spread": 0.3,
       "market_spread": -0.75,
       "spread_edge": -0.45,
-      "model_total": 54.3,
+      "model_total": 53.5,
       "market_total": 49.5,
       "model_home_win_prob_pure": 0.508,
       "model_spread_pure": 0.3,
-      "model_total_pure": 54.3,
+      "model_total_pure": 53.5,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -4766,7 +4766,7 @@
         "spread_move": -0.75,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": 4.8,
+      "total_edge": 4.0,
       "best_home_ml": {
         "price": 1.85,
         "bookmaker": "fanduel"
@@ -4874,14 +4874,14 @@
           "ev": 6.19
         },
         "total": {
-          "side": "under",
-          "team": "Under",
-          "line": 41.5,
-          "model_prob": 0.5113,
+          "side": "over",
+          "team": "Over",
+          "line": 41.0,
+          "model_prob": 0.5141,
           "market_prob": 0.5,
-          "edge": 0.0113,
-          "price": 1.95,
-          "bookmaker": "draftkings",
+          "edge": 0.0141,
+          "price": 1.93,
+          "bookmaker": "lowvig",
           "movement": {
             "commence_time": "2026-12-13T21:25:00Z",
             "snapshots": 3,
@@ -4898,10 +4898,10 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0113,
+          "actionable_edge": 0.0141,
           "edge_capped": false,
           "edge_suppressed": null,
-          "ev": -0.3
+          "ev": -0.78
         }
       },
       "best_market": "spread",
@@ -4931,11 +4931,11 @@
       "model_spread": 8.4,
       "market_spread": -7.0,
       "spread_edge": 1.4,
-      "model_total": 41.1,
+      "model_total": 41.5,
       "market_total": 41.25,
       "model_home_win_prob_pure": 0.735,
       "model_spread_pure": 8.4,
-      "model_total_pure": 41.1,
+      "model_total_pure": 41.5,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -4956,7 +4956,7 @@
         "spread_move": 0.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -0.15,
+      "total_edge": 0.25,
       "best_home_ml": {
         "price": 1.31,
         "bookmaker": "draftkings"
@@ -5001,7 +5001,7 @@
       "ev_away_ml": -8.045,
       "best_ev": 1.868,
       "best_ev_side": "home",
-      "best_market_ev": 13.13,
+      "best_market_ev": 11.54,
       "markets": {
         "ml": {
           "side": "home",
@@ -5067,9 +5067,9 @@
           "side": "under",
           "team": "Under",
           "line": 47.5,
-          "model_prob": 0.5923,
+          "model_prob": 0.584,
           "market_prob": 0.5,
-          "edge": 0.0923,
+          "edge": 0.084,
           "price": 1.91,
           "bookmaker": "betus",
           "movement": {
@@ -5088,14 +5088,14 @@
             "reason": null
           },
           "weather_risk": false,
-          "actionable_edge": 0.0923,
+          "actionable_edge": 0.084,
           "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 13.13
+          "ev": 11.54
         }
       },
       "best_market": "total",
-      "best_edge": 0.0923,
+      "best_edge": 0.084,
       "market_movement": {
         "commence_time": "2026-12-13T21:25:00Z",
         "snapshots": 3,
@@ -5113,7 +5113,7 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": false,
-      "outlier_edge": 0.0923,
+      "outlier_edge": 0.084,
       "outlier_market": "total",
       "best_team": "Under",
       "blend_diff": 2.9404,
@@ -5121,11 +5121,11 @@
       "model_spread": 5.2,
       "market_spread": -3.5,
       "spread_edge": 1.7,
-      "model_total": 44.2,
+      "model_total": 44.5,
       "market_total": 47.0,
       "model_home_win_prob_pure": 0.653,
       "model_spread_pure": 5.2,
-      "model_total_pure": 44.2,
+      "model_total_pure": 44.5,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -5146,7 +5146,7 @@
         "spread_move": 0.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": -2.8,
+      "total_edge": -2.5,
       "best_home_ml": {
         "price": 1.56,
         "bookmaker": "draftkings"
@@ -5447,9 +5447,9 @@
           "side": "over",
           "team": "Over",
           "line": 42.0,
-          "model_prob": 0.7733,
+          "model_prob": 0.7754,
           "market_prob": 0.5,
-          "edge": 0.2733,
+          "edge": 0.2754,
           "price": 1.93,
           "bookmaker": "lowvig",
           "movement": {
@@ -5470,7 +5470,7 @@
           "weather_risk": false,
           "actionable_edge": 0.0,
           "edge_suppressed": "total_disagreement",
-          "ev": 49.25
+          "ev": 49.65
         }
       },
       "best_market": "spread",
@@ -5492,7 +5492,7 @@
       "weather_risk": false,
       "suppressed_edges": [],
       "outlier": true,
-      "outlier_edge": 0.2733,
+      "outlier_edge": 0.2754,
       "outlier_market": "total",
       "best_team": "JAX",
       "blend_diff": 10.2963,
@@ -5500,11 +5500,11 @@
       "model_spread": 14.0,
       "market_spread": -6.5,
       "spread_edge": 7.5,
-      "model_total": 52.6,
+      "model_total": 52.7,
       "market_total": 42.25,
       "model_home_win_prob_pure": 0.854,
       "model_spread_pure": 14.0,
-      "model_total_pure": 52.6,
+      "model_total_pure": 52.7,
       "market_adjustment": {
         "applied": false,
         "weights": {
@@ -5525,7 +5525,7 @@
         "spread_move": 0.0,
         "source_timestamp": "2026-12-02T22:34:32.857165+00:00"
       },
-      "total_edge": 10.35,
+      "total_edge": 10.45,
       "best_home_ml": {
         "price": 1.34,
         "bookmaker": "fanduel"
