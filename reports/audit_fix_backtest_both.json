@@ -1,0 +1,577 @@
+{
+  "generated_at": "2026-12-04T02:50:25+00:00",
+  "note": "Pre-registered gate for the audit fixes; evidence only.",
+  "folds": [
+    {
+      "group": "QB",
+      "season": 2024,
+      "train_rows": 1251,
+      "test_rows": 686,
+      "n_baseline_features": 25,
+      "n_new_features": 36
+    },
+    {
+      "group": "QB",
+      "season": 2025,
+      "train_rows": 1937,
+      "test_rows": 677,
+      "n_baseline_features": 25,
+      "n_new_features": 36
+    },
+    {
+      "group": "QB",
+      "season": 2026,
+      "train_rows": 2614,
+      "test_rows": 410,
+      "n_baseline_features": 25,
+      "n_new_features": 36
+    },
+    {
+      "group": "RB",
+      "season": 2024,
+      "train_rows": 3236,
+      "test_rows": 1663,
+      "n_baseline_features": 29,
+      "n_new_features": 40
+    },
+    {
+      "group": "RB",
+      "season": 2025,
+      "train_rows": 4899,
+      "test_rows": 1696,
+      "n_baseline_features": 29,
+      "n_new_features": 40
+    },
+    {
+      "group": "RB",
+      "season": 2026,
+      "train_rows": 6595,
+      "test_rows": 1046,
+      "n_baseline_features": 29,
+      "n_new_features": 40
+    },
+    {
+      "group": "WR",
+      "season": 2024,
+      "train_rows": 4786,
+      "test_rows": 2501,
+      "n_baseline_features": 27,
+      "n_new_features": 38
+    },
+    {
+      "group": "WR",
+      "season": 2025,
+      "train_rows": 7287,
+      "test_rows": 2581,
+      "n_baseline_features": 27,
+      "n_new_features": 38
+    },
+    {
+      "group": "WR",
+      "season": 2026,
+      "train_rows": 9868,
+      "test_rows": 1613,
+      "n_baseline_features": 27,
+      "n_new_features": 38
+    },
+    {
+      "group": "TE",
+      "season": 2024,
+      "train_rows": 2349,
+      "test_rows": 1250,
+      "n_baseline_features": 26,
+      "n_new_features": 37
+    },
+    {
+      "group": "TE",
+      "season": 2025,
+      "train_rows": 3599,
+      "test_rows": 1320,
+      "n_baseline_features": 27,
+      "n_new_features": 38
+    },
+    {
+      "group": "TE",
+      "season": 2026,
+      "train_rows": 4919,
+      "test_rows": 877,
+      "n_baseline_features": 27,
+      "n_new_features": 38
+    },
+    {
+      "group": "K",
+      "season": 2024,
+      "train_rows": 1089,
+      "test_rows": 560,
+      "n_baseline_features": 12,
+      "n_new_features": 23
+    },
+    {
+      "group": "K",
+      "season": 2025,
+      "train_rows": 1649,
+      "test_rows": 562,
+      "n_baseline_features": 15,
+      "n_new_features": 26
+    },
+    {
+      "group": "K",
+      "season": 2026,
+      "train_rows": 2211,
+      "test_rows": 359,
+      "n_baseline_features": 19,
+      "n_new_features": 30
+    }
+  ],
+  "pooled": {
+    "baseline": {
+      "n": 17801,
+      "mae": 3.9686,
+      "bias": 0.0612,
+      "ci95": 0.0815
+    },
+    "new": {
+      "n": 17801,
+      "mae": 3.9428,
+      "bias": 0.0466,
+      "ci95": 0.0808
+    }
+  },
+  "by_season": {
+    "2024": {
+      "baseline": {
+        "n": 6660,
+        "mae": 4.0354,
+        "bias": 0.1097,
+        "ci95": 0.1348
+      },
+      "new": {
+        "n": 6660,
+        "mae": 3.9962,
+        "bias": 0.1141,
+        "ci95": 0.1335
+      }
+    },
+    "2025": {
+      "baseline": {
+        "n": 6836,
+        "mae": 3.9173,
+        "bias": -0.0472,
+        "ci95": 0.1301
+      },
+      "new": {
+        "n": 6836,
+        "mae": 3.89,
+        "bias": -0.0726,
+        "ci95": 0.129
+      }
+    },
+    "2026": {
+      "baseline": {
+        "n": 4305,
+        "mae": 3.9469,
+        "bias": 0.1582,
+        "ci95": 0.1651
+      },
+      "new": {
+        "n": 4305,
+        "mae": 3.944,
+        "bias": 0.1314,
+        "ci95": 0.1646
+      }
+    }
+  },
+  "by_position": {
+    "K": {
+      "baseline": {
+        "n": 1481,
+        "mae": 3.0568,
+        "bias": 0.2037,
+        "ci95": 0.1931
+      },
+      "new": {
+        "n": 1481,
+        "mae": 3.0788,
+        "bias": 0.2242,
+        "ci95": 0.1944
+      }
+    },
+    "QB": {
+      "baseline": {
+        "n": 1773,
+        "mae": 6.3664,
+        "bias": 0.0495,
+        "ci95": 0.3725
+      },
+      "new": {
+        "n": 1773,
+        "mae": 6.2006,
+        "bias": 0.0523,
+        "ci95": 0.3628
+      }
+    },
+    "RB": {
+      "baseline": {
+        "n": 4405,
+        "mae": 4.0927,
+        "bias": 0.1091,
+        "ci95": 0.1727
+      },
+      "new": {
+        "n": 4405,
+        "mae": 4.0809,
+        "bias": 0.092,
+        "ci95": 0.1724
+      }
+    },
+    "TE": {
+      "baseline": {
+        "n": 3447,
+        "mae": 3.1236,
+        "bias": -0.0616,
+        "ci95": 0.1466
+      },
+      "new": {
+        "n": 3447,
+        "mae": 3.1026,
+        "bias": -0.0647,
+        "ci95": 0.1458
+      }
+    },
+    "WR": {
+      "baseline": {
+        "n": 6695,
+        "mae": 3.8888,
+        "bias": 0.0645,
+        "ci95": 0.1294
+      },
+      "new": {
+        "n": 6695,
+        "mae": 3.8777,
+        "bias": 0.0332,
+        "ci95": 0.1289
+      }
+    }
+  },
+  "by_season_position": {
+    "2024": {
+      "K": {
+        "baseline": {
+          "n": 560,
+          "mae": 3.1231,
+          "bias": 0.3028,
+          "ci95": 0.3194
+        },
+        "new": {
+          "n": 560,
+          "mae": 3.1198,
+          "bias": 0.3791,
+          "ci95": 0.3213
+        }
+      },
+      "QB": {
+        "baseline": {
+          "n": 686,
+          "mae": 6.2727,
+          "bias": 0.0196,
+          "ci95": 0.5913
+        },
+        "new": {
+          "n": 686,
+          "mae": 6.1316,
+          "bias": 0.0535,
+          "ci95": 0.5772
+        }
+      },
+      "RB": {
+        "baseline": {
+          "n": 1663,
+          "mae": 4.07,
+          "bias": 0.1758,
+          "ci95": 0.2773
+        },
+        "new": {
+          "n": 1663,
+          "mae": 4.0554,
+          "bias": 0.182,
+          "ci95": 0.2773
+        }
+      },
+      "TE": {
+        "baseline": {
+          "n": 1250,
+          "mae": 3.1044,
+          "bias": -0.0328,
+          "ci95": 0.2398
+        },
+        "new": {
+          "n": 1250,
+          "mae": 3.0438,
+          "bias": -0.0243,
+          "ci95": 0.2356
+        }
+      },
+      "WR": {
+        "baseline": {
+          "n": 2501,
+          "mae": 4.0682,
+          "bias": 0.1184,
+          "ci95": 0.2215
+        },
+        "new": {
+          "n": 2501,
+          "mae": 4.0433,
+          "bias": 0.0953,
+          "ci95": 0.2198
+        }
+      }
+    },
+    "2025": {
+      "K": {
+        "baseline": {
+          "n": 562,
+          "mae": 3.0499,
+          "bias": 0.1278,
+          "ci95": 0.316
+        },
+        "new": {
+          "n": 562,
+          "mae": 3.0991,
+          "bias": 0.115,
+          "ci95": 0.32
+        }
+      },
+      "QB": {
+        "baseline": {
+          "n": 677,
+          "mae": 6.5493,
+          "bias": -0.1295,
+          "ci95": 0.6148
+        },
+        "new": {
+          "n": 677,
+          "mae": 6.3029,
+          "bias": -0.0712,
+          "ci95": 0.5958
+        }
+      },
+      "RB": {
+        "baseline": {
+          "n": 1696,
+          "mae": 4.0682,
+          "bias": -0.0163,
+          "ci95": 0.2786
+        },
+        "new": {
+          "n": 1696,
+          "mae": 4.049,
+          "bias": -0.0772,
+          "ci95": 0.2767
+        }
+      },
+      "TE": {
+        "baseline": {
+          "n": 1320,
+          "mae": 3.0615,
+          "bias": -0.0345,
+          "ci95": 0.2378
+        },
+        "new": {
+          "n": 1320,
+          "mae": 3.0597,
+          "bias": -0.0364,
+          "ci95": 0.2382
+        }
+      },
+      "WR": {
+        "baseline": {
+          "n": 2581,
+          "mae": 3.7543,
+          "bias": -0.0905,
+          "ci95": 0.1996
+        },
+        "new": {
+          "n": 2581,
+          "mae": 3.7495,
+          "bias": -0.1293,
+          "ci95": 0.199
+        }
+      }
+    },
+    "2026": {
+      "K": {
+        "baseline": {
+          "n": 359,
+          "mae": 2.9644,
+          "bias": 0.1681,
+          "ci95": 0.3767
+        },
+        "new": {
+          "n": 359,
+          "mae": 2.983,
+          "bias": 0.1536,
+          "ci95": 0.3761
+        }
+      },
+      "QB": {
+        "baseline": {
+          "n": 410,
+          "mae": 6.221,
+          "bias": 0.395,
+          "ci95": 0.7659
+        },
+        "new": {
+          "n": 410,
+          "mae": 6.1473,
+          "bias": 0.254,
+          "ci95": 0.7506
+        }
+      },
+      "RB": {
+        "baseline": {
+          "n": 1046,
+          "mae": 4.1685,
+          "bias": 0.2064,
+          "ci95": 0.3616
+        },
+        "new": {
+          "n": 1046,
+          "mae": 4.1731,
+          "bias": 0.223,
+          "ci95": 0.3626
+        }
+      },
+      "TE": {
+        "baseline": {
+          "n": 877,
+          "mae": 3.2444,
+          "bias": -0.1433,
+          "ci95": 0.295
+        },
+        "new": {
+          "n": 877,
+          "mae": 3.2511,
+          "bias": -0.1649,
+          "ci95": 0.2956
+        }
+      },
+      "WR": {
+        "baseline": {
+          "n": 1613,
+          "mae": 3.8258,
+          "bias": 0.2286,
+          "ci95": 0.262
+        },
+        "new": {
+          "n": 1613,
+          "mae": 3.826,
+          "bias": 0.1969,
+          "ci95": 0.2619
+        }
+      }
+    }
+  },
+  "ret_from_miss": {
+    "baseline": {
+      "n": 1901,
+      "mae": 3.1249,
+      "bias": -0.5953,
+      "ci95": 0.2027
+    },
+    "new": {
+      "n": 1901,
+      "mae": 2.9911,
+      "bias": -0.1861,
+      "ci95": 0.2005
+    }
+  },
+  "ret_from_miss_qb": {
+    "baseline": {
+      "n": 215,
+      "mae": 5.9538,
+      "bias": -1.9591,
+      "ci95": 0.9579
+    },
+    "new": {
+      "n": 215,
+      "mae": 5.5074,
+      "bias": -0.5632,
+      "ci95": 0.9459
+    }
+  },
+  "herbert": {
+    "baseline": {
+      "n": 45,
+      "mae": 5.6483,
+      "bias": 0.1599,
+      "ci95": 2.1167
+    },
+    "new": {
+      "n": 45,
+      "mae": 5.9029,
+      "bias": -0.0826,
+      "ci95": 2.1347
+    }
+  },
+  "herbert_2026": {
+    "baseline": {
+      "n": 10,
+      "mae": 4.1967,
+      "bias": -2.4151,
+      "ci95": 2.7548
+    },
+    "new": {
+      "n": 10,
+      "mae": 4.2158,
+      "bias": -2.6418,
+      "ci95": 2.5367
+    }
+  },
+  "intervals_2026": {
+    "QB": {
+      "n": 410,
+      "old_offset": 0.442,
+      "new_offset": 1.6358,
+      "old_coverage": 0.8,
+      "new_coverage": 0.8415
+    },
+    "RB": {
+      "n": 1046,
+      "old_offset": 0.0,
+      "new_offset": 0.1264,
+      "old_coverage": 0.8155,
+      "new_coverage": 0.8375
+    },
+    "WR": {
+      "n": 1613,
+      "old_offset": 0.0,
+      "new_offset": 0.0034,
+      "old_coverage": 0.8066,
+      "new_coverage": 0.8246
+    },
+    "TE": {
+      "n": 877,
+      "old_offset": 0.0,
+      "new_offset": 0.0,
+      "old_coverage": 0.878,
+      "new_coverage": 0.878
+    },
+    "K": {
+      "n": 359,
+      "old_offset": 0.3462,
+      "new_offset": 0.8608,
+      "old_coverage": 0.7994,
+      "new_coverage": 0.8607
+    }
+  },
+  "gate": {
+    "G1_pooled_mae": true,
+    "G2_2026_every_group": false,
+    "G3_pooled_every_group": false,
+    "G4_return_from_miss": true,
+    "G5_herbert_2026": false,
+    "G6_2026_bias": true,
+    "G7_interval_coverage": true,
+    "passed": false
+  }
+}

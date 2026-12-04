@@ -8,9 +8,11 @@ latest season, and writes ``predictions/players_week.json``.
 
 from __future__ import annotations
 
+import bisect
 import json
 import os
 import sys
+from collections import defaultdict
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(__file__) + "/../")
@@ -82,6 +84,38 @@ ROLL_COLS = [
     "st_snaps",
     "st_pct",
 ]
+
+# Causal availability features (Fix 1). All are computed from information that
+# is known strictly before the row's game.
+AVAILABILITY_COLS = [
+    "missed_team_games_prev",
+    "weeks_since_last_game",
+    "ret_from_miss",
+    "missed_prior_4",
+    "team_qb_changed_prior",
+    "team_qb_starts_prior4",
+]
+
+# Causal own-team offense context (Fix 2), lagged so only prior games are used.
+TEAM_CONTEXT_COLS = [
+    "team_pass_attempts_roll4",
+    "team_carries_roll4",
+    "team_plays_roll4",
+    "team_off_epa_roll4",
+    "team_points_roll4",
+]
+
+NEW_FEATURE_COLS = AVAILABILITY_COLS + TEAM_CONTEXT_COLS
+
+
+def audit_fixes_enabled() -> bool:
+    """Experimental audit features; off unless explicitly opted in.
+
+    The combined gate in ``reports/audit_fix_backtest_both.json`` did not pass
+    (K and Herbert 2026 regressed by ~0.02), so the scheduled production
+    retrain must keep using the frozen baseline features.
+    """
+    return os.environ.get("PLAYER_AUDIT_FIXES") == "1"
 
 
 def load_player_features() -> pl.DataFrame:
@@ -239,6 +273,307 @@ def enrich_context(df: pl.DataFrame) -> pl.DataFrame:
     return out.join(rest, on=["game_id", "team"], how="left")
 
 
+def _load_points_map() -> pl.DataFrame:
+    """Per team-game points scored, from the schedules table.
+
+    Returns a frame with ``season``, ``week``, ``team``, ``points`` (null when a
+    game has no score yet). An empty, correctly-typed frame is returned when the
+    schedule is unavailable so callers can join unconditionally.
+    """
+    empty = pl.DataFrame(
+        schema={"season": pl.Int32, "week": pl.Int32, "team": pl.Utf8, "points": pl.Float64}
+    )
+    path = None
+    for candidate in ["data/schedules.parquet", "data/schedules.csv"]:
+        if os.path.exists(candidate):
+            path = candidate
+            break
+    if path is None:
+        return empty
+    sched = pl.read_parquet(path) if path.endswith(".parquet") else pl.read_csv(path)
+    required = {"season", "week", "home_team", "away_team", "home_score", "away_score"}
+    if not required.issubset(set(sched.columns)):
+        return empty
+    home = sched.select(
+        "season",
+        "week",
+        pl.col("home_team").alias("team"),
+        pl.col("home_score").cast(pl.Float64, strict=False).alias("points"),
+    )
+    away = sched.select(
+        "season",
+        "week",
+        pl.col("away_team").alias("team"),
+        pl.col("away_score").cast(pl.Float64, strict=False).alias("points"),
+    )
+    return pl.concat([home, away])
+
+
+def _team_game_table(df: pl.DataFrame) -> pl.DataFrame:
+    """One row per team-game with offense volume, EPA, points and primary QB.
+
+    ``passing_epa`` + ``rushing_epa`` are summed per team-game (receiving EPA is
+    deliberately excluded so a pass is not counted twice). The primary QB is the
+    QB with the most ``attempts`` in that team-game.
+    """
+    if "team" not in df.columns or "season" not in df.columns or "week" not in df.columns:
+        return pl.DataFrame(
+            schema={
+                "season": pl.Int32,
+                "week": pl.Int32,
+                "team": pl.Utf8,
+                "pass_attempts": pl.Float64,
+                "carries": pl.Float64,
+                "plays": pl.Float64,
+                "off_epa": pl.Float64,
+                "points": pl.Float64,
+                "qb_id": pl.Utf8,
+            }
+        )
+
+    def _num(col: str) -> pl.Expr:
+        return pl.col(col).cast(pl.Float64, strict=False).fill_null(0.0)
+
+    attempts = _num("attempts") if "attempts" in df.columns else pl.lit(0.0)
+    carries = _num("carries") if "carries" in df.columns else pl.lit(0.0)
+    pass_epa = _num("passing_epa") if "passing_epa" in df.columns else pl.lit(0.0)
+    rush_epa = _num("rushing_epa") if "rushing_epa" in df.columns else pl.lit(0.0)
+
+    tg = (
+        df.group_by(["season", "week", "team"])
+        .agg(
+            attempts.sum().alias("pass_attempts"),
+            carries.sum().alias("carries"),
+            (attempts + carries).sum().alias("plays"),
+            (pass_epa + rush_epa).sum().alias("off_epa"),
+        )
+        .sort(["team", "season", "week"])
+    )
+
+    id_col = (
+        "player_id"
+        if "player_id" in df.columns
+        else ("gsis_id" if "gsis_id" in df.columns else "player_name")
+    )
+    if {"position", "attempts", id_col}.issubset(df.columns):
+        qb = df.filter(
+            (pl.col("position") == "QB")
+            & pl.col("attempts").is_not_null()
+            & (pl.col("attempts") > 0)
+        )
+    else:
+        qb = df.head(0)
+    if qb.height:
+        primary = (
+            qb.sort(["team", "season", "week", "attempts"])
+            .group_by(["season", "week", "team"])
+            .agg(pl.col(id_col).last().alias("qb_id"))
+        )
+        tg = tg.join(primary, on=["season", "week", "team"], how="left")
+    else:
+        tg = tg.with_columns(pl.lit(None, dtype=pl.Utf8).alias("qb_id"))
+
+    tg = tg.join(_load_points_map(), on=["season", "week", "team"], how="left").with_columns(
+        pl.col("points").fill_null(0.0)
+    )
+    return tg
+
+
+def _roll4(history: list[dict]) -> dict:
+    """Mean of the (up to) four prior team-games for each team-context column."""
+    n = len(history)
+    if n == 0:
+        return {col: 0.0 for col in TEAM_CONTEXT_COLS}
+
+    def _mean(key: str) -> float:
+        return float(sum(g.get(key) or 0.0 for g in history) / n)
+
+    return {
+        "team_pass_attempts_roll4": _mean("pass_attempts"),
+        "team_carries_roll4": _mean("carries"),
+        "team_plays_roll4": _mean("plays"),
+        "team_off_epa_roll4": _mean("off_epa"),
+        "team_points_roll4": _mean("points"),
+    }
+
+
+def _qb_prior_features(history: list[dict], prev_qb, prev2_qb) -> tuple[int, int]:
+    """(team_qb_changed_prior, team_qb_starts_prior4) from prior team-games only."""
+    if prev_qb is not None and prev2_qb is not None:
+        changed = 1 if prev_qb != prev2_qb else 0
+    else:
+        changed = 0
+    starts = len({g.get("qb_id") for g in history if g.get("qb_id") is not None})
+    return changed, starts
+
+
+def _team_context_from_table(tg: pl.DataFrame) -> tuple[pl.DataFrame, dict]:
+    """Training (lagged) team-context columns and next-game values per team."""
+    train_rows: list[dict] = []
+    next_map: dict[str, dict] = {}
+    if tg.height == 0:
+        return pl.DataFrame(
+            schema={
+                "season": pl.Int32,
+                "week": pl.Int32,
+                "team": pl.Utf8,
+                **{c: pl.Float64 for c in TEAM_CONTEXT_COLS},
+                "team_qb_changed_prior": pl.Int32,
+                "team_qb_starts_prior4": pl.Int32,
+            }
+        ), next_map
+
+    groups: dict[tuple, list[dict]] = defaultdict(list)
+    for row in tg.sort(["team", "season", "week"]).to_dicts():
+        groups[(row["team"], row["season"])].append(row)
+
+    for (team, season), games in sorted(groups.items(), key=lambda kv: (kv[0][0], kv[0][1])):
+        games.sort(key=lambda g: g["week"])
+        for i, game in enumerate(games):
+            history = games[max(0, i - 4):i]
+            feat = _roll4(history)
+            prev_qb = games[i - 1]["qb_id"] if i >= 1 else None
+            prev2_qb = games[i - 2]["qb_id"] if i >= 2 else None
+            changed, starts = _qb_prior_features(history, prev_qb, prev2_qb)
+            feat.update(
+                {
+                    "season": season,
+                    "week": game["week"],
+                    "team": team,
+                    "team_qb_changed_prior": changed,
+                    "team_qb_starts_prior4": starts,
+                }
+            )
+            train_rows.append(feat)
+
+        # The next game after the most recent completed one.
+        history = games[-4:]
+        nxt = _roll4(history)
+        prev_qb = games[-1]["qb_id"] if len(games) >= 1 else None
+        prev2_qb = games[-2]["qb_id"] if len(games) >= 2 else None
+        changed, starts = _qb_prior_features(history, prev_qb, prev2_qb)
+        nxt.update({"team_qb_changed_prior": changed, "team_qb_starts_prior4": starts})
+        next_map[team] = nxt
+
+    schema = {
+        "season": pl.Int32,
+        "week": pl.Int32,
+        "team": pl.Utf8,
+        **{c: pl.Float64 for c in TEAM_CONTEXT_COLS},
+        "team_qb_changed_prior": pl.Int32,
+        "team_qb_starts_prior4": pl.Int32,
+    }
+    return pl.DataFrame(train_rows, schema=schema), next_map
+
+
+def _availability_structure(df: pl.DataFrame, id_col: str):
+    """Pre-compute team-game weeks, primary QBs and player appearances."""
+    team_weeks: dict[tuple, list[int]] = defaultdict(list)
+    for row in df.select("season", "week", "team").unique().to_dicts():
+        team_weeks[(row["season"], row["team"])].append(int(row["week"]))
+    for key in team_weeks:
+        team_weeks[key] = sorted(set(team_weeks[key]))
+
+    appear: dict[tuple, set[int]] = defaultdict(set)
+    for row in df.select(id_col, "season", "week").to_dicts():
+        appear[(row[id_col], row["season"])].add(int(row["week"]))
+    return team_weeks, appear
+
+
+def _availability_for(
+    pid: str,
+    season: int,
+    team: str,
+    prev_week: int | None,
+    current_week: int,
+    team_weeks: dict,
+    appear: dict,
+) -> dict:
+    """Causal availability features for one player-week query."""
+    weeks = team_weeks.get((season, team), [])
+    if prev_week is None:
+        missed_prev = 0
+        weeks_since = 0
+    else:
+        lo = bisect.bisect_right(weeks, prev_week)
+        hi = bisect.bisect_left(weeks, current_week)
+        missed_prev = max(0, hi - lo)
+        weeks_since = min(10, max(0, current_week - prev_week))
+
+    lo_w, hi_w = current_week - 4, current_week - 1
+    candidates = weeks[
+        bisect.bisect_left(weeks, lo_w):bisect.bisect_right(weeks, hi_w)
+    ]
+    played = appear.get((pid, season), set())
+    missed_prior4 = sum(1 for w in candidates if w not in played)
+
+    return {
+        "missed_team_games_prev": int(missed_prev),
+        "weeks_since_last_game": int(weeks_since),
+        "ret_from_miss": 1 if missed_prev >= 1 else 0,
+        "missed_prior_4": int(missed_prior4),
+    }
+
+
+def _previous_week_expr(id_col: str) -> pl.Expr:
+    """Previous appearance week within the same season (null on first game)."""
+    prev = pl.col("week").shift(1).over(id_col)
+    same = pl.col("season") == pl.col("season").shift(1).over(id_col)
+    return pl.when(same).then(prev).otherwise(None)
+
+
+def _add_availability_features(df: pl.DataFrame, id_col: str) -> pl.DataFrame:
+    """Attach the causal availability columns to a player-level frame.
+
+    Only the four per-player columns are added here; the two ``team_qb_*``
+    columns come from the team-game table so they are identical for every
+    player on a team.
+    """
+    base_cols = AVAILABILITY_COLS[:4]
+    if "team" not in df.columns:
+        return df.with_columns([pl.lit(0).alias(c) for c in base_cols])
+
+    team_weeks, appear = _availability_structure(df, id_col)
+    ordered = df.with_columns(_previous_week_expr(id_col).alias("_prev_week"))
+    records = []
+    for row in ordered.select(id_col, "season", "week", "team", "_prev_week").to_dicts():
+        records.append(
+            _availability_for(
+                row[id_col],
+                int(row["season"]),
+                row["team"],
+                row["_prev_week"],
+                int(row["week"]),
+                team_weeks,
+                appear,
+            )
+        )
+    avail = pl.DataFrame(records, schema={c: pl.Int32 for c in base_cols})
+    return df.with_columns(avail)
+
+
+def _availability_next(
+    df: pl.DataFrame, id_col: str, week_by_team: dict
+) -> dict[str, dict]:
+    """Availability features for each player's next game."""
+    if "team" not in df.columns or df.height == 0:
+        return {}
+    team_weeks, appear = _availability_structure(df, id_col)
+    latest = (
+        df.sort(["season", "week"]).group_by(id_col).agg(pl.all().last())
+    )
+    out: dict[str, dict] = {}
+    for row in latest.iter_rows(named=True):
+        team = row.get("team")
+        season = int(row["season"])
+        prev_week = int(row["week"])
+        current_week = week_by_team.get(team, prev_week + 1)
+        out[row[id_col]] = _availability_for(
+            row[id_col], season, team, prev_week, int(current_week), team_weeks, appear
+        )
+    return out
+
+
 def build_rolling(df: pl.DataFrame) -> tuple[pl.DataFrame, str]:
     id_col = "player_id" if "player_id" in df.columns else ("gsis_id" if "gsis_id" in df.columns else "player_name")
     df = df.sort([id_col, "season", "week"])
@@ -268,16 +603,43 @@ def build_rolling(df: pl.DataFrame) -> tuple[pl.DataFrame, str]:
                 ).alias(f"trend_{col}")
             )
     out = out.with_columns((pl.col("game_num") - 1).alias("games_played"))
+
+    if audit_fixes_enabled():
+        # Fix 1: causal availability features (pre-game information only).
+        out = _add_availability_features(out, id_col)
+
+        # Fix 2: causal own-team offense context, lagged to prior team-games.
+        if "team" in out.columns:
+            team_train, _ = _team_context_from_table(_team_game_table(out))
+            out = out.join(team_train, on=["season", "week", "team"], how="left")
+        for col in TEAM_CONTEXT_COLS:
+            if col not in out.columns:
+                out = out.with_columns(pl.lit(0.0).alias(col))
+            else:
+                out = out.with_columns(pl.col(col).fill_null(0.0))
+        for col in ("team_qb_changed_prior", "team_qb_starts_prior4"):
+            if col not in out.columns:
+                out = out.with_columns(pl.lit(0).alias(col))
+            else:
+                out = out.with_columns(pl.col(col).fill_null(0).cast(pl.Int32))
+
     return out, id_col
 
 
-def inference_rolling(df: pl.DataFrame, id_col: str) -> dict[str, dict]:
+def inference_rolling(
+    df: pl.DataFrame, id_col: str, week_by_team: dict | None = None
+) -> dict[str, dict]:
     """Rolling features for the next game, including the last completed one.
 
     ``build_rolling`` shifts each row by one game because a row's features must
     not see its own result. The newest row therefore excludes the most recent
     game, which is exactly the game the next projection should learn from.
+
+    ``week_by_team`` maps a team to the week of its upcoming game; it is used to
+    compute the causal availability features for that game. When omitted the
+    next week is assumed to be the player's last appearance week plus one.
     """
+    week_by_team = week_by_team or {}
     infer_stats = (
         df.sort(["season", "week"])
         .group_by(id_col)
@@ -303,7 +665,27 @@ def inference_rolling(df: pl.DataFrame, id_col: str) -> dict[str, dict]:
             ]
         )
     )
-    return {row[id_col]: row for row in infer_stats.iter_rows(named=True)}
+    result = {row[id_col]: row for row in infer_stats.iter_rows(named=True)}
+
+    if audit_fixes_enabled():
+        # Fix 1: causal availability features for the upcoming game.
+        for pid, feat in _availability_next(df, id_col, week_by_team).items():
+            result.setdefault(pid, {}).update(feat)
+
+        # Fix 2: causal own-team offense context for the upcoming game.
+        if "team" in df.columns and df.height:
+            _, next_map = _team_context_from_table(_team_game_table(df))
+            latest = df.sort(["season", "week"]).group_by(id_col).agg(pl.all().last())
+            for row in latest.iter_rows(named=True):
+                nf = next_map.get(row.get("team"))
+                if nf:
+                    result.setdefault(row[id_col], {}).update(nf)
+
+        # Keep the schema stable even when a column could not be derived.
+        for row in result.values():
+            for col in NEW_FEATURE_COLS:
+                row.setdefault(col, 0)
+    return result
 
 
 def feature_cols(df: pl.DataFrame) -> list[str]:
@@ -314,7 +696,60 @@ def feature_cols(df: pl.DataFrame) -> list[str]:
     for extra in ["is_home", "rest_days", "opp_def_rating", "div_game"]:
         if extra in df.columns:
             cols.append(extra)
+    if audit_fixes_enabled():
+        for extra in NEW_FEATURE_COLS:
+            if extra in df.columns:
+                cols.append(extra)
     return cols
+
+
+def _fit_quantile(X, y, quantile: float):
+    model = HistGradientBoostingRegressor(
+        loss="quantile",
+        quantile=quantile,
+        max_iter=200,
+        learning_rate=0.05,
+        max_depth=3,
+        random_state=42,
+    )
+    model.fit(X, y)
+    return model
+
+
+def _adaptive_conformity_offset(
+    data: pl.DataFrame,
+    features: list[str],
+    prior_seasons: list[int],
+    pct: float,
+) -> float:
+    """Pooled CQR offset from prior seasons' out-of-fold conformity scores.
+
+    For each prior season ``p`` a quantile model is trained on seasons ``< p``
+    and scored on ``p`` (expanding-window, out-of-fold). The conformity scores
+    are pooled and reduced with ``pct`` (0.82 by default) so the interval adapts
+    to recent seasons instead of reusing one stale constant.
+    """
+    scores: list[float] = []
+    cols = [c for c in features if c in data.columns]
+    if not cols:
+        return 0.0
+    for p in prior_seasons:
+        train = data.filter(pl.col("season") < p)
+        test = data.filter(pl.col("season") == p)
+        if train.height < 50 or test.height < 10:
+            continue
+        X_train = train.select(cols).to_numpy()
+        y_train = train["fantasy_points"].to_numpy()
+        X_test = test.select(cols).to_numpy()
+        y_test = test["fantasy_points"].to_numpy()
+        q10 = _fit_quantile(X_train, y_train, 0.1)
+        q90 = _fit_quantile(X_train, y_train, 0.9)
+        scores.extend(
+            np.maximum(q10.predict(X_test) - y_test, y_test - q90.predict(X_test)).tolist()
+        )
+    if not scores:
+        return 0.0
+    return float(np.quantile(scores, pct))
 
 
 def train_group(df: pl.DataFrame, group: str, positions: list[str]):
@@ -377,7 +812,15 @@ def train_group(df: pl.DataFrame, group: str, positions: list[str]):
     # 80th percentile of its out-of-fold conformity scores so the nominal 80%
     # interval stops under-covering (worst for K and TE).
     conformity = np.maximum(q10_pred - y_test, y_test - q90_pred)
-    offset = float(np.quantile(conformity, 0.8))
+    if audit_fixes_enabled():
+        # Pooled walk-forward offset: prior seasons' out-of-fold conformity plus
+        # the current test season, at the 82nd percentile. A single test-season
+        # constant under-covered QB/K (see reports/model_audit.md).
+        prior_seasons = [s for s in seasons if s < test_season][-2:]
+        pooled_offset = _adaptive_conformity_offset(data, cols, prior_seasons, 0.82)
+        offset = max(pooled_offset, float(np.quantile(conformity, 0.80)))
+    else:
+        offset = float(np.quantile(conformity, 0.8))
     adjusted_coverage = float(
         np.mean((y_test >= (q10_pred - offset)) & (y_test <= (q90_pred + offset)))
     )
@@ -554,7 +997,15 @@ def predict_latest(
     # newest row's stored features still exclude the most recent completed game.
     # The next game's features must include it (a QB who threw for 300 yards in
     # his last start was being priced as if that game never happened).
-    infer_map = inference_rolling(df, id_col)
+    infer_map = inference_rolling(
+        df,
+        id_col,
+        {
+            team: ctx.get("week")
+            for team, ctx in upcoming_ctx.items()
+            if ctx.get("week") is not None
+        },
+    )
 
     recent_cols = [
         "fantasy_points",
@@ -632,6 +1083,11 @@ def predict_latest(
                             - (infer.get(f"roll_{base}") or 0.0)
                         )
                     )
+                elif c in NEW_FEATURE_COLS:
+                    # Availability / team-context features are computed for the
+                    # upcoming game in the inference map; never read the stale
+                    # pre-game value stored on the player's last stats row.
+                    values.append(float(infer.get(c) or 0.0))
                 else:
                     values.append(float(stats.get(c) or 0.0))
             fantasy = float(model.predict([values])[0])

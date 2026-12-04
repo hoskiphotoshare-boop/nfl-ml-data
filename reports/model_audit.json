@@ -1,0 +1,1817 @@
+{
+  "generated_at": "2026-12-04T02:34:44+00:00",
+  "note": "Systematic-hole audit of OOF base_pred (expanding-window, seasons 2023-2026). residual = fantasy_points - base_pred. Flag rule: |bias|>=0.5 AND sign consistent across >=2 seasons with n>=30/season. Read-only; no production files changed.",
+  "anchor": {
+    "pooled_oof": {
+      "n": 24407,
+      "mae": 3.979,
+      "bias": 0.031
+    },
+    "season_2026_mae": 3.947,
+    "comment": "Matches known-healthy result; model not broken."
+  },
+  "coverage": {
+    "2022": {
+      "rows": 6768,
+      "named": {
+        "pass_play_participation": {
+          "nonnull": 0.865,
+          "constant": false
+        },
+        "expected_fantasy_points": {
+          "nonnull": 0.8257,
+          "constant": false
+        },
+        "snap_share": {
+          "nonnull": 0.9999,
+          "constant": false
+        },
+        "target_share": {
+          "nonnull": 1.0,
+          "constant": false
+        },
+        "carry_share": {
+          "nonnull": 1.0,
+          "constant": false
+        }
+      },
+      "worst20": [
+        {
+          "col": "career_fantasy_points_pg",
+          "nonnull": 0.0,
+          "constant": false
+        },
+        {
+          "col": "injury_status",
+          "nonnull": 0.0443,
+          "constant": true
+        },
+        {
+          "col": "state_trend_cpoe",
+          "nonnull": 0.0751,
+          "constant": false
+        },
+        {
+          "col": "state_trend_time_to_throw",
+          "nonnull": 0.0751,
+          "constant": false
+        },
+        {
+          "col": "state_roll_cpoe",
+          "nonnull": 0.0788,
+          "constant": false
+        },
+        {
+          "col": "state_roll_time_to_throw",
+          "nonnull": 0.0788,
+          "constant": false
+        },
+        {
+          "col": "cpoe",
+          "nonnull": 0.0829,
+          "constant": false
+        },
+        {
+          "col": "time_to_throw",
+          "nonnull": 0.0829,
+          "constant": false
+        },
+        {
+          "col": "ryoe_per_att",
+          "nonnull": 0.0839,
+          "constant": false
+        },
+        {
+          "col": "state_trend_pressure_rate",
+          "nonnull": 0.0879,
+          "constant": false
+        },
+        {
+          "col": "state_roll_pressure_rate",
+          "nonnull": 0.0968,
+          "constant": false
+        },
+        {
+          "col": "pressure_rate",
+          "nonnull": 0.0999,
+          "constant": false
+        },
+        {
+          "col": "pass_drops",
+          "nonnull": 0.0999,
+          "constant": false
+        },
+        {
+          "col": "passing_epa",
+          "nonnull": 0.1011,
+          "constant": false
+        },
+        {
+          "col": "practice_status",
+          "nonnull": 0.1532,
+          "constant": false
+        },
+        {
+          "col": "state_trend_yac_per_rec",
+          "nonnull": 0.1848,
+          "constant": false
+        },
+        {
+          "col": "state_trend_separation",
+          "nonnull": 0.1853,
+          "constant": false
+        },
+        {
+          "col": "yac_per_rec",
+          "nonnull": 0.1974,
+          "constant": false
+        },
+        {
+          "col": "separation",
+          "nonnull": 0.1978,
+          "constant": false
+        },
+        {
+          "col": "cushion",
+          "nonnull": 0.1978,
+          "constant": false
+        }
+      ],
+      "fully_null": [
+        "career_fantasy_points_pg"
+      ],
+      "constant_nonnull": [
+        "injury_status",
+        "roster_status",
+        "vacated_target_share",
+        "vacated_carry_share",
+        "state_roll_vacated_target_share",
+        "state_trend_vacated_target_share",
+        "state_roll_vacated_carry_share",
+        "state_trend_vacated_carry_share"
+      ]
+    },
+    "2023": {
+      "rows": 6751,
+      "named": {
+        "pass_play_participation": {
+          "nonnull": 0.8702,
+          "constant": false
+        },
+        "expected_fantasy_points": {
+          "nonnull": 0.831,
+          "constant": false
+        },
+        "snap_share": {
+          "nonnull": 1.0,
+          "constant": false
+        },
+        "target_share": {
+          "nonnull": 1.0,
+          "constant": false
+        },
+        "carry_share": {
+          "nonnull": 1.0,
+          "constant": false
+        }
+      },
+      "worst20": [
+        {
+          "col": "injury_status",
+          "nonnull": 0.0427,
+          "constant": false
+        },
+        {
+          "col": "state_trend_cpoe",
+          "nonnull": 0.0835,
+          "constant": false
+        },
+        {
+          "col": "state_trend_time_to_throw",
+          "nonnull": 0.0835,
+          "constant": false
+        },
+        {
+          "col": "ryoe_per_att",
+          "nonnull": 0.0847,
+          "constant": false
+        },
+        {
+          "col": "cpoe",
+          "nonnull": 0.0849,
+          "constant": false
+        },
+        {
+          "col": "time_to_throw",
+          "nonnull": 0.0849,
+          "constant": false
+        },
+        {
+          "col": "state_roll_cpoe",
+          "nonnull": 0.0917,
+          "constant": false
+        },
+        {
+          "col": "state_roll_time_to_throw",
+          "nonnull": 0.0917,
+          "constant": false
+        },
+        {
+          "col": "state_trend_pressure_rate",
+          "nonnull": 0.1009,
+          "constant": false
+        },
+        {
+          "col": "pressure_rate",
+          "nonnull": 0.1028,
+          "constant": false
+        },
+        {
+          "col": "pass_drops",
+          "nonnull": 0.1028,
+          "constant": false
+        },
+        {
+          "col": "passing_epa",
+          "nonnull": 0.1053,
+          "constant": false
+        },
+        {
+          "col": "state_roll_pressure_rate",
+          "nonnull": 0.1138,
+          "constant": false
+        },
+        {
+          "col": "practice_status",
+          "nonnull": 0.1567,
+          "constant": false
+        },
+        {
+          "col": "state_trend_yac_per_rec",
+          "nonnull": 0.1992,
+          "constant": false
+        },
+        {
+          "col": "yac_per_rec",
+          "nonnull": 0.1995,
+          "constant": false
+        },
+        {
+          "col": "state_trend_separation",
+          "nonnull": 0.1998,
+          "constant": false
+        },
+        {
+          "col": "separation",
+          "nonnull": 0.2001,
+          "constant": false
+        },
+        {
+          "col": "cushion",
+          "nonnull": 0.2001,
+          "constant": false
+        },
+        {
+          "col": "state_trend_adot",
+          "nonnull": 0.2834,
+          "constant": false
+        }
+      ],
+      "fully_null": [],
+      "constant_nonnull": [
+        "roster_status",
+        "vacated_carry_share",
+        "state_roll_vacated_carry_share",
+        "state_trend_vacated_carry_share"
+      ]
+    },
+    "2024": {
+      "rows": 6795,
+      "named": {
+        "pass_play_participation": {
+          "nonnull": 0.8592,
+          "constant": false
+        },
+        "expected_fantasy_points": {
+          "nonnull": 0.8163,
+          "constant": false
+        },
+        "snap_share": {
+          "nonnull": 0.9993,
+          "constant": false
+        },
+        "target_share": {
+          "nonnull": 1.0,
+          "constant": false
+        },
+        "carry_share": {
+          "nonnull": 1.0,
+          "constant": false
+        }
+      },
+      "worst20": [
+        {
+          "col": "injury_status",
+          "nonnull": 0.0371,
+          "constant": false
+        },
+        {
+          "col": "ryoe_per_att",
+          "nonnull": 0.0814,
+          "constant": false
+        },
+        {
+          "col": "state_trend_cpoe",
+          "nonnull": 0.0833,
+          "constant": false
+        },
+        {
+          "col": "state_trend_time_to_throw",
+          "nonnull": 0.0833,
+          "constant": false
+        },
+        {
+          "col": "cpoe",
+          "nonnull": 0.0837,
+          "constant": false
+        },
+        {
+          "col": "time_to_throw",
+          "nonnull": 0.0837,
+          "constant": false
+        },
+        {
+          "col": "state_roll_cpoe",
+          "nonnull": 0.0946,
+          "constant": false
+        },
+        {
+          "col": "state_roll_time_to_throw",
+          "nonnull": 0.0946,
+          "constant": false
+        },
+        {
+          "col": "state_trend_pressure_rate",
+          "nonnull": 0.0993,
+          "constant": false
+        },
+        {
+          "col": "pressure_rate",
+          "nonnull": 0.101,
+          "constant": false
+        },
+        {
+          "col": "pass_drops",
+          "nonnull": 0.101,
+          "constant": false
+        },
+        {
+          "col": "passing_epa",
+          "nonnull": 0.1021,
+          "constant": false
+        },
+        {
+          "col": "state_roll_pressure_rate",
+          "nonnull": 0.1141,
+          "constant": false
+        },
+        {
+          "col": "practice_status",
+          "nonnull": 0.1666,
+          "constant": false
+        },
+        {
+          "col": "state_trend_yac_per_rec",
+          "nonnull": 0.1887,
+          "constant": false
+        },
+        {
+          "col": "state_trend_separation",
+          "nonnull": 0.1891,
+          "constant": false
+        },
+        {
+          "col": "yac_per_rec",
+          "nonnull": 0.1907,
+          "constant": false
+        },
+        {
+          "col": "separation",
+          "nonnull": 0.1913,
+          "constant": false
+        },
+        {
+          "col": "cushion",
+          "nonnull": 0.1913,
+          "constant": false
+        },
+        {
+          "col": "state_trend_adot",
+          "nonnull": 0.2724,
+          "constant": false
+        }
+      ],
+      "fully_null": [],
+      "constant_nonnull": [
+        "roster_status",
+        "vacated_target_share",
+        "vacated_carry_share",
+        "state_roll_vacated_carry_share",
+        "state_trend_vacated_carry_share"
+      ]
+    },
+    "2025": {
+      "rows": 6969,
+      "named": {
+        "pass_play_participation": {
+          "nonnull": 0.8501,
+          "constant": false
+        },
+        "expected_fantasy_points": {
+          "nonnull": 0.8036,
+          "constant": false
+        },
+        "snap_share": {
+          "nonnull": 0.9983,
+          "constant": false
+        },
+        "target_share": {
+          "nonnull": 1.0,
+          "constant": false
+        },
+        "carry_share": {
+          "nonnull": 1.0,
+          "constant": false
+        }
+      },
+      "worst20": [
+        {
+          "col": "injury_status",
+          "nonnull": 0.032,
+          "constant": true
+        },
+        {
+          "col": "state_trend_cpoe",
+          "nonnull": 0.0798,
+          "constant": false
+        },
+        {
+          "col": "state_trend_time_to_throw",
+          "nonnull": 0.0798,
+          "constant": false
+        },
+        {
+          "col": "cpoe",
+          "nonnull": 0.0805,
+          "constant": false
+        },
+        {
+          "col": "time_to_throw",
+          "nonnull": 0.0805,
+          "constant": false
+        },
+        {
+          "col": "ryoe_per_att",
+          "nonnull": 0.0855,
+          "constant": false
+        },
+        {
+          "col": "state_roll_cpoe",
+          "nonnull": 0.0921,
+          "constant": false
+        },
+        {
+          "col": "state_roll_time_to_throw",
+          "nonnull": 0.0921,
+          "constant": false
+        },
+        {
+          "col": "state_trend_pressure_rate",
+          "nonnull": 0.096,
+          "constant": false
+        },
+        {
+          "col": "pressure_rate",
+          "nonnull": 0.0976,
+          "constant": false
+        },
+        {
+          "col": "pass_drops",
+          "nonnull": 0.0976,
+          "constant": false
+        },
+        {
+          "col": "passing_epa",
+          "nonnull": 0.0984,
+          "constant": false
+        },
+        {
+          "col": "state_roll_pressure_rate",
+          "nonnull": 0.1111,
+          "constant": false
+        },
+        {
+          "col": "practice_status",
+          "nonnull": 0.1558,
+          "constant": false
+        },
+        {
+          "col": "yac_per_rec",
+          "nonnull": 0.1821,
+          "constant": false
+        },
+        {
+          "col": "separation",
+          "nonnull": 0.1822,
+          "constant": false
+        },
+        {
+          "col": "cushion",
+          "nonnull": 0.1822,
+          "constant": false
+        },
+        {
+          "col": "state_trend_yac_per_rec",
+          "nonnull": 0.183,
+          "constant": false
+        },
+        {
+          "col": "state_trend_separation",
+          "nonnull": 0.1832,
+          "constant": false
+        },
+        {
+          "col": "adot",
+          "nonnull": 0.2627,
+          "constant": false
+        }
+      ],
+      "fully_null": [],
+      "constant_nonnull": [
+        "injury_status",
+        "roster_status",
+        "vacated_target_share",
+        "vacated_carry_share",
+        "state_roll_vacated_target_share",
+        "state_trend_vacated_target_share",
+        "state_roll_vacated_carry_share",
+        "state_trend_vacated_carry_share"
+      ]
+    },
+    "2026": {
+      "rows": 4414,
+      "named": {
+        "pass_play_participation": {
+          "nonnull": 0.0,
+          "constant": false
+        },
+        "expected_fantasy_points": {
+          "nonnull": 0.7884,
+          "constant": false
+        },
+        "snap_share": {
+          "nonnull": 0.9973,
+          "constant": false
+        },
+        "target_share": {
+          "nonnull": 1.0,
+          "constant": false
+        },
+        "carry_share": {
+          "nonnull": 1.0,
+          "constant": false
+        }
+      },
+      "worst20": [
+        {
+          "col": "pass_play_participation",
+          "nonnull": 0.0,
+          "constant": false
+        },
+        {
+          "col": "route_participation",
+          "nonnull": 0.0,
+          "constant": false
+        },
+        {
+          "col": "pressure_rate_right",
+          "nonnull": 0.0,
+          "constant": false
+        },
+        {
+          "col": "time_to_throw_right",
+          "nonnull": 0.0,
+          "constant": false
+        },
+        {
+          "col": "routes",
+          "nonnull": 0.0,
+          "constant": false
+        },
+        {
+          "col": "yards_per_route",
+          "nonnull": 0.0,
+          "constant": false
+        },
+        {
+          "col": "first_read_share",
+          "nonnull": 0.0,
+          "constant": false
+        },
+        {
+          "col": "injury_status",
+          "nonnull": 0.0324,
+          "constant": true
+        },
+        {
+          "col": "state_trend_first_read_share",
+          "nonnull": 0.051,
+          "constant": false
+        },
+        {
+          "col": "state_trend_cpoe",
+          "nonnull": 0.0793,
+          "constant": false
+        },
+        {
+          "col": "state_trend_time_to_throw",
+          "nonnull": 0.0793,
+          "constant": false
+        },
+        {
+          "col": "ryoe_per_att",
+          "nonnull": 0.0809,
+          "constant": false
+        },
+        {
+          "col": "cpoe",
+          "nonnull": 0.0818,
+          "constant": false
+        },
+        {
+          "col": "time_to_throw",
+          "nonnull": 0.0818,
+          "constant": false
+        },
+        {
+          "col": "state_roll_cpoe",
+          "nonnull": 0.0874,
+          "constant": false
+        },
+        {
+          "col": "state_roll_time_to_throw",
+          "nonnull": 0.0874,
+          "constant": false
+        },
+        {
+          "col": "state_trend_pressure_rate",
+          "nonnull": 0.0918,
+          "constant": false
+        },
+        {
+          "col": "pressure_rate",
+          "nonnull": 0.0933,
+          "constant": false
+        },
+        {
+          "col": "pass_drops",
+          "nonnull": 0.0933,
+          "constant": false
+        },
+        {
+          "col": "passing_epa",
+          "nonnull": 0.094,
+          "constant": false
+        }
+      ],
+      "fully_null": [
+        "pass_play_participation",
+        "route_participation",
+        "pressure_rate_right",
+        "time_to_throw_right",
+        "routes",
+        "yards_per_route",
+        "first_read_share"
+      ],
+      "constant_nonnull": [
+        "injury_status",
+        "roster_status",
+        "vacated_target_share",
+        "vacated_carry_share",
+        "state_roll_vacated_target_share",
+        "state_trend_vacated_target_share",
+        "state_roll_vacated_carry_share",
+        "state_trend_vacated_carry_share"
+      ]
+    }
+  },
+  "baseline_feature_coverage_2026": {
+    "roll_fantasy_points": 1.0,
+    "roll_targets": 1.0,
+    "roll_receptions": 1.0,
+    "roll_yards": 1.0,
+    "roll_touchdowns": 1.0,
+    "roll_passing_yards": 1.0,
+    "roll_passing_tds": 1.0,
+    "roll_passing_interceptions": 1.0,
+    "roll_rushing_yards": 1.0,
+    "roll_rushing_tds": 1.0,
+    "roll_carries": 1.0,
+    "roll_attempts": 1.0,
+    "roll_completions": 1.0,
+    "roll_fg_made": 1.0,
+    "roll_fg_att": 1.0,
+    "roll_pat_made": 1.0,
+    "roll_pat_att": 1.0,
+    "roll_offense_snaps": 1.0,
+    "roll_offense_pct": 1.0,
+    "roll_defense_snaps": 1.0,
+    "roll_defense_pct": 1.0,
+    "roll_st_snaps": 1.0,
+    "roll_st_pct": 1.0,
+    "trend_fantasy_points": 1.0,
+    "trend_targets": 1.0,
+    "trend_carries": 1.0,
+    "trend_offense_pct": 1.0,
+    "is_home": 1.0,
+    "rest_days": 1.0,
+    "opp_def_rating": 1.0,
+    "div_game": 1.0
+  },
+  "interval_sanity": {
+    "QB": {
+      "stored_q10": -8.964,
+      "stored_q90": 11.163,
+      "cqr_offset": 0.619,
+      "per_season": {
+        "2025": {
+          "n": 677,
+          "empirical_q10": -10.163,
+          "empirical_q90": 10.559,
+          "coverage_stored": 0.775,
+          "mae": 6.549,
+          "bias": -0.13
+        },
+        "2023": {
+          "n": 672,
+          "empirical_q10": -10.068,
+          "empirical_q90": 10.261,
+          "coverage_stored": 0.775,
+          "mae": 6.357,
+          "bias": -0.308
+        },
+        "2026": {
+          "n": 410,
+          "empirical_q10": -8.964,
+          "empirical_q90": 11.163,
+          "coverage_stored": 0.8,
+          "mae": 6.221,
+          "bias": 0.395
+        },
+        "2024": {
+          "n": 686,
+          "empirical_q10": -9.55,
+          "empirical_q90": 10.64,
+          "coverage_stored": 0.802,
+          "mae": 6.273,
+          "bias": 0.02
+        }
+      }
+    },
+    "RB": {
+      "stored_q10": -5.882,
+      "stored_q90": 7.761,
+      "cqr_offset": 0.0,
+      "per_season": {
+        "2025": {
+          "n": 1696,
+          "empirical_q10": -5.844,
+          "empirical_q90": 7.369,
+          "coverage_stored": 0.808,
+          "mae": 4.068,
+          "bias": -0.016
+        },
+        "2026": {
+          "n": 1046,
+          "empirical_q10": -5.882,
+          "empirical_q90": 7.761,
+          "coverage_stored": 0.799,
+          "mae": 4.168,
+          "bias": 0.206
+        },
+        "2023": {
+          "n": 1628,
+          "empirical_q10": -5.839,
+          "empirical_q90": 7.087,
+          "coverage_stored": 0.814,
+          "mae": 4.081,
+          "bias": -0.268
+        },
+        "2024": {
+          "n": 1663,
+          "empirical_q10": -5.452,
+          "empirical_q90": 7.873,
+          "coverage_stored": 0.807,
+          "mae": 4.07,
+          "bias": 0.176
+        }
+      }
+    },
+    "WR": {
+      "stored_q10": -4.99,
+      "stored_q90": 7.412,
+      "cqr_offset": 0.0,
+      "per_season": {
+        "2025": {
+          "n": 2581,
+          "empirical_q10": -5.282,
+          "empirical_q90": 6.824,
+          "coverage_stored": 0.8,
+          "mae": 3.754,
+          "bias": -0.09
+        },
+        "2023": {
+          "n": 2529,
+          "empirical_q10": -5.422,
+          "empirical_q90": 7.467,
+          "coverage_stored": 0.78,
+          "mae": 3.981,
+          "bias": 0.185
+        },
+        "2026": {
+          "n": 1613,
+          "empirical_q10": -4.99,
+          "empirical_q90": 7.412,
+          "coverage_stored": 0.799,
+          "mae": 3.826,
+          "bias": 0.229
+        },
+        "2024": {
+          "n": 2501,
+          "empirical_q10": -5.533,
+          "empirical_q90": 7.653,
+          "coverage_stored": 0.767,
+          "mae": 4.068,
+          "bias": 0.118
+        }
+      }
+    },
+    "TE": {
+      "stored_q10": -4.645,
+      "stored_q90": 5.903,
+      "cqr_offset": 0.0,
+      "per_season": {
+        "2025": {
+          "n": 1320,
+          "empirical_q10": -4.469,
+          "empirical_q90": 5.857,
+          "coverage_stored": 0.808,
+          "mae": 3.061,
+          "bias": -0.035
+        },
+        "2023": {
+          "n": 1214,
+          "empirical_q10": -4.325,
+          "empirical_q90": 5.68,
+          "coverage_stored": 0.818,
+          "mae": 3.097,
+          "bias": -0.065
+        },
+        "2026": {
+          "n": 877,
+          "empirical_q10": -4.645,
+          "empirical_q90": 5.903,
+          "coverage_stored": 0.799,
+          "mae": 3.244,
+          "bias": -0.143
+        },
+        "2024": {
+          "n": 1250,
+          "empirical_q10": -3.909,
+          "empirical_q90": 5.703,
+          "coverage_stored": 0.829,
+          "mae": 3.104,
+          "bias": -0.033
+        }
+      }
+    },
+    "K": {
+      "stored_q10": -4.429,
+      "stored_q90": 5.076,
+      "cqr_offset": 0.267,
+      "per_season": {
+        "2025": {
+          "n": 562,
+          "empirical_q10": -4.58,
+          "empirical_q90": 5.469,
+          "coverage_stored": 0.769,
+          "mae": 3.05,
+          "bias": 0.128
+        },
+        "2023": {
+          "n": 563,
+          "empirical_q10": -4.97,
+          "empirical_q90": 5.019,
+          "coverage_stored": 0.764,
+          "mae": 3.071,
+          "bias": -0.145
+        },
+        "2026": {
+          "n": 359,
+          "empirical_q10": -4.429,
+          "empirical_q90": 5.076,
+          "coverage_stored": 0.799,
+          "mae": 2.964,
+          "bias": 0.168
+        },
+        "2024": {
+          "n": 560,
+          "empirical_q10": -4.552,
+          "empirical_q90": 5.378,
+          "coverage_stored": 0.764,
+          "mae": 3.123,
+          "bias": 0.303
+        }
+      }
+    }
+  },
+  "drift_season_pos_week": {
+    "WR|w1-4": {
+      "2025": {
+        "n": 562,
+        "bias": -0.199
+      },
+      "2026": {
+        "n": 574,
+        "bias": 0.486
+      },
+      "2023": {
+        "n": 531,
+        "bias": 0.328
+      },
+      "2024": {
+        "n": 540,
+        "bias": -0.009
+      }
+    },
+    "TE|w5-8": {
+      "2025": {
+        "n": 262,
+        "bias": 0.413
+      },
+      "2026": {
+        "n": 289,
+        "bias": -0.032
+      },
+      "2023": {
+        "n": 246,
+        "bias": 0.035
+      },
+      "2024": {
+        "n": 268,
+        "bias": 0.387
+      }
+    },
+    "QB|w5-8": {
+      "2023": {
+        "n": 137,
+        "bias": -1.205
+      },
+      "2026": {
+        "n": 129,
+        "bias": 0.064
+      },
+      "2025": {
+        "n": 138,
+        "bias": 0.185
+      },
+      "2024": {
+        "n": 145,
+        "bias": 0.11
+      }
+    },
+    "K|w14+": {
+      "2025": {
+        "n": 180,
+        "bias": 0.339
+      },
+      "2024": {
+        "n": 179,
+        "bias": 0.001
+      },
+      "2023": {
+        "n": 183,
+        "bias": -0.377
+      }
+    },
+    "RB|w9-13": {
+      "2025": {
+        "n": 433,
+        "bias": 0.183
+      },
+      "2026": {
+        "n": 346,
+        "bias": 0.172
+      },
+      "2023": {
+        "n": 406,
+        "bias": -0.369
+      },
+      "2024": {
+        "n": 427,
+        "bias": -0.269
+      }
+    },
+    "WR|w5-8": {
+      "2025": {
+        "n": 518,
+        "bias": 0.179
+      },
+      "2023": {
+        "n": 520,
+        "bias": -0.14
+      },
+      "2026": {
+        "n": 516,
+        "bias": -0.088
+      },
+      "2024": {
+        "n": 510,
+        "bias": 0.123
+      }
+    },
+    "K|w1-4": {
+      "2026": {
+        "n": 125,
+        "bias": 0.112
+      },
+      "2024": {
+        "n": 122,
+        "bias": 0.525
+      },
+      "2025": {
+        "n": 124,
+        "bias": 0.368
+      },
+      "2023": {
+        "n": 123,
+        "bias": 0.236
+      }
+    },
+    "TE|w9-13": {
+      "2025": {
+        "n": 349,
+        "bias": -0.19
+      },
+      "2023": {
+        "n": 319,
+        "bias": -0.193
+      },
+      "2026": {
+        "n": 287,
+        "bias": -0.71
+      },
+      "2024": {
+        "n": 324,
+        "bias": 0.402
+      }
+    },
+    "K|w9-13": {
+      "2024": {
+        "n": 141,
+        "bias": 0.295
+      },
+      "2026": {
+        "n": 119,
+        "bias": 0.408
+      },
+      "2023": {
+        "n": 142,
+        "bias": -0.239
+      },
+      "2025": {
+        "n": 144,
+        "bias": -0.206
+      }
+    },
+    "RB|w14+": {
+      "2025": {
+        "n": 553,
+        "bias": -0.185
+      },
+      "2023": {
+        "n": 538,
+        "bias": -0.12
+      },
+      "2024": {
+        "n": 520,
+        "bias": 0.537
+      }
+    },
+    "RB|w1-4": {
+      "2025": {
+        "n": 358,
+        "bias": -0.015
+      },
+      "2023": {
+        "n": 350,
+        "bias": -0.278
+      },
+      "2026": {
+        "n": 364,
+        "bias": -0.018
+      },
+      "2024": {
+        "n": 367,
+        "bias": 0.218
+      }
+    },
+    "TE|w1-4": {
+      "2025": {
+        "n": 283,
+        "bias": -0.207
+      },
+      "2026": {
+        "n": 301,
+        "bias": 0.29
+      },
+      "2023": {
+        "n": 258,
+        "bias": -0.816
+      },
+      "2024": {
+        "n": 265,
+        "bias": -0.983
+      }
+    },
+    "QB|w14+": {
+      "2023": {
+        "n": 218,
+        "bias": 0.347
+      },
+      "2025": {
+        "n": 222,
+        "bias": -0.128
+      },
+      "2024": {
+        "n": 225,
+        "bias": 0.382
+      }
+    },
+    "WR|w9-13": {
+      "2025": {
+        "n": 670,
+        "bias": -0.317
+      },
+      "2023": {
+        "n": 648,
+        "bias": 0.055
+      },
+      "2026": {
+        "n": 523,
+        "bias": 0.259
+      },
+      "2024": {
+        "n": 644,
+        "bias": 0.1
+      }
+    },
+    "WR|w14+": {
+      "2025": {
+        "n": 831,
+        "bias": -0.003
+      },
+      "2023": {
+        "n": 830,
+        "bias": 0.4
+      },
+      "2024": {
+        "n": 807,
+        "bias": 0.215
+      }
+    },
+    "K|w5-8": {
+      "2024": {
+        "n": 118,
+        "bias": 0.542
+      },
+      "2025": {
+        "n": 114,
+        "bias": -0.044
+      },
+      "2023": {
+        "n": 115,
+        "bias": -0.07
+      },
+      "2026": {
+        "n": 115,
+        "bias": -0.019
+      }
+    },
+    "TE|w14+": {
+      "2025": {
+        "n": 426,
+        "bias": -0.068
+      },
+      "2023": {
+        "n": 391,
+        "bias": 0.473
+      },
+      "2024": {
+        "n": 393,
+        "bias": -0.037
+      }
+    },
+    "RB|w5-8": {
+      "2025": {
+        "n": 352,
+        "bias": 0.002
+      },
+      "2026": {
+        "n": 336,
+        "bias": 0.485
+      },
+      "2023": {
+        "n": 334,
+        "bias": -0.373
+      },
+      "2024": {
+        "n": 349,
+        "bias": 0.138
+      }
+    },
+    "QB|w9-13": {
+      "2023": {
+        "n": 173,
+        "bias": -0.237
+      },
+      "2024": {
+        "n": 167,
+        "bias": 0.16
+      },
+      "2025": {
+        "n": 168,
+        "bias": -0.395
+      },
+      "2026": {
+        "n": 139,
+        "bias": -0.003
+      }
+    },
+    "QB|w1-4": {
+      "2023": {
+        "n": 144,
+        "bias": -0.532
+      },
+      "2025": {
+        "n": 149,
+        "bias": -0.124
+      },
+      "2026": {
+        "n": 142,
+        "bias": 1.085
+      },
+      "2024": {
+        "n": 149,
+        "bias": -0.773
+      }
+    }
+  },
+  "negative_checks": {
+    "week_bucket": "no material |bias|>=0.5 in any pos; sign flips across seasons -> noise",
+    "games_played_bucket": "only QB gp5-8 material (-1.56, 3/3); rest noise",
+    "snap_tier_starter_vs_backup": "no material bias (starter/backup both |bias|<0.5)",
+    "rookie_vs_veteran": "no material bias",
+    "home_vs_away": "no material bias",
+    "dome_vs_outdoor": "no material bias (QB dome +0.52 but 2/4 seasons)",
+    "short_rest": "no material bias (QB short rest +0.70 but inconsistent)"
+  },
+  "findings": [
+    {
+      "id": "pos\u00d7retmiss:QB|True",
+      "slice": "pos\u00d7retmiss = {'pos_group': 'QB', 'ret_from_miss': True}",
+      "n": 419,
+      "mae": 6.485,
+      "bias": -2.967,
+      "ci95": 0.713,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:-3.08(n109), 2024:-2.90(n127), 2025:-3.06(n128), 2026:-2.66(n55)"
+    },
+    {
+      "id": "team\u00d7pos:DET|RB",
+      "slice": "team\u00d7pos = {'team': 'DET', 'pos_group': 'RB'}",
+      "n": 195,
+      "mae": 5.186,
+      "bias": 2.257,
+      "ci95": 1.075,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:+1.39(n55), 2024:+3.66(n51), 2025:+0.97(n57), 2026:+3.79(n32)"
+    },
+    {
+      "id": "pos\u00d7gp:QB|gp5-8",
+      "slice": "pos\u00d7gp = {'pos_group': 'QB', 'gp_bucket': 'gp5-8'}",
+      "n": 204,
+      "mae": 6.377,
+      "bias": -1.56,
+      "ci95": 1.018,
+      "seasons_consistent": 3,
+      "n_seasons": 3,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:-1.41(n100), 2024:-2.51(n52), 2025:-1.04(n43), 2026:-0.18(n9)"
+    },
+    {
+      "id": "team\u00d7pos:DAL|WR",
+      "slice": "team\u00d7pos = {'team': 'DAL', 'pos_group': 'WR'}",
+      "n": 303,
+      "mae": 4.522,
+      "bias": 1.323,
+      "ci95": 0.723,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:+1.84(n86), 2024:+0.45(n85), 2025:+0.91(n80), 2026:+2.54(n52)"
+    },
+    {
+      "id": "team\u00d7pos:CIN|WR",
+      "slice": "team\u00d7pos = {'team': 'CIN', 'pos_group': 'WR'}",
+      "n": 262,
+      "mae": 4.813,
+      "bias": 1.141,
+      "ci95": 0.852,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:+0.65(n79), 2024:+1.83(n72), 2025:+0.39(n70), 2026:+2.18(n41)"
+    },
+    {
+      "id": "team\u00d7pos:ARI|TE",
+      "slice": "team\u00d7pos = {'team': 'ARI', 'pos_group': 'TE'}",
+      "n": 161,
+      "mae": 3.075,
+      "bias": 1.124,
+      "ci95": 0.701,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:+1.18(n42), 2024:+0.81(n38), 2025:+1.58(n49), 2026:+0.73(n32)"
+    },
+    {
+      "id": "team\u00d7pos:LA|RB",
+      "slice": "team\u00d7pos = {'team': 'LA', 'pos_group': 'RB'}",
+      "n": 159,
+      "mae": 4.516,
+      "bias": 1.099,
+      "ci95": 0.964,
+      "seasons_consistent": 3,
+      "n_seasons": 3,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:+1.71(n42), 2024:+0.37(n40), 2025:+0.64(n49), 2026:+2.04(n28)"
+    },
+    {
+      "id": "team\u00d7pos:DET|WR",
+      "slice": "team\u00d7pos = {'team': 'DET', 'pos_group': 'WR'}",
+      "n": 280,
+      "mae": 4.417,
+      "bias": 1.089,
+      "ci95": 0.703,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:+1.12(n85), 2024:+1.12(n74), 2025:+1.33(n70), 2026:+0.67(n51)"
+    },
+    {
+      "id": "team\u00d7pos:NYJ|TE",
+      "slice": "team\u00d7pos = {'team': 'NYJ', 'pos_group': 'TE'}",
+      "n": 140,
+      "mae": 2.739,
+      "bias": -1.004,
+      "ci95": 0.593,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:-0.65(n38), 2024:-1.31(n37), 2025:-1.17(n34), 2026:-0.90(n31)"
+    },
+    {
+      "id": "team\u00d7pos:CLE|WR",
+      "slice": "team\u00d7pos = {'team': 'CLE', 'pos_group': 'WR'}",
+      "n": 294,
+      "mae": 3.685,
+      "bias": -0.981,
+      "ci95": 0.583,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:-0.48(n83), 2024:-1.14(n78), 2025:-1.64(n80), 2026:-0.53(n53)"
+    },
+    {
+      "id": "team\u00d7pos:MIN|RB",
+      "slice": "team\u00d7pos = {'team': 'MIN', 'pos_group': 'RB'}",
+      "n": 201,
+      "mae": 3.367,
+      "bias": -0.939,
+      "ci95": 0.609,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:-1.18(n55), 2024:-0.93(n60), 2025:-0.68(n51), 2026:-0.97(n35)"
+    },
+    {
+      "id": "pos\u00d7retmiss:RB|True",
+      "slice": "pos\u00d7retmiss = {'pos_group': 'RB', 'ret_from_miss': True}",
+      "n": 809,
+      "mae": 2.882,
+      "bias": -0.872,
+      "ci95": 0.277,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:-1.15(n251), 2024:-0.40(n218), 2025:-1.13(n198), 2026:-0.74(n142)"
+    },
+    {
+      "id": "team\u00d7pos:GB|WR",
+      "slice": "team\u00d7pos = {'team': 'GB', 'pos_group': 'WR'}",
+      "n": 324,
+      "mae": 4.311,
+      "bias": 0.847,
+      "ci95": 0.648,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:+1.10(n87), 2024:+0.50(n84), 2025:+0.79(n92), 2026:+1.05(n61)"
+    },
+    {
+      "id": "pos\u00d7qbchange:WR|True",
+      "slice": "pos\u00d7qbchange = {'pos_group': 'WR', 'qb_change': True}",
+      "n": 1041,
+      "mae": 3.591,
+      "bias": -0.519,
+      "ci95": 0.299,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:-0.41(n296), 2024:-0.49(n283), 2025:-0.74(n305), 2026:-0.35(n157)"
+    },
+    {
+      "id": "pos\u00d7retmiss:TE|True",
+      "slice": "pos\u00d7retmiss = {'pos_group': 'TE', 'ret_from_miss': True}",
+      "n": 891,
+      "mae": 2.206,
+      "bias": -0.505,
+      "ci95": 0.209,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "real",
+      "evidence": "per-season bias 2023:-0.58(n233), 2024:-0.48(n250), 2025:-0.48(n255), 2026:-0.46(n153)"
+    },
+    {
+      "id": "team\u00d7pos:LAC|RB",
+      "slice": "team\u00d7pos = {'team': 'LAC', 'pos_group': 'RB'}",
+      "n": 197,
+      "mae": 4.037,
+      "bias": -1.059,
+      "ci95": 0.72,
+      "seasons_consistent": 3,
+      "n_seasons": 4,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:-2.25(n48), 2024:-0.63(n59), 2025:-1.07(n54), 2026:-0.17(n36)"
+    },
+    {
+      "id": "team\u00d7pos:HOU|RB",
+      "slice": "team\u00d7pos = {'team': 'HOU', 'pos_group': 'RB'}",
+      "n": 218,
+      "mae": 3.972,
+      "bias": -0.855,
+      "ci95": 0.73,
+      "seasons_consistent": 2,
+      "n_seasons": 3,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:-1.39(n68), 2024:+0.50(n58), 2025:-1.41(n66), 2026:-1.07(n26)"
+    },
+    {
+      "id": "team\u00d7pos:NYG|WR",
+      "slice": "team\u00d7pos = {'team': 'NYG', 'pos_group': 'WR'}",
+      "n": 286,
+      "mae": 3.873,
+      "bias": -0.841,
+      "ci95": 0.598,
+      "seasons_consistent": 3,
+      "n_seasons": 4,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:-1.14(n88), 2024:-1.11(n78), 2025:-0.85(n71), 2026:+0.12(n49)"
+    },
+    {
+      "id": "team\u00d7pos:HOU|WR",
+      "slice": "team\u00d7pos = {'team': 'HOU', 'pos_group': 'WR'}",
+      "n": 318,
+      "mae": 4.026,
+      "bias": 0.838,
+      "ci95": 0.633,
+      "seasons_consistent": 3,
+      "n_seasons": 4,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:+1.65(n84), 2024:-0.06(n89), 2025:+0.48(n92), 2026:+1.68(n53)"
+    },
+    {
+      "id": "team\u00d7pos:SEA|WR",
+      "slice": "team\u00d7pos = {'team': 'SEA', 'pos_group': 'WR'}",
+      "n": 280,
+      "mae": 3.793,
+      "bias": 0.673,
+      "ci95": 0.646,
+      "seasons_consistent": 3,
+      "n_seasons": 4,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:+0.60(n68), 2024:-0.26(n85), 2025:+1.14(n85), 2026:+1.74(n42)"
+    },
+    {
+      "id": "team\u00d7pos:DEN|TE",
+      "slice": "team\u00d7pos = {'team': 'DEN', 'pos_group': 'TE'}",
+      "n": 146,
+      "mae": 2.73,
+      "bias": -0.652,
+      "ci95": 0.567,
+      "seasons_consistent": 2,
+      "n_seasons": 3,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:-1.59(n35), 2024:-0.19(n43), 2025:-0.69(n42), 2026:-0.08(n26)"
+    },
+    {
+      "id": "pos\u00d7retmiss:WR|True",
+      "slice": "pos\u00d7retmiss = {'pos_group': 'WR', 'ret_from_miss': True}",
+      "n": 1194,
+      "mae": 3.152,
+      "bias": -0.651,
+      "ci95": 0.247,
+      "seasons_consistent": 3,
+      "n_seasons": 4,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:-0.72(n317), 2024:-0.76(n328), 2025:-0.79(n356), 2026:-0.11(n193)"
+    },
+    {
+      "id": "team\u00d7pos:DET|TE",
+      "slice": "team\u00d7pos = {'team': 'DET', 'pos_group': 'TE'}",
+      "n": 116,
+      "mae": 3.525,
+      "bias": 0.647,
+      "ci95": 0.859,
+      "seasons_consistent": 2,
+      "n_seasons": 2,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:+1.75(n33), 2024:+0.78(n30), 2025:+0.38(n29), 2026:-0.71(n24)"
+    },
+    {
+      "id": "team\u00d7pos:BAL|RB",
+      "slice": "team\u00d7pos = {'team': 'BAL', 'pos_group': 'RB'}",
+      "n": 208,
+      "mae": 4.363,
+      "bias": 0.602,
+      "ci95": 0.833,
+      "seasons_consistent": 4,
+      "n_seasons": 4,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:+0.28(n57), 2024:+1.23(n58), 2025:+0.45(n60), 2026:+0.32(n33)"
+    },
+    {
+      "id": "team\u00d7pos:IND|TE",
+      "slice": "team\u00d7pos = {'team': 'IND', 'pos_group': 'TE'}",
+      "n": 161,
+      "mae": 2.528,
+      "bias": -0.588,
+      "ci95": 0.498,
+      "seasons_consistent": 2,
+      "n_seasons": 3,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:-0.11(n49), 2024:-0.79(n47), 2025:-0.85(n39), 2026:-0.72(n26)"
+    },
+    {
+      "id": "pos\u00d7retmiss:QB|False",
+      "slice": "pos\u00d7retmiss = {'pos_group': 'QB', 'ret_from_miss': False}",
+      "n": 2026,
+      "mae": 6.339,
+      "bias": 0.555,
+      "ci95": 0.346,
+      "seasons_consistent": 3,
+      "n_seasons": 4,
+      "verdict": "likely",
+      "evidence": "per-season bias 2023:+0.23(n563), 2024:+0.68(n559), 2025:+0.55(n549), 2026:+0.87(n355)"
+    },
+    {
+      "id": "team\u00d7pos:TEN|QB",
+      "slice": "team\u00d7pos = {'team': 'TEN', 'pos_group': 'QB'}",
+      "n": 67,
+      "mae": 5.333,
+      "bias": -2.034,
+      "ci95": 1.575,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:-4.21(n19), 2024:-2.36(n20), 2025:-1.59(n17), 2026:+1.63(n11)"
+    },
+    {
+      "id": "team\u00d7pos:CIN|QB",
+      "slice": "team\u00d7pos = {'team': 'CIN', 'pos_group': 'QB'}",
+      "n": 72,
+      "mae": 7.873,
+      "bias": 2.022,
+      "ci95": 2.124,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:+2.19(n19), 2024:+2.05(n19), 2025:-0.14(n23), 2026:+6.21(n11)"
+    },
+    {
+      "id": "team\u00d7pos:GB|QB",
+      "slice": "team\u00d7pos = {'team': 'GB', 'pos_group': 'QB'}",
+      "n": 77,
+      "mae": 6.416,
+      "bias": 1.922,
+      "ci95": 1.809,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:+4.50(n20), 2024:+0.10(n22), 2025:+2.11(n22), 2026:+0.71(n13)"
+    },
+    {
+      "id": "team\u00d7pos:HOU|K",
+      "slice": "team\u00d7pos = {'team': 'HOU', 'pos_group': 'K'}",
+      "n": 68,
+      "mae": 3.584,
+      "bias": 1.706,
+      "ci95": 0.95,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:+0.64(n19), 2024:+1.53(n19), 2025:+2.79(n19), 2026:+1.98(n11)"
+    },
+    {
+      "id": "team\u00d7pos:BUF|QB",
+      "slice": "team\u00d7pos = {'team': 'BUF', 'pos_group': 'QB'}",
+      "n": 91,
+      "mae": 7.306,
+      "bias": 1.493,
+      "ci95": 1.965,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:+0.36(n25), 2024:+1.04(n29), 2025:+3.93(n22), 2026:+0.68(n15)"
+    },
+    {
+      "id": "team\u00d7pos:CLE|QB",
+      "slice": "team\u00d7pos = {'team': 'CLE', 'pos_group': 'QB'}",
+      "n": 83,
+      "mae": 6.737,
+      "bias": -1.428,
+      "ci95": 1.763,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:-1.18(n24), 2024:-1.53(n25), 2025:-2.52(n20), 2026:-0.10(n14)"
+    },
+    {
+      "id": "team\u00d7pos:MIA|QB",
+      "slice": "team\u00d7pos = {'team': 'MIA', 'pos_group': 'QB'}",
+      "n": 75,
+      "mae": 6.159,
+      "bias": -1.376,
+      "ci95": 1.655,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:-2.09(n24), 2024:+0.53(n20), 2025:-1.66(n21), 2026:-2.88(n10)"
+    },
+    {
+      "id": "team\u00d7pos:DAL|K",
+      "slice": "team\u00d7pos = {'team': 'DAL', 'pos_group': 'K'}",
+      "n": 63,
+      "mae": 3.2,
+      "bias": 1.349,
+      "ci95": 0.914,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:+1.47(n17), 2024:+1.60(n17), 2025:+1.59(n17), 2026:+0.49(n12)"
+    },
+    {
+      "id": "team\u00d7pos:ATL|QB",
+      "slice": "team\u00d7pos = {'team': 'ATL', 'pos_group': 'QB'}",
+      "n": 69,
+      "mae": 6.552,
+      "bias": -1.301,
+      "ci95": 1.887,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:-0.53(n20), 2024:-2.00(n18), 2025:-0.71(n19), 2026:-2.48(n12)"
+    },
+    {
+      "id": "team\u00d7pos:NE|K",
+      "slice": "team\u00d7pos = {'team': 'NE', 'pos_group': 'K'}",
+      "n": 64,
+      "mae": 3.009,
+      "bias": -1.291,
+      "ci95": 0.835,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:-2.79(n16), 2024:-0.75(n17), 2025:-0.52(n20), 2026:-1.35(n11)"
+    },
+    {
+      "id": "team\u00d7pos:DET|QB",
+      "slice": "team\u00d7pos = {'team': 'DET', 'pos_group': 'QB'}",
+      "n": 73,
+      "mae": 6.086,
+      "bias": 1.286,
+      "ci95": 1.757,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:+0.47(n21), 2024:+1.55(n21), 2025:+1.20(n19), 2026:+2.40(n12)"
+    },
+    {
+      "id": "team\u00d7pos:TB|TE",
+      "slice": "team\u00d7pos = {'team': 'TB', 'pos_group': 'TE'}",
+      "n": 121,
+      "mae": 3.249,
+      "bias": -1.209,
+      "ci95": 0.759,
+      "seasons_consistent": 1,
+      "n_seasons": 1,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:-1.60(n37), 2024:-0.29(n27), 2025:-1.28(n29), 2026:-1.50(n28)"
+    },
+    {
+      "id": "team\u00d7pos:PIT|QB",
+      "slice": "team\u00d7pos = {'team': 'PIT', 'pos_group': 'QB'}",
+      "n": 82,
+      "mae": 5.414,
+      "bias": -1.101,
+      "ci95": 1.46,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:-0.46(n21), 2024:-1.30(n24), 2025:-1.94(n23), 2026:-0.35(n14)"
+    },
+    {
+      "id": "team\u00d7pos:MIN|QB",
+      "slice": "team\u00d7pos = {'team': 'MIN', 'pos_group': 'QB'}",
+      "n": 76,
+      "mae": 6.525,
+      "bias": -1.095,
+      "ci95": 1.762,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:+0.99(n20), 2024:+0.39(n22), 2025:-2.67(n20), 2026:-4.16(n14)"
+    },
+    {
+      "id": "team\u00d7pos:IND|QB",
+      "slice": "team\u00d7pos = {'team': 'IND', 'pos_group': 'QB'}",
+      "n": 72,
+      "mae": 6.057,
+      "bias": -1.076,
+      "ci95": 1.735,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:-0.56(n19), 2024:-0.76(n18), 2025:-0.58(n21), 2026:-2.92(n14)"
+    },
+    {
+      "id": "team\u00d7pos:NO|QB",
+      "slice": "team\u00d7pos = {'team': 'NO', 'pos_group': 'QB'}",
+      "n": 77,
+      "mae": 5.019,
+      "bias": -1.07,
+      "ci95": 1.367,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:-1.96(n23), 2024:-1.33(n23), 2025:-0.15(n19), 2026:-0.32(n12)"
+    },
+    {
+      "id": "team\u00d7pos:SEA|K",
+      "slice": "team\u00d7pos = {'team': 'SEA', 'pos_group': 'K'}",
+      "n": 65,
+      "mae": 2.933,
+      "bias": 1.036,
+      "ci95": 0.959,
+      "seasons_consistent": 0,
+      "n_seasons": 0,
+      "verdict": "noise",
+      "evidence": "per-season bias 2023:+1.52(n17), 2024:-0.35(n17), 2025:+2.74(n20), 2026:-0.68(n11)"
+    }
+  ],
+  "summary": [
+    "Production model is healthy overall (pooled OOF MAE 3.979; 2026 MAE 3.947) \u2014 do NOT treat it as broken. The holes below are systematic but localized.",
+    "AVAILABILITY BLINDNESS is the #1 hole: the 31 baseline features carry no injury/return/QB-change signal, so players returning from a missed game are systematically UNDER-predicted \u2014 QB -2.97 (n=419, 4/4 seasons), RB -0.87 (n=809, 4/4), TE -0.51 (n=891, 4/4), WR -0.65 (n=1194, 3/4); WRs also -0.52 (n=1041, 4/4) when the team's QB changes week-to-week.",
+    "NO OWN-TEAM-STRENGTH FEATURE: the model only sees opponent defense rating, so persistent team\u00d7position bias survives every season \u2014 DET RB +2.26 (n=195, 4/4), DAL WR +1.32, CIN WR +1.14, DET WR +1.09, ARI TE +1.12, GB WR +0.85, and negative NYJ TE -1.00, CLE WR -0.98, MIN RB -0.94 (all 3-4/4 seasons).",
+    "Add a cheap availability/return flag and a team-offense-strength (or team-volume/pace) feature; these two additions target the only large, season-stable biases. Do NOT hand-tune individual players.",
+    "NO early-vs-late drift and NO cold-start problem: week-bucket (1-4/5-8/9-13/14+), snap-tier (starter vs backup), rookie-vs-veteran, home/away, dome/outdoor and short-rest slices all flip sign across seasons with |bias|<0.5 \u2014 treat as noise. Only QB games-played 5-8 is marginally real (-1.56, n=204, 3/3).",
+    "INTERVAL CALIBRATION (report only): stored q10/q90 under-cover for QB (0.764-0.802) and K (0.764-0.799) vs nominal 0.80; the CQR offset is one constant per group (QB 0.619, K 0.267, rest 0) fit on the last training season only, so it is stale and does not adapt per season.",
+    "DATA-COVERAGE (experimental state parquet, NOT the production 31): 2026 has 7 fully-null columns (pass_play_participation, route_participation, pressure_rate_right, time_to_throw_right, routes, yards_per_route, first_read_share) and 8 constant columns (injury_status, roster_status, vacated_target_share, vacated_carry_share + their state_roll/trend) that silently neutralize those features. All 31 production baseline features are 100% populated in 2026, so production is unaffected.",
+    "Named 2026 state coverage (exact): pass_play_participation 0.0%, expected_fantasy_points 78.84%, snap_share 99.73%, target_share 100%, carry_share 100%."
+  ]
+}
