@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-04T00:49:43+00:00",
-  "rows": 31673,
-  "columns": 125,
+  "generated_at": "2026-12-04T00:51:24+00:00",
+  "rows": 31697,
+  "columns": 126,
   "column_names": [
     "player_id",
     "player_name",
@@ -54,6 +54,7 @@
     "epa_per_play",
     "team_pass_rate",
     "team_epa_per_play",
+    "team_carries",
     "team_points",
     "contract_apy",
     "contract_guaranteed",
@@ -134,7 +135,7 @@
       "expected_fantasy_points": 0.8257,
       "snap_share": 0.9999,
       "pass_play_participation": 0.865,
-      "target_share": 0.8257,
+      "target_share": 1.0,
       "epa_per_play": 0.8257,
       "injury_status": 0.0443,
       "state_ready_true_rate": 0.902
@@ -143,7 +144,7 @@
       "expected_fantasy_points": 0.831,
       "snap_share": 0.9991,
       "pass_play_participation": 0.8702,
-      "target_share": 0.831,
+      "target_share": 1.0,
       "epa_per_play": 0.8304,
       "injury_status": 0.0427,
       "state_ready_true_rate": 0.9785
@@ -152,7 +153,7 @@
       "expected_fantasy_points": 0.8163,
       "snap_share": 0.9991,
       "pass_play_participation": 0.8592,
-      "target_share": 0.8163,
+      "target_share": 1.0,
       "epa_per_play": 0.8155,
       "injury_status": 0.0371,
       "state_ready_true_rate": 0.9801
@@ -161,19 +162,19 @@
       "expected_fantasy_points": 0.8036,
       "snap_share": 0.9983,
       "pass_play_participation": 0.8501,
-      "target_share": 0.8036,
+      "target_share": 1.0,
       "epa_per_play": 0.8031,
       "injury_status": 0.032,
       "state_ready_true_rate": 0.9809
     },
     "2026": {
       "expected_fantasy_points": 0.7884,
-      "snap_share": 0.9417,
+      "snap_share": 0.9366,
       "pass_play_participation": 0.0,
-      "target_share": 0.7884,
+      "target_share": 1.0,
       "epa_per_play": 0.7877,
-      "injury_status": 0.0326,
-      "state_ready_true_rate": 0.9752
+      "injury_status": 0.0324,
+      "state_ready_true_rate": 0.9753
     }
   },
   "leakage_rule": "state_roll_*/state_trend_*/cusum_*/change_point_flag use weeks < current week only"

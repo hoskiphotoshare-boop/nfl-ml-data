@@ -111,9 +111,7 @@ def test_momentum_columns_do_not_use_current_week(state: pl.DataFrame) -> None:
         & (pl.col("season") == row["season"])
     ).sort("week")
     target_week = int(season["week"].max())
-    prior = season.filter(
-        (pl.col("week") >= target_week - 4) & (pl.col("week") < target_week)
-    )["target_share"]
+    prior = season.filter(pl.col("week") < target_week).tail(4)["target_share"]
     expected = float(prior.mean())
     actual = float(
         season.filter(pl.col("week") == target_week)["state_roll_target_share"][0]

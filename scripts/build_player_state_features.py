@@ -340,8 +340,8 @@ def team_table() -> pl.DataFrame:
         ).alias("team_epa_per_play"),
     )
     stats = stats.select(
-        "season", "week", "team", "team_pass_rate", "team_epa_per_play"
-    )
+        "season", "week", "team", "team_pass_rate", "team_epa_per_play", "carries"
+    ).rename({"carries": "team_carries"})
     return stats.join(points, on=["season", "week", "team"], how="full", coalesce=True)
 
 
@@ -828,15 +828,19 @@ def main() -> None:
 
     opp = opportunity_table()
     if opp.height:
+        df = df.with_columns(pl.col("target_share").cast(pl.Float64).alias("_base_target_share"))
         df = df.join(opp, on=["player_id", "season", "week"], how="left")
         df = df.with_columns(
-            (pl.col("player_targets") / pl.col("team_targets").replace(0, None)).alias(
-                "target_share"
-            ),
+            pl.coalesce(
+                [
+                    pl.col("player_targets") / pl.col("team_targets").replace(0, None),
+                    pl.col("_base_target_share"),
+                ]
+            ).alias("target_share"),
             (pl.col("player_carries") / pl.col("team_rush_attempts").replace(0, None)).alias(
                 "carry_share"
             ),
-        ).drop("player_targets", "team_targets", "player_carries")
+        ).drop("player_targets", "team_targets", "player_carries", "_base_target_share")
     else:
         df = df.with_columns(
             pl.lit(None, dtype=pl.Float64).alias("expected_fantasy_points"),
@@ -862,6 +866,16 @@ def main() -> None:
     teams = team_table()
     if teams.height:
         df = df.join(teams, on=["season", "week", "team"], how="left")
+        if "team_carries" in df.columns:
+            df = df.with_columns(
+                pl.coalesce(
+                    [
+                        pl.col("carry_share"),
+                        pl.col("carries").cast(pl.Float64)
+                        / pl.col("team_carries").replace(0, None),
+                    ]
+                ).alias("carry_share")
+            )
     else:
         df = df.with_columns(
             pl.lit(None, dtype=pl.Float64).alias("team_pass_rate"),
