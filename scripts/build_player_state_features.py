@@ -983,6 +983,8 @@ def main() -> None:
                 "expected_fantasy_points",
                 "snap_share",
                 "pass_play_participation",
+                "route_participation",
+                "first_read_share",
                 "target_share",
                 "epa_per_play",
                 "injury_status",
@@ -999,6 +1001,12 @@ def main() -> None:
         "columns": df.width,
         "column_names": df.columns,
         "coverage": coverage,
+        "proxy_notes": {
+            "route_participation": (
+                "2026 nulls are left null; a snap-share proxy was tested and "
+                "rejected (see reports/momentum_proxy_gate.json)"
+            )
+        },
         "leakage_rule": "state_roll_*/state_trend_*/cusum_*/change_point_flag use weeks < current week only",
     }
     meta_path = FEATURES / "player_state_meta.json"

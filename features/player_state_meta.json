@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T03:27:32+00:00",
+  "generated_at": "2026-12-04T03:38:42+00:00",
   "rows": 31697,
   "columns": 127,
   "column_names": [
@@ -136,6 +136,8 @@
       "expected_fantasy_points": 0.8257,
       "snap_share": 0.9999,
       "pass_play_participation": 0.865,
+      "route_participation": 0.865,
+      "first_read_share": 0.474,
       "target_share": 1.0,
       "epa_per_play": 0.8257,
       "injury_status": 0.0443,
@@ -145,6 +147,8 @@
       "expected_fantasy_points": 0.831,
       "snap_share": 1.0,
       "pass_play_participation": 0.8702,
+      "route_participation": 0.8702,
+      "first_read_share": 0.4716,
       "target_share": 1.0,
       "epa_per_play": 0.8304,
       "injury_status": 0.0427,
@@ -154,6 +158,8 @@
       "expected_fantasy_points": 0.8163,
       "snap_share": 0.9993,
       "pass_play_participation": 0.8592,
+      "route_participation": 0.8592,
+      "first_read_share": 0.4705,
       "target_share": 1.0,
       "epa_per_play": 0.8155,
       "injury_status": 0.0371,
@@ -163,6 +169,8 @@
       "expected_fantasy_points": 0.8036,
       "snap_share": 0.9983,
       "pass_play_participation": 0.8501,
+      "route_participation": 0.8501,
+      "first_read_share": 0.4758,
       "target_share": 1.0,
       "epa_per_play": 0.8031,
       "injury_status": 0.032,
@@ -172,11 +180,16 @@
       "expected_fantasy_points": 0.7884,
       "snap_share": 0.9973,
       "pass_play_participation": 0.0,
+      "route_participation": 0.0,
+      "first_read_share": 0.4676,
       "target_share": 1.0,
       "epa_per_play": 0.7877,
       "injury_status": 0.0324,
       "state_ready_true_rate": 0.9753
     }
+  },
+  "proxy_notes": {
+    "route_participation": "2026 nulls are left null; a snap-share proxy was tested and rejected (see reports/momentum_proxy_gate.json)"
   },
   "leakage_rule": "state_roll_*/state_trend_*/cusum_*/change_point_flag use weeks < current week only"
 }

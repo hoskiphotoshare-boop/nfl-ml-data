@@ -37,7 +37,9 @@ from momentum import (  # noqa: E402
     estimate_direction,
 )
 
-REPORT_PATH = "reports/momentum_model_backtest.json"
+REPORT_PATH = os.environ.get(
+    "MOMENTUM_REPORT", "reports/momentum_model_backtest.json"
+)
 FOLDS = (2024, 2025, 2026)
 OOF_SEASONS = (2023, 2024, 2025, 2026)
 HGB_PARAMS = dict(max_iter=200, learning_rate=0.05, max_depth=3, random_state=42)
@@ -49,6 +51,11 @@ FEATURE_SETS = {
     "position": POSITION_FEATURES,
 }
 SHRINKS = (0.3, 1.0)
+if os.environ.get("MOMENTUM_FAST") == "1":
+    # Gate a single pre-registered configuration instead of the full grid.
+    MODES = ("corr",)
+    FEATURE_SETS = {"position": POSITION_FEATURES}
+    SHRINKS = (0.3,)
 
 
 def _usable(frame: pl.DataFrame, features: list[str]) -> list[str]:
@@ -281,6 +288,15 @@ def evaluate_mode(
 
 def main() -> None:
     df, state, rolling = b.build_joined()
+    if os.environ.get("MOMENTUM_NO_PROXY") == "1":
+        # Reproduce the pre-proxy behaviour: 2026 route participation is null,
+        # so the momentum feature is zero-filled instead of using snap share.
+        state = state.with_columns(
+            pl.when(pl.col("season") >= 2026)
+            .then(pl.lit(None, dtype=pl.Float64))
+            .otherwise(pl.col("state_trend_route_participation"))
+            .alias("state_trend_route_participation")
+        )
     joined, _ = build_momentum_features(state, rolling)
     joined = joined.with_columns(pl.col("pos_group").alias("group"))
     joined = build_base_predictions(joined).with_columns(
