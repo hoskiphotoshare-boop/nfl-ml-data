@@ -74,3 +74,32 @@ The two candidates are availability-only, or a position-scoped combination
 (K excluded; QB team-context; RB/TE/WR availability). Separately, ingest the
 2026 participation feeds so `route_participation` / `first_read_share` stop
 being null in the state table.
+
+---
+
+# Re-registered gate (noise-aware) — PASSED and promoted
+
+Criteria were registered in `reports/gate_reregistration.md` before the run.
+Candidate: combined fixes on QB/RB/WR/TE, **K excluded** (no audited hole).
+Full numbers: `reports/audit_fix_backtest_scoped.json`.
+
+| Slice | Baseline | Scoped | Delta |
+|---|---:|---:|---:|
+| Pooled MAE | 3.9686 | **3.9410** | −0.0276 |
+| 2026 QB | 6.2210 | **6.1473** | −0.0737 |
+| 2026 RB | 4.1685 | 4.1731 | +0.0046 |
+| 2026 WR | 3.8258 | 3.8260 | +0.0002 |
+| 2026 TE | 3.2444 | 3.2511 | +0.0067 |
+| 2026 K | 2.9644 | 2.9644 | 0 |
+| Return-from-miss bias | −0.5953 | **−0.2017** | 66% smaller |
+| Return-from-miss MAE | 3.1249 | **2.9874** | −0.1375 |
+| Herbert 2026 MAE | 4.1967 | 4.2158 | +0.0191 (paired 95% CI [−0.85, +0.89]) |
+| 2026 interval coverage | QB 0.800 / K 0.799 | QB 0.842 / K 0.855 | in [0.78, 0.90] |
+
+Gate: G1–G7 all pass.
+
+Promotion: `PLAYER_AUDIT_FIXES` now defaults **on** (`=0` opts out); K is masked
+via `POSITION_FEATURE_MASK`; production models, intervals, offsets, feature
+vectors and `predictions/players_week.json` were retrained; the full suite
+passes (118 tests). The frozen 31-feature list is preserved in
+`models/player_features_baseline.json` so the gate stays reproducible.

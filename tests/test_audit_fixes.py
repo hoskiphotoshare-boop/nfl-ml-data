@@ -100,10 +100,27 @@ def test_training_and_serving_features_match(monkeypatch):
         assert train_row[col] == infer[col], col
 
 
-def test_audit_features_are_off_by_default(monkeypatch):
+def test_audit_features_are_on_by_default(monkeypatch):
     monkeypatch.delenv("PLAYER_AUDIT_FIXES", raising=False)
+    df = _frame([1, 2, 3], [1, 2, 3], [1, 2, 3])
+    rolling, _ = t.build_rolling(df)
+    assert "ret_from_miss" in rolling.columns
+    assert "team_points_roll4" in rolling.columns
+    assert all(c in t.feature_cols(rolling) for c in t.NEW_FEATURE_COLS)
+
+
+def test_audit_features_can_be_disabled(monkeypatch):
+    monkeypatch.setenv("PLAYER_AUDIT_FIXES", "0")
     df = _frame([1, 2, 3], [1, 2, 3], [1, 2, 3])
     rolling, _ = t.build_rolling(df)
     assert "ret_from_miss" not in rolling.columns
     assert "team_points_roll4" not in rolling.columns
     assert not any(c in t.feature_cols(rolling) for c in t.NEW_FEATURE_COLS)
+
+
+def test_k_position_masks_new_features():
+    df = pl.DataFrame({"ret_from_miss": [1], "team_points_roll4": [20.0]})
+    masked = t.masked_new_features(df, "K")
+    assert masked["ret_from_miss"][0] == 0.0
+    assert masked["team_points_roll4"][0] == 0.0
+    assert t.masked_new_features(df, "QB")["ret_from_miss"][0] == 1

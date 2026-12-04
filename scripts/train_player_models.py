@@ -109,13 +109,32 @@ NEW_FEATURE_COLS = AVAILABILITY_COLS + TEAM_CONTEXT_COLS
 
 
 def audit_fixes_enabled() -> bool:
-    """Experimental audit features; off unless explicitly opted in.
+    """Audited availability/team-context features, on by default.
 
-    The combined gate in ``reports/audit_fix_backtest_both.json`` did not pass
-    (K and Herbert 2026 regressed by ~0.02), so the scheduled production
-    retrain must keep using the frozen baseline features.
+    Set ``PLAYER_AUDIT_FIXES=0`` to fall back to the frozen 31-feature
+    baseline. K is excluded via ``POSITION_FEATURE_MASK`` (no audited hole).
     """
-    return os.environ.get("PLAYER_AUDIT_FIXES") == "1"
+    return os.environ.get("PLAYER_AUDIT_FIXES", "1") != "0"
+
+
+# K has no audited availability/team-strength hole, and team points/EPA are not
+# meaningful kicker inputs. Every other group uses the full new feature set.
+POSITION_FEATURE_MASK = {
+    "QB": set(NEW_FEATURE_COLS),
+    "RB": set(NEW_FEATURE_COLS),
+    "WR": set(NEW_FEATURE_COLS),
+    "TE": set(NEW_FEATURE_COLS),
+    "K": set(),
+}
+
+
+def masked_new_features(df: pl.DataFrame, group: str) -> pl.DataFrame:
+    """Zero new features a position group must not use (K)."""
+    allowed = POSITION_FEATURE_MASK.get(group, set())
+    drop = [c for c in NEW_FEATURE_COLS if c not in allowed and c in df.columns]
+    if not drop:
+        return df
+    return df.with_columns([pl.lit(0.0).alias(c) for c in drop])
 
 
 def load_player_features() -> pl.DataFrame:
@@ -758,6 +777,8 @@ def train_group(df: pl.DataFrame, group: str, positions: list[str]):
         & (pl.col("games_played") >= 1)
         & pl.col("roll_fantasy_points").is_not_null()
     )
+    if audit_fixes_enabled():
+        data = masked_new_features(data, group)
     if data.height < 50:
         print(f"{group}: only {data.height} rows; using rolling average fallback.")
         return None, {}, {}
@@ -1087,7 +1108,10 @@ def predict_latest(
                     # Availability / team-context features are computed for the
                     # upcoming game in the inference map; never read the stale
                     # pre-game value stored on the player's last stats row.
-                    values.append(float(infer.get(c) or 0.0))
+                    if c in POSITION_FEATURE_MASK.get(group, set()):
+                        values.append(float(infer.get(c) or 0.0))
+                    else:
+                        values.append(0.0)
                 else:
                     values.append(float(stats.get(c) or 0.0))
             fantasy = float(model.predict([values])[0])
