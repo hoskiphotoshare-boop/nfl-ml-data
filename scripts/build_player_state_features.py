@@ -471,9 +471,9 @@ def ftn_table() -> pl.DataFrame:
         how="inner",
     )
     attempts = (
-        joined.filter(pl.col("pass_attempt") == 1)
+        pbp.filter(pl.col("pass_attempt") == 1)
         .group_by(["season", "week", "posteam"])
-        .agg(pl.col("nflverse_play_id").n_unique().alias("team_pass_attempts"))
+        .agg(pl.col("play_id").n_unique().alias("team_pass_attempts"))
     )
     first_read = (
         joined.filter((pl.col("read_thrown") == "1") & pl.col("receiver_player_id").is_not_null())
