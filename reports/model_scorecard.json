@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-03T11:04:52.897630+00:00",
+  "generated_at": "2026-12-04T03:09:44.246380+00:00",
   "headline": "Baseline-relative assessment. The market benchmark is still unverified.",
   "rows": [
     {
@@ -19,21 +19,21 @@
     {
       "model": "Margin",
       "grade": "C+",
-      "primary": "2026 MAE 10.15 pts",
+      "primary": "2026 MAE 10.19 pts",
       "baseline": "Train mean 10.93",
       "note": "Modest skill; the displayed spread is derived from win probability."
     },
     {
       "model": "Total",
       "grade": "C",
-      "primary": "2026 MAE 11.45 pts",
+      "primary": "2026 MAE 11.47 pts",
       "baseline": "Train mean 11.43",
       "note": "Small edge over a constant; still shares the match feature set."
     },
     {
       "model": "Player \u00b7 QB",
       "grade": "B",
-      "primary": "2026 MAE 6.22 (n=410)",
+      "primary": "2026 MAE 6.15 (n=410)",
       "baseline": "Persistence 6.58 \u00b7 position mean 7.17",
       "note": "Best player model; clear gain over persistence."
     },
@@ -54,7 +54,7 @@
     {
       "model": "Player \u00b7 TE",
       "grade": "B\u2212",
-      "primary": "2026 MAE 3.24 (n=877)",
+      "primary": "2026 MAE 3.25 (n=877)",
       "baseline": "Persistence 3.40 \u00b7 position mean 4.01",
       "note": "Modest, consistent gain."
     },
@@ -68,7 +68,7 @@
     {
       "model": "Player intervals",
       "grade": "B+",
-      "primary": "80% coverage QB 76\u219280% \u00b7 RB 80\u219280% \u00b7 WR 80\u219282% \u00b7 TE 87\u219287% \u00b7 K 77\u219280%",
+      "primary": "80% coverage QB 75\u219284% \u00b7 RB 82\u219284% \u00b7 WR 81\u219282% \u00b7 TE 88\u219288% \u00b7 K 77\u219286%",
       "baseline": "Nominal 80%",
       "note": "Aligned for QB/K/WR/RB; TE stays conservative at 88%."
     },
@@ -89,7 +89,7 @@
   ],
   "caveats": [
     "No historical closing odds, so market log loss and CLV are unmeasured.",
-    "Market board: mean |edge| 6.8 pp, 7 games at 20+ pp \u2014 signal or overconfidence is unknown.",
+    "Market board: mean |edge| 6.7 pp, 6 games at 20+ pp \u2014 signal or overconfidence is unknown.",
     "2026 is a partial-season sample; the pooled multi-season figure is the more reliable one.",
     "The call ledger is 0 graded and CLV is 0 until odds move before kickoff.",
     "Kicker projections and SB futures are the weakest outputs; total is close to a constant."

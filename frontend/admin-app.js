@@ -438,7 +438,10 @@
         ]));
         const intervals = h.player_intervals || {};
         elm.appendChild(card("Player ranges", [
-          `80% coverage ${Object.entries(intervals).map(([k, v]) => `${k} ${v.coverage_80 != null ? (v.coverage_80 * 100).toFixed(0) + "%" : "—"}`).join(" · ") || "—"}`,
+          `80% coverage (adj.) ${Object.entries(intervals).map(([k, v]) => {
+            const cov = v.coverage_80_adj ?? v.coverage_80;
+            return `${k} ${cov != null ? (cov * 100).toFixed(0) + "%" : "—"}`;
+          }).join(" · ") || "—"}`,
           `${h.players?.with_ranges ?? 0} of ${h.players?.count ?? 0} projections`,
           `${h.players?.active ?? 0} active-roster players`,
         ]));
@@ -635,7 +638,13 @@
         const elm = document.getElementById("player-backtest");
         elm.innerHTML = "";
         Object.entries(r).forEach(([pos, m]) => {
-          elm.appendChild(card(pos, [`MAE ${m.mae}`, `RMSE ${m.rmse}`, `n ${m.rows}`]));
+          const lines = [`MAE ${m.mae}`, `RMSE ${m.rmse}`, `n ${m.rows}`];
+          if (m.coverage_80 != null && m.coverage_80_adj != null) {
+            lines.push(
+              `80% ${(m.coverage_80 * 100).toFixed(0)}→${(m.coverage_80_adj * 100).toFixed(0)}%`
+            );
+          }
+          elm.appendChild(card(pos, lines));
         });
       } catch (e) {
         document.getElementById("player-backtest").appendChild(card("Player backtest unavailable", [String(e)]));

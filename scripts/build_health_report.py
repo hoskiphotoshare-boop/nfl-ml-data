@@ -153,6 +153,7 @@ def main() -> None:
         "player_intervals": {
             group: {
                 "coverage_80": metrics.get("coverage_80"),
+                "coverage_80_adj": metrics.get("coverage_80_adj"),
                 "mae": metrics.get("mae"),
             }
             for group, metrics in player_backtest.items()
