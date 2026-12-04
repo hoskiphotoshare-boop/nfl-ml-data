@@ -511,8 +511,8 @@ def player_explanations() -> dict:
             "sample_size": int(len(sample)),
             "base_value": round(base_value, 3),
             "momentum_note": (
-                "SHAP explains the base model; momentum_delta is a post-model "
-                "recency adjustment."
+                "SHAP explains the base model; momentum_delta and weather are "
+                "post-model adjustments."
             ),
             "global": global_drivers,
             "players": players,
