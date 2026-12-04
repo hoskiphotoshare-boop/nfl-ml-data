@@ -65,7 +65,7 @@ STATE_COLUMNS = [
     "vacated_carry_share",
 ]
 
-MOMENTUM_COLUMNS = ["target_share", "epa_per_play"]
+MOMENTUM_COLUMNS = ["target_share", "epa_per_play", "fantasy_points_over_expected"]
 
 REQUIRED_OUTPUT = [
     "player_id",

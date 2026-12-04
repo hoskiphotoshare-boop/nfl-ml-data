@@ -30,7 +30,7 @@ SEASONS = (2024, 2025, 2026)
 
 def baseline_predictions() -> pl.DataFrame:
     """Walk-forward baseline predictions with the full state row attached."""
-    df, state = b.build_joined()
+    df, state, _ = b.build_joined()
     baseline_features = t.trained_feature_names()
     frames = []
     for group, positions in t.POSITION_GROUPS.items():

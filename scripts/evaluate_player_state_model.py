@@ -133,8 +133,8 @@ def fit_predict(
     return model.predict(test.select(features).to_numpy().astype(float))
 
 
-def build_joined() -> tuple[pl.DataFrame, pl.DataFrame]:
-    """Return (rolling rows joined to state features, encoded state frame)."""
+def build_joined() -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
+    """Return (rolling rows joined to state features, encoded state, rolling)."""
     base = t.load_player_features()
     base = t.enrich_context(base)
     base = t.add_position_group(base)
@@ -163,11 +163,11 @@ def build_joined() -> tuple[pl.DataFrame, pl.DataFrame]:
         on=["player_id", "season", "week"],
         how="left",
     )
-    return df, state
+    return df, state, rolling
 
 
 def main() -> None:
-    df, state = build_joined()
+    df, state, _ = build_joined()
 
     baseline_features = t.trained_feature_names()
     rows = []
