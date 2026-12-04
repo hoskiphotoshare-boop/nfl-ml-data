@@ -1,0 +1,1291 @@
+{
+  "generated_at": "2026-12-04T01:01:17+00:00",
+  "note": "Walk-forward bake-off; state model is experimental and not used in production.",
+  "pooled": {
+    "baseline": {
+      "n": 17801,
+      "mae": 3.969,
+      "bias": 0.061
+    },
+    "state": {
+      "n": 17801,
+      "mae": 3.945,
+      "bias": 0.022
+    },
+    "naive": {
+      "n": 17801,
+      "mae": 4.101,
+      "bias": -0.039
+    }
+  },
+  "by_position": {
+    "K": {
+      "baseline": {
+        "n": 1481,
+        "mae": 3.057,
+        "bias": 0.204
+      },
+      "state": {
+        "n": 1481,
+        "mae": 3.095,
+        "bias": 0.127
+      },
+      "naive": {
+        "n": 1481,
+        "mae": 3.301,
+        "bias": 0.019
+      }
+    },
+    "QB": {
+      "baseline": {
+        "n": 1773,
+        "mae": 6.366,
+        "bias": 0.049
+      },
+      "state": {
+        "n": 1773,
+        "mae": 6.365,
+        "bias": 0.236
+      },
+      "naive": {
+        "n": 1773,
+        "mae": 6.654,
+        "bias": -0.146
+      }
+    },
+    "RB": {
+      "baseline": {
+        "n": 4405,
+        "mae": 4.093,
+        "bias": 0.109
+      },
+      "state": {
+        "n": 4405,
+        "mae": 4.064,
+        "bias": 0.064
+      },
+      "naive": {
+        "n": 4405,
+        "mae": 4.153,
+        "bias": 0.014
+      }
+    },
+    "TE": {
+      "baseline": {
+        "n": 3447,
+        "mae": 3.124,
+        "bias": -0.062
+      },
+      "state": {
+        "n": 3447,
+        "mae": 3.075,
+        "bias": 0.061
+      },
+      "naive": {
+        "n": 3447,
+        "mae": 3.256,
+        "bias": -0.069
+      }
+    },
+    "WR": {
+      "baseline": {
+        "n": 6695,
+        "mae": 3.889,
+        "bias": 0.064
+      },
+      "state": {
+        "n": 6695,
+        "mae": 3.861,
+        "bias": -0.105
+      },
+      "naive": {
+        "n": 6695,
+        "mae": 4.002,
+        "bias": -0.042
+      }
+    }
+  },
+  "by_season": {
+    "2024": {
+      "baseline": {
+        "n": 6660,
+        "mae": 4.035,
+        "bias": 0.11
+      },
+      "state": {
+        "n": 6660,
+        "mae": 4.019,
+        "bias": -0.018
+      },
+      "naive": {
+        "n": 6660,
+        "mae": 4.125,
+        "bias": -0.028
+      }
+    },
+    "2025": {
+      "baseline": {
+        "n": 6836,
+        "mae": 3.917,
+        "bias": -0.047
+      },
+      "state": {
+        "n": 6836,
+        "mae": 3.914,
+        "bias": -0.265
+      },
+      "naive": {
+        "n": 6836,
+        "mae": 4.091,
+        "bias": -0.14
+      }
+    },
+    "2026": {
+      "baseline": {
+        "n": 4305,
+        "mae": 3.947,
+        "bias": 0.158
+      },
+      "state": {
+        "n": 4305,
+        "mae": 3.878,
+        "bias": 0.542
+      },
+      "naive": {
+        "n": 4305,
+        "mae": 4.079,
+        "bias": 0.106
+      }
+    }
+  },
+  "by_season_position": {
+    "2024": {
+      "K": {
+        "baseline": {
+          "n": 560,
+          "mae": 3.123,
+          "bias": 0.303
+        },
+        "state": {
+          "n": 560,
+          "mae": 3.221,
+          "bias": 0.2
+        },
+        "naive": {
+          "n": 560,
+          "mae": 3.32,
+          "bias": 0.076
+        }
+      },
+      "QB": {
+        "baseline": {
+          "n": 686,
+          "mae": 6.273,
+          "bias": 0.02
+        },
+        "state": {
+          "n": 686,
+          "mae": 6.294,
+          "bias": -0.097
+        },
+        "naive": {
+          "n": 686,
+          "mae": 6.482,
+          "bias": -0.143
+        }
+      },
+      "RB": {
+        "baseline": {
+          "n": 1663,
+          "mae": 4.07,
+          "bias": 0.176
+        },
+        "state": {
+          "n": 1663,
+          "mae": 4.042,
+          "bias": 0.178
+        },
+        "naive": {
+          "n": 1663,
+          "mae": 4.117,
+          "bias": -0.019
+        }
+      },
+      "TE": {
+        "baseline": {
+          "n": 1250,
+          "mae": 3.104,
+          "bias": -0.033
+        },
+        "state": {
+          "n": 1250,
+          "mae": 3.09,
+          "bias": -0.165
+        },
+        "naive": {
+          "n": 1250,
+          "mae": 3.138,
+          "bias": -0.035
+        }
+      },
+      "WR": {
+        "baseline": {
+          "n": 2501,
+          "mae": 4.068,
+          "bias": 0.118
+        },
+        "state": {
+          "n": 2501,
+          "mae": 4.022,
+          "bias": -0.102
+        },
+        "naive": {
+          "n": 2501,
+          "mae": 4.158,
+          "bias": -0.022
+        }
+      }
+    },
+    "2025": {
+      "K": {
+        "baseline": {
+          "n": 562,
+          "mae": 3.05,
+          "bias": 0.128
+        },
+        "state": {
+          "n": 562,
+          "mae": 3.045,
+          "bias": 0.074
+        },
+        "naive": {
+          "n": 562,
+          "mae": 3.358,
+          "bias": -0.028
+        }
+      },
+      "QB": {
+        "baseline": {
+          "n": 677,
+          "mae": 6.549,
+          "bias": -0.13
+        },
+        "state": {
+          "n": 677,
+          "mae": 6.445,
+          "bias": -0.278
+        },
+        "naive": {
+          "n": 677,
+          "mae": 6.87,
+          "bias": -0.358
+        }
+      },
+      "RB": {
+        "baseline": {
+          "n": 1696,
+          "mae": 4.068,
+          "bias": -0.016
+        },
+        "state": {
+          "n": 1696,
+          "mae": 4.033,
+          "bias": -0.239
+        },
+        "naive": {
+          "n": 1696,
+          "mae": 4.172,
+          "bias": -0.106
+        }
+      },
+      "TE": {
+        "baseline": {
+          "n": 1320,
+          "mae": 3.061,
+          "bias": -0.035
+        },
+        "state": {
+          "n": 1320,
+          "mae": 3.072,
+          "bias": -0.084
+        },
+        "naive": {
+          "n": 1320,
+          "mae": 3.275,
+          "bias": -0.052
+        }
+      },
+      "WR": {
+        "baseline": {
+          "n": 2581,
+          "mae": 3.754,
+          "bias": -0.09
+        },
+        "state": {
+          "n": 2581,
+          "mae": 3.792,
+          "bias": -0.446
+        },
+        "naive": {
+          "n": 2581,
+          "mae": 3.887,
+          "bias": -0.174
+        }
+      }
+    },
+    "2026": {
+      "K": {
+        "baseline": {
+          "n": 359,
+          "mae": 2.964,
+          "bias": 0.168
+        },
+        "state": {
+          "n": 359,
+          "mae": 2.979,
+          "bias": 0.095
+        },
+        "naive": {
+          "n": 359,
+          "mae": 3.184,
+          "bias": 0.005
+        }
+      },
+      "QB": {
+        "baseline": {
+          "n": 410,
+          "mae": 6.221,
+          "bias": 0.395
+        },
+        "state": {
+          "n": 410,
+          "mae": 6.352,
+          "bias": 1.642
+        },
+        "naive": {
+          "n": 410,
+          "mae": 6.585,
+          "bias": 0.201
+        }
+      },
+      "RB": {
+        "baseline": {
+          "n": 1046,
+          "mae": 4.168,
+          "bias": 0.206
+        },
+        "state": {
+          "n": 1046,
+          "mae": 4.149,
+          "bias": 0.376
+        },
+        "naive": {
+          "n": 1046,
+          "mae": 4.182,
+          "bias": 0.263
+        }
+      },
+      "TE": {
+        "baseline": {
+          "n": 877,
+          "mae": 3.244,
+          "bias": -0.143
+        },
+        "state": {
+          "n": 877,
+          "mae": 3.059,
+          "bias": 0.604
+        },
+        "naive": {
+          "n": 877,
+          "mae": 3.397,
+          "bias": -0.143
+        }
+      },
+      "WR": {
+        "baseline": {
+          "n": 1613,
+          "mae": 3.826,
+          "bias": 0.229
+        },
+        "state": {
+          "n": 1613,
+          "mae": 3.72,
+          "bias": 0.435
+        },
+        "naive": {
+          "n": 1613,
+          "mae": 3.945,
+          "bias": 0.137
+        }
+      }
+    }
+  },
+  "adjustments": {
+    "lambda_0.2_threshold_0.0": {
+      "pooled": {
+        "n": 17801,
+        "mae": 3.974,
+        "bias": 0.062
+      },
+      "QB": {
+        "n": 1773,
+        "mae": 6.41,
+        "bias": 0.127
+      },
+      "herbert": {
+        "n": 45,
+        "mae": 5.488,
+        "bias": 0.383
+      }
+    },
+    "lambda_0.2_threshold_2.0": {
+      "pooled": {
+        "n": 17801,
+        "mae": 3.979,
+        "bias": 0.046
+      },
+      "QB": {
+        "n": 1773,
+        "mae": 6.41,
+        "bias": 0.108
+      },
+      "herbert": {
+        "n": 45,
+        "mae": 5.508,
+        "bias": 0.364
+      }
+    },
+    "lambda_0.2_threshold_3.0": {
+      "pooled": {
+        "n": 17801,
+        "mae": 3.978,
+        "bias": 0.04
+      },
+      "QB": {
+        "n": 1773,
+        "mae": 6.403,
+        "bias": 0.084
+      },
+      "herbert": {
+        "n": 45,
+        "mae": 5.506,
+        "bias": 0.338
+      }
+    },
+    "lambda_0.3_threshold_0.0": {
+      "pooled": {
+        "n": 17801,
+        "mae": 3.987,
+        "bias": 0.062
+      },
+      "QB": {
+        "n": 1773,
+        "mae": 6.441,
+        "bias": 0.165
+      },
+      "herbert": {
+        "n": 45,
+        "mae": 5.435,
+        "bias": 0.495
+      }
+    },
+    "lambda_0.3_threshold_2.0": {
+      "pooled": {
+        "n": 17801,
+        "mae": 3.993,
+        "bias": 0.039
+      },
+      "QB": {
+        "n": 1773,
+        "mae": 6.442,
+        "bias": 0.138
+      },
+      "herbert": {
+        "n": 45,
+        "mae": 5.465,
+        "bias": 0.466
+      }
+    },
+    "lambda_0.3_threshold_3.0": {
+      "pooled": {
+        "n": 17801,
+        "mae": 3.989,
+        "bias": 0.03
+      },
+      "QB": {
+        "n": 1773,
+        "mae": 6.43,
+        "bias": 0.102
+      },
+      "herbert": {
+        "n": 45,
+        "mae": 5.462,
+        "bias": 0.427
+      }
+    },
+    "lambda_0.5_threshold_0.0": {
+      "pooled": {
+        "n": 17801,
+        "mae": 4.032,
+        "bias": 0.062
+      },
+      "QB": {
+        "n": 1773,
+        "mae": 6.524,
+        "bias": 0.242
+      },
+      "herbert": {
+        "n": 45,
+        "mae": 5.35,
+        "bias": 0.718
+      }
+    },
+    "lambda_0.5_threshold_2.0": {
+      "pooled": {
+        "n": 17801,
+        "mae": 4.036,
+        "bias": 0.024
+      },
+      "QB": {
+        "n": 1773,
+        "mae": 6.521,
+        "bias": 0.197
+      },
+      "herbert": {
+        "n": 45,
+        "mae": 5.399,
+        "bias": 0.671
+      }
+    },
+    "lambda_0.5_threshold_3.0": {
+      "pooled": {
+        "n": 17801,
+        "mae": 4.023,
+        "bias": 0.009
+      },
+      "QB": {
+        "n": 1773,
+        "mae": 6.499,
+        "bias": 0.137
+      },
+      "herbert": {
+        "n": 45,
+        "mae": 5.395,
+        "bias": 0.605
+      }
+    }
+  },
+  "folds": [
+    {
+      "group": "QB",
+      "test_season": 2024,
+      "train_rows": 1251,
+      "test_rows": 686,
+      "n_state_features": 53,
+      "baseline": {
+        "n": 686,
+        "mae": 6.273,
+        "bias": 0.02
+      },
+      "state": {
+        "n": 686,
+        "mae": 6.294,
+        "bias": -0.097
+      },
+      "naive": {
+        "n": 686,
+        "mae": 6.482,
+        "bias": -0.143
+      }
+    },
+    {
+      "group": "QB",
+      "test_season": 2025,
+      "train_rows": 1937,
+      "test_rows": 677,
+      "n_state_features": 53,
+      "baseline": {
+        "n": 677,
+        "mae": 6.549,
+        "bias": -0.13
+      },
+      "state": {
+        "n": 677,
+        "mae": 6.445,
+        "bias": -0.278
+      },
+      "naive": {
+        "n": 677,
+        "mae": 6.87,
+        "bias": -0.358
+      }
+    },
+    {
+      "group": "QB",
+      "test_season": 2026,
+      "train_rows": 2614,
+      "test_rows": 410,
+      "n_state_features": 53,
+      "baseline": {
+        "n": 410,
+        "mae": 6.221,
+        "bias": 0.395
+      },
+      "state": {
+        "n": 410,
+        "mae": 6.352,
+        "bias": 1.642
+      },
+      "naive": {
+        "n": 410,
+        "mae": 6.585,
+        "bias": 0.201
+      }
+    },
+    {
+      "group": "RB",
+      "test_season": 2024,
+      "train_rows": 3236,
+      "test_rows": 1663,
+      "n_state_features": 54,
+      "baseline": {
+        "n": 1663,
+        "mae": 4.07,
+        "bias": 0.176
+      },
+      "state": {
+        "n": 1663,
+        "mae": 4.042,
+        "bias": 0.178
+      },
+      "naive": {
+        "n": 1663,
+        "mae": 4.117,
+        "bias": -0.019
+      }
+    },
+    {
+      "group": "RB",
+      "test_season": 2025,
+      "train_rows": 4899,
+      "test_rows": 1696,
+      "n_state_features": 54,
+      "baseline": {
+        "n": 1696,
+        "mae": 4.068,
+        "bias": -0.016
+      },
+      "state": {
+        "n": 1696,
+        "mae": 4.033,
+        "bias": -0.239
+      },
+      "naive": {
+        "n": 1696,
+        "mae": 4.172,
+        "bias": -0.106
+      }
+    },
+    {
+      "group": "RB",
+      "test_season": 2026,
+      "train_rows": 6595,
+      "test_rows": 1046,
+      "n_state_features": 53,
+      "baseline": {
+        "n": 1046,
+        "mae": 4.168,
+        "bias": 0.206
+      },
+      "state": {
+        "n": 1046,
+        "mae": 4.149,
+        "bias": 0.376
+      },
+      "naive": {
+        "n": 1046,
+        "mae": 4.182,
+        "bias": 0.263
+      }
+    },
+    {
+      "group": "WR",
+      "test_season": 2024,
+      "train_rows": 4786,
+      "test_rows": 2501,
+      "n_state_features": 61,
+      "baseline": {
+        "n": 2501,
+        "mae": 4.068,
+        "bias": 0.118
+      },
+      "state": {
+        "n": 2501,
+        "mae": 4.022,
+        "bias": -0.102
+      },
+      "naive": {
+        "n": 2501,
+        "mae": 4.158,
+        "bias": -0.022
+      }
+    },
+    {
+      "group": "WR",
+      "test_season": 2025,
+      "train_rows": 7287,
+      "test_rows": 2581,
+      "n_state_features": 61,
+      "baseline": {
+        "n": 2581,
+        "mae": 3.754,
+        "bias": -0.09
+      },
+      "state": {
+        "n": 2581,
+        "mae": 3.792,
+        "bias": -0.446
+      },
+      "naive": {
+        "n": 2581,
+        "mae": 3.887,
+        "bias": -0.174
+      }
+    },
+    {
+      "group": "WR",
+      "test_season": 2026,
+      "train_rows": 9868,
+      "test_rows": 1613,
+      "n_state_features": 60,
+      "baseline": {
+        "n": 1613,
+        "mae": 3.826,
+        "bias": 0.229
+      },
+      "state": {
+        "n": 1613,
+        "mae": 3.72,
+        "bias": 0.435
+      },
+      "naive": {
+        "n": 1613,
+        "mae": 3.945,
+        "bias": 0.137
+      }
+    },
+    {
+      "group": "TE",
+      "test_season": 2024,
+      "train_rows": 2349,
+      "test_rows": 1250,
+      "n_state_features": 60,
+      "baseline": {
+        "n": 1250,
+        "mae": 3.104,
+        "bias": -0.033
+      },
+      "state": {
+        "n": 1250,
+        "mae": 3.09,
+        "bias": -0.165
+      },
+      "naive": {
+        "n": 1250,
+        "mae": 3.138,
+        "bias": -0.035
+      }
+    },
+    {
+      "group": "TE",
+      "test_season": 2025,
+      "train_rows": 3599,
+      "test_rows": 1320,
+      "n_state_features": 60,
+      "baseline": {
+        "n": 1320,
+        "mae": 3.061,
+        "bias": -0.035
+      },
+      "state": {
+        "n": 1320,
+        "mae": 3.072,
+        "bias": -0.084
+      },
+      "naive": {
+        "n": 1320,
+        "mae": 3.275,
+        "bias": -0.052
+      }
+    },
+    {
+      "group": "TE",
+      "test_season": 2026,
+      "train_rows": 4919,
+      "test_rows": 877,
+      "n_state_features": 59,
+      "baseline": {
+        "n": 877,
+        "mae": 3.244,
+        "bias": -0.143
+      },
+      "state": {
+        "n": 877,
+        "mae": 3.059,
+        "bias": 0.604
+      },
+      "naive": {
+        "n": 877,
+        "mae": 3.397,
+        "bias": -0.143
+      }
+    },
+    {
+      "group": "K",
+      "test_season": 2024,
+      "train_rows": 1089,
+      "test_rows": 560,
+      "n_state_features": 22,
+      "baseline": {
+        "n": 560,
+        "mae": 3.123,
+        "bias": 0.303
+      },
+      "state": {
+        "n": 560,
+        "mae": 3.221,
+        "bias": 0.2
+      },
+      "naive": {
+        "n": 560,
+        "mae": 3.32,
+        "bias": 0.076
+      }
+    },
+    {
+      "group": "K",
+      "test_season": 2025,
+      "train_rows": 1649,
+      "test_rows": 562,
+      "n_state_features": 24,
+      "baseline": {
+        "n": 562,
+        "mae": 3.05,
+        "bias": 0.128
+      },
+      "state": {
+        "n": 562,
+        "mae": 3.045,
+        "bias": 0.074
+      },
+      "naive": {
+        "n": 562,
+        "mae": 3.358,
+        "bias": -0.028
+      }
+    },
+    {
+      "group": "K",
+      "test_season": 2026,
+      "train_rows": 2211,
+      "test_rows": 359,
+      "n_state_features": 27,
+      "baseline": {
+        "n": 359,
+        "mae": 2.964,
+        "bias": 0.168
+      },
+      "state": {
+        "n": 359,
+        "mae": 2.979,
+        "bias": 0.095
+      },
+      "naive": {
+        "n": 359,
+        "mae": 3.184,
+        "bias": 0.005
+      }
+    }
+  ],
+  "herbert": {
+    "rows": 45,
+    "baseline": {
+      "n": 45,
+      "mae": 5.648,
+      "bias": 0.16
+    },
+    "state": {
+      "n": 45,
+      "mae": 5.895,
+      "bias": -1.288
+    },
+    "naive": {
+      "n": 45,
+      "mae": 5.915,
+      "bias": 0.463
+    },
+    "weekly": [
+      {
+        "season": 2024,
+        "week": 1,
+        "actual": 10.36,
+        "baseline": 8.958063048875164,
+        "state": 12.754032583859326,
+        "naive": 12.224999999999998
+      },
+      {
+        "season": 2024,
+        "week": 2,
+        "actual": 11.0,
+        "baseline": 13.096004575605436,
+        "state": 16.393830152576317,
+        "naive": 8.39
+      },
+      {
+        "season": 2024,
+        "week": 3,
+        "actual": 9.0,
+        "baseline": 12.406605534248554,
+        "state": 13.00305363754654,
+        "naive": 7.795
+      },
+      {
+        "season": 2024,
+        "week": 4,
+        "actual": 11.16,
+        "baseline": 13.102595545790658,
+        "state": 13.903245945067031,
+        "naive": 8.05
+      },
+      {
+        "season": 2024,
+        "week": 6,
+        "actual": 13.68,
+        "baseline": 11.616801060235508,
+        "state": 14.48780147753643,
+        "naive": 10.379999999999999
+      },
+      {
+        "season": 2024,
+        "week": 7,
+        "actual": 14.760000000000002,
+        "baseline": 12.964233458324404,
+        "state": 17.87063951981012,
+        "naive": 11.21
+      },
+      {
+        "season": 2024,
+        "week": 8,
+        "actual": 24.060000000000002,
+        "baseline": 13.813583189515528,
+        "state": 18.041776868760774,
+        "naive": 12.15
+      },
+      {
+        "season": 2024,
+        "week": 9,
+        "actual": 19.48,
+        "baseline": 14.886132595641607,
+        "state": 16.4001284744577,
+        "naive": 15.915000000000001
+      },
+      {
+        "season": 2024,
+        "week": 10,
+        "actual": 19.76,
+        "baseline": 17.332432845362383,
+        "state": 20.767722779024762,
+        "naive": 17.995
+      },
+      {
+        "season": 2024,
+        "week": 11,
+        "actual": 24.380000000000003,
+        "baseline": 18.31550690916913,
+        "state": 20.881718879563522,
+        "naive": 19.515
+      },
+      {
+        "season": 2024,
+        "week": 12,
+        "actual": 17.62,
+        "baseline": 19.54432313329667,
+        "state": 12.739439383158837,
+        "naive": 21.92
+      },
+      {
+        "season": 2024,
+        "week": 13,
+        "actual": 5.9799999999999995,
+        "baseline": 16.717150729942144,
+        "state": 16.977706718318366,
+        "naive": 20.310000000000002
+      },
+      {
+        "season": 2024,
+        "week": 14,
+        "actual": 13.719999999999999,
+        "baseline": 15.688648944779908,
+        "state": 19.62281330365563,
+        "naive": 16.935
+      },
+      {
+        "season": 2024,
+        "week": 15,
+        "actual": 13.8,
+        "baseline": 15.106247986399435,
+        "state": 19.577707604029715,
+        "naive": 15.425
+      },
+      {
+        "season": 2024,
+        "week": 16,
+        "actual": 20.16,
+        "baseline": 15.43470531797036,
+        "state": 18.321192421794994,
+        "naive": 12.780000000000001
+      },
+      {
+        "season": 2024,
+        "week": 17,
+        "actual": 24.44,
+        "baseline": 11.00998122248681,
+        "state": 19.076443600708355,
+        "naive": 13.415
+      },
+      {
+        "season": 2024,
+        "week": 18,
+        "actual": 26.04,
+        "baseline": 15.714256746525226,
+        "state": 18.82462903037647,
+        "naive": 18.03
+      },
+      {
+        "season": 2024,
+        "week": 19,
+        "actual": 5.68,
+        "baseline": 18.36264726658342,
+        "state": 18.734349280949893,
+        "naive": 21.11
+      },
+      {
+        "season": 2025,
+        "week": 1,
+        "actual": 27.919999999999998,
+        "baseline": 14.488170553911884,
+        "state": 15.558488898506923,
+        "naive": 19.080000000000002
+      },
+      {
+        "season": 2025,
+        "week": 2,
+        "actual": 18.78,
+        "baseline": 16.70860698370741,
+        "state": 16.603976717973765,
+        "naive": 21.02
+      },
+      {
+        "season": 2025,
+        "week": 3,
+        "actual": 14.6,
+        "baseline": 17.604510100646895,
+        "state": 17.89826635845154,
+        "naive": 19.605
+      },
+      {
+        "season": 2025,
+        "week": 4,
+        "actual": 10.520000000000001,
+        "baseline": 16.898290290955963,
+        "state": 17.454560883668215,
+        "naive": 16.744999999999997
+      },
+      {
+        "season": 2025,
+        "week": 5,
+        "actual": 14.64,
+        "baseline": 18.179281898430734,
+        "state": 19.533890518015465,
+        "naive": 17.955000000000002
+      },
+      {
+        "season": 2025,
+        "week": 6,
+        "actual": 18.76,
+        "baseline": 15.126980948910413,
+        "state": 14.735626409706043,
+        "naive": 14.635000000000002
+      },
+      {
+        "season": 2025,
+        "week": 7,
+        "actual": 27.900000000000002,
+        "baseline": 15.776534636665849,
+        "state": 16.823797868622854,
+        "naive": 14.63
+      },
+      {
+        "season": 2025,
+        "week": 8,
+        "actual": 25.279999999999998,
+        "baseline": 19.283302206336018,
+        "state": 20.807148758086814,
+        "naive": 17.955000000000002
+      },
+      {
+        "season": 2025,
+        "week": 9,
+        "actual": 27.7,
+        "baseline": 17.23901960194231,
+        "state": 16.95970013748267,
+        "naive": 21.645000000000003
+      },
+      {
+        "season": 2025,
+        "week": 10,
+        "actual": 14.700000000000001,
+        "baseline": 20.812005534288797,
+        "state": 16.158741422838567,
+        "naive": 24.91
+      },
+      {
+        "season": 2025,
+        "week": 11,
+        "actual": 3.3400000000000003,
+        "baseline": 21.07045906536098,
+        "state": 18.505210993232044,
+        "naive": 23.895
+      },
+      {
+        "season": 2025,
+        "week": 13,
+        "actual": 12.84,
+        "baseline": 18.025117112566942,
+        "state": 14.850937925750838,
+        "naive": 17.755
+      },
+      {
+        "season": 2025,
+        "week": 14,
+        "actual": 12.16,
+        "baseline": 14.528334983337157,
+        "state": 15.808997876536084,
+        "naive": 14.645
+      },
+      {
+        "season": 2025,
+        "week": 15,
+        "actual": 10.4,
+        "baseline": 12.325090543062588,
+        "state": 17.77059803048045,
+        "naive": 10.76
+      },
+      {
+        "season": 2025,
+        "week": 16,
+        "actual": 30.2,
+        "baseline": 13.214536534393957,
+        "state": 16.222784671426005,
+        "naive": 9.684999999999999
+      },
+      {
+        "season": 2025,
+        "week": 17,
+        "actual": 15.14,
+        "baseline": 16.068834755961483,
+        "state": 18.987728788233333,
+        "naive": 16.4
+      },
+      {
+        "season": 2025,
+        "week": 19,
+        "actual": 10.06,
+        "baseline": 17.25461556715277,
+        "state": 17.644203887958035,
+        "naive": 16.975
+      },
+      {
+        "season": 2026,
+        "week": 1,
+        "actual": 13.26,
+        "baseline": 16.57402616668354,
+        "state": 21.124430847656907,
+        "naive": 16.45
+      },
+      {
+        "season": 2026,
+        "week": 2,
+        "actual": 7.88,
+        "baseline": 16.836402188120932,
+        "state": 16.686953566021476,
+        "naive": 17.165
+      },
+      {
+        "season": 2026,
+        "week": 3,
+        "actual": 12.740000000000002,
+        "baseline": 13.95557944642051,
+        "state": 17.651480791134418,
+        "naive": 11.585
+      },
+      {
+        "season": 2026,
+        "week": 4,
+        "actual": 9.56,
+        "baseline": 13.172948864011312,
+        "state": 17.340595840193163,
+        "naive": 10.985
+      },
+      {
+        "season": 2026,
+        "week": 5,
+        "actual": 10.24,
+        "baseline": 14.089592807978626,
+        "state": 14.141215546121261,
+        "naive": 10.86
+      },
+      {
+        "season": 2026,
+        "week": 6,
+        "actual": 8.76,
+        "baseline": 12.45314985320802,
+        "state": 12.942375976317054,
+        "naive": 10.105
+      },
+      {
+        "season": 2026,
+        "week": 8,
+        "actual": 7.779999999999999,
+        "baseline": 13.25953859358446,
+        "state": 16.932483071867065,
+        "naive": 10.325
+      },
+      {
+        "season": 2026,
+        "week": 9,
+        "actual": 10.419999999999998,
+        "baseline": 13.357474712599123,
+        "state": 14.022476957949813,
+        "naive": 9.085
+      },
+      {
+        "season": 2026,
+        "week": 10,
+        "actual": 16.26,
+        "baseline": 15.24075316377978,
+        "state": 11.876878859422359,
+        "naive": 9.299999999999999
+      },
+      {
+        "season": 2026,
+        "week": 11,
+        "actual": 22.44,
+        "baseline": 14.551245645537398,
+        "state": 13.882930692020693,
+        "naive": 10.805
+      }
+    ]
+  }
+}
