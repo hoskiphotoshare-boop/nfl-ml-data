@@ -171,10 +171,13 @@
       local.value = String(shapLocalIndex);
       const selected = options[shapLocalIndex].row;
       localTable.appendChild(shapTable(selected.drivers || [], true));
-      note.textContent =
+      const baseNote =
         shapModel === "match"
           ? "Match SHAP is in log-odds vs the baseline game; positive pushes the home team’s win probability up. A feature value of 0 can mean missing data (e.g. Next Gen Stats), which the model currently treats as zero."
           : "Player SHAP is in projected fantasy points vs the position baseline.";
+      note.textContent = model.momentum_note
+        ? `${baseNote} ${model.momentum_note}`
+        : baseNote;
     }
 
     function setupShap() {
@@ -444,6 +447,14 @@
           }).join(" · ") || "—"}`,
           `${h.players?.with_ranges ?? 0} of ${h.players?.count ?? 0} projections`,
           `${h.players?.active ?? 0} active-roster players`,
+        ]));
+        const mom = h.momentum;
+        const fmtMom = (value) =>
+          value == null ? "—" : Number(value).toFixed(3);
+        elm.appendChild(card("Player momentum", [
+          `${mom?.enabled ? "live" : "off"} · ${mom?.players_with_delta ?? 0} of ${mom?.players ?? 0} projections have a delta`,
+          `pooled MAE ${fmtMom(mom?.pooled_mae_base)} → ${fmtMom(mom?.pooled_mae_momentum)}`,
+          `TE 2026 ${fmtMom(mom?.te_2026_base)} → ${fmtMom(mom?.te_2026_momentum)} · K excluded`,
         ]));
         elm.appendChild(card("Weather", [
           `${h.weather?.games_with_forecast ?? 0} of ${h.weather?.games ?? 0} games`,

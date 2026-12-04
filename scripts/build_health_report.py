@@ -110,6 +110,32 @@ def main() -> None:
         except Exception:
             pass
 
+    momentum_report = load("reports/momentum_live_gate.json", {}) or {}
+    momentum_result = next(
+        iter((momentum_report.get("results") or {}).values()), None
+    )
+    momentum = None
+    if momentum_result:
+        pooled = momentum_result.get("pooled") or {}
+        te = (
+            (momentum_result.get("by_season_position") or {})
+            .get("2026", {})
+            .get("TE", {})
+        )
+        momentum = {
+            "enabled": os.path.exists("models/momentum_models.joblib"),
+            "pooled_mae_base": (pooled.get("baseline") or {}).get("mae"),
+            "pooled_mae_momentum": (pooled.get("momentum") or {}).get("mae"),
+            "te_2026_base": (te.get("baseline") or {}).get("mae"),
+            "te_2026_momentum": (te.get("momentum") or {}).get("mae"),
+            "players_with_delta": sum(
+                1
+                for player in players
+                if abs(player.get("momentum_delta") or 0) > 0.005
+            ),
+            "players": len(players),
+        }
+
     payload = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "match_backtest": backtest.get("pooled", {}),
@@ -168,6 +194,7 @@ def main() -> None:
                 1 for player in players if player.get("roster_status") == "ACT"
             ),
         },
+        "momentum": momentum,
         "weather": {
             "games_with_forecast": sum(
                 1 for game in upcoming if game.get("temp") is not None
