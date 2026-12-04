@@ -24,48 +24,20 @@ columns describe the row's own game and must not be used as pre-game features.
 from __future__ import annotations
 
 import json
+import sys
 from datetime import datetime, timezone
 from pathlib import Path
 
 import polars as pl
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT))
+from src.momentum import add_state_features  # noqa: E402
+
 DATA = ROOT / "data"
 FEATURES = ROOT / "features"
 
 FANTASY_POSITIONS = ["QB", "RB", "FB", "HB", "WR", "TE", "K"]
-
-# Contemporaneous state columns that get shifted momentum versions.
-STATE_COLUMNS = [
-    "snap_share",
-    "pass_play_participation",
-    "target_share",
-    "carry_share",
-    "red_zone_share",
-    "first_read_share",
-    "route_participation",
-    "epa_per_play",
-    "cpoe",
-    "yards_per_route",
-    "adot",
-    "yac_per_rec",
-    "separation",
-    "pressure_rate",
-    "time_to_throw",
-    "drop_rate",
-    "broken_tackles",
-    "expected_fantasy_points",
-    "fantasy_points_over_expected",
-    "team_pass_attempts",
-    "team_rush_attempts",
-    "team_pass_rate",
-    "team_epa_per_play",
-    "team_points",
-    "vacated_target_share",
-    "vacated_carry_share",
-]
-
-MOMENTUM_COLUMNS = ["target_share", "epa_per_play", "fantasy_points_over_expected"]
 
 REQUIRED_OUTPUT = [
     "player_id",
@@ -687,58 +659,6 @@ def career_table(base: pl.DataFrame) -> pl.DataFrame:
     return season_mean.select("player_id", "season", "career_fantasy_points_pg")
 
 
-def add_momentum(df: pl.DataFrame) -> pl.DataFrame:
-    df = df.sort(["player_id", "season", "week"])
-    exprs = []
-    for col in STATE_COLUMNS:
-        if col not in df.columns:
-            continue
-        series = pl.col(col).cast(pl.Float64)
-        roll = series.shift(1).rolling_mean(4, min_samples=1).over("player_id")
-        exprs.append(roll.alias(f"state_roll_{col}"))
-        exprs.append(
-            (series.shift(1).over("player_id") - roll).alias(f"state_trend_{col}")
-        )
-    df = df.with_columns(exprs)
-
-    # Tabular CUSUM of standardized prior-week residuals.
-    for col in MOMENTUM_COLUMNS:
-        if col not in df.columns:
-            continue
-        series = pl.col(col).cast(pl.Float64)
-        prior_mean = series.shift(1).rolling_mean(4, min_samples=1).over("player_id")
-        prior_std = series.shift(1).rolling_std(4, min_samples=2).over("player_id")
-        z = (
-            pl.when(prior_std > 0)
-            .then((series - prior_mean) / prior_std)
-            .otherwise(0.0)
-        ).clip(-5.0, 5.0)
-        df = df.with_columns(
-            z.fill_null(0.0).cum_sum().shift(1).over("player_id").alias(f"cusum_{col}")
-        )
-
-    # Change-point flag: fast (3-game) vs slow (6-game) prior mean.
-    flags = []
-    for col, threshold in [("target_share", 0.10), ("epa_per_play", 0.5)]:
-        if col not in df.columns:
-            continue
-        series = pl.col(col).cast(pl.Float64)
-        fast = series.shift(1).rolling_mean(3, min_samples=2).over("player_id")
-        slow = series.shift(1).rolling_mean(6, min_samples=3).over("player_id")
-        flags.append(((fast - slow).abs() > threshold).fill_null(False))
-    if flags:
-        expr = flags[0]
-        for flag in flags[1:]:
-            expr = expr | flag
-        df = df.with_columns(expr.alias("change_point_flag"))
-    else:
-        df = df.with_columns(pl.lit(False).alias("change_point_flag"))
-
-    prior_games = pl.int_range(1, pl.len() + 1).over("player_id") - 1
-    df = df.with_columns((prior_games >= 1).alias("state_ready"))
-    return df
-
-
 def main() -> None:
     base_path = FEATURES / "player_features.parquet"
     if not base_path.exists():
@@ -960,7 +880,7 @@ def main() -> None:
         ).alias("vacated_carry_share"),
     ).drop("_vac_target", "_vac_carry", "_trail_target", "_trail_carry")
 
-    df = add_momentum(df)
+    df = add_state_features(df)
 
     # Ensure every required output exists, then keep IDs + state columns.
     for col in REQUIRED_OUTPUT:

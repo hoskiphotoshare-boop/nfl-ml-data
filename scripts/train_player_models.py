@@ -24,6 +24,13 @@ import polars as pl
 from sklearn.ensemble import HistGradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, mean_squared_error
 
+from src.momentum import (
+    apply_momentum_models,
+    build_momentum_features,
+    inference_momentum_features,
+    train_momentum_models,
+)
+
 try:
     from zoneinfo import ZoneInfo
 except Exception:  # pragma: no cover
@@ -863,6 +870,107 @@ def train_group(df: pl.DataFrame, group: str, positions: list[str]):
     return model, metrics, quantiles
 
 
+def _usable_features(frame: pl.DataFrame, features: list[str]) -> list[str]:
+    """Drop missing, all-null or constant features; HGB cannot use them."""
+    keep = []
+    for name in features:
+        if name not in frame.columns:
+            continue
+        values = frame[name].to_numpy().astype(float)
+        if float(np.nanstd(values)) == 0.0:
+            continue
+        keep.append(name)
+    return keep
+
+
+def oof_base_frame(
+    rolling: pl.DataFrame, features: list[str], seasons: list[int]
+) -> pl.DataFrame:
+    """Expanding-window out-of-fold base predictions for momentum training."""
+    rows = []
+    for group, positions in POSITION_GROUPS.items():
+        group_df = rolling.filter(pl.col("position").is_in(positions))
+        if group_df.height < 100:
+            continue
+        for season in seasons:
+            train = group_df.filter(pl.col("season") < season)
+            test = group_df.filter(pl.col("season") == season)
+            if train.height < 100 or test.height < 10:
+                continue
+            cols = _usable_features(train, features)
+            if not cols:
+                continue
+            model = HistGradientBoostingRegressor(
+                max_iter=200,
+                learning_rate=0.05,
+                max_depth=3,
+                random_state=42,
+            )
+            model.fit(
+                train.select(cols).to_numpy().astype(float),
+                train["fantasy_points"].to_numpy(),
+            )
+            pred = model.predict(test.select(cols).to_numpy().astype(float))
+            rows.append(
+                test.select(
+                    [
+                        "player_id",
+                        "season",
+                        "week",
+                        "position",
+                        "pos_group",
+                        "fantasy_points",
+                    ]
+                ).with_columns(pl.Series("base_pred", pred))
+            )
+    return pl.concat(rows) if rows else pl.DataFrame()
+
+
+def train_momentum_layer(rolling: pl.DataFrame, current_season: int) -> None:
+    """Train and save the per-position residual (momentum) models.
+
+    The base predictions are out-of-fold (train on seasons before each test
+    season) because the momentum target is the base residual. The live model
+    trains only on seasons before ``current_season``, matching the gate.
+    """
+    if os.environ.get("PLAYER_MOMENTUM", "1") == "0":
+        return
+    state_path = "features/player_state_features.parquet"
+    if not os.path.exists(state_path):
+        print("Momentum: state table missing; skipping.")
+        return
+    base_features = trained_feature_names()
+    if not base_features:
+        print("Momentum: base feature list missing; skipping.")
+        return
+    seasons = sorted(int(s) for s in rolling["season"].unique().to_list())
+    oof_seasons = [s for s in seasons if current_season - 3 <= s <= current_season]
+    oof = oof_base_frame(rolling, base_features, oof_seasons)
+    if oof.height < 200:
+        print(f"Momentum: only {oof.height} OOF rows; skipping.")
+        return
+    state = pl.read_parquet(state_path)
+    joined, _ = build_momentum_features(state, oof)
+    joined = joined.with_columns(
+        (pl.col("fantasy_points") - pl.col("base_pred")).alias("base_resid")
+    )
+    train = joined.filter(pl.col("season") < current_season)
+    if train.height < 200:
+        print("Momentum: too few training rows; skipping.")
+        return
+    bundle = train_momentum_models(train)
+    if not bundle["models"]:
+        print("Momentum: no models trained; skipping.")
+        return
+    joblib.dump(bundle["models"], "models/momentum_models.joblib")
+    with open("models/momentum_meta.json", "w", encoding="utf-8") as f:
+        json.dump(bundle["meta"], f, indent=2)
+    print(
+        f"Momentum: trained {', '.join(sorted(bundle['models']))} on "
+        f"{train.height} rows."
+    )
+
+
 def trained_feature_names() -> list[str] | None:
     """Feature order the saved models were trained with."""
     path = "models/player_features.json"
@@ -1028,6 +1136,65 @@ def predict_latest(
         },
     )
 
+    momentum_bundle = None
+    if os.environ.get("PLAYER_MOMENTUM", "1") != "0":
+        if os.path.exists("models/momentum_models.joblib") and os.path.exists(
+            "models/momentum_meta.json"
+        ):
+            try:
+                with open("models/momentum_meta.json", encoding="utf-8") as handle:
+                    momentum_bundle = {
+                        "models": joblib.load("models/momentum_models.joblib"),
+                        "meta": json.load(handle),
+                    }
+            except Exception as exc:
+                print(f"Momentum models unavailable: {exc}")
+
+    momentum_map: dict[str, float] = {}
+    if (
+        momentum_bundle is not None
+        and season is not None
+        and "pos_group" in latest.columns
+    ):
+        try:
+            state_path = "features/player_state_features.parquet"
+            if os.path.exists(state_path):
+                state = pl.read_parquet(state_path)
+                targets = []
+                for row in latest.iter_rows(named=True):
+                    player_id = row.get(id_col)
+                    team = row.get("team") or ""
+                    ctx = upcoming_ctx.get(team, {})
+                    week = ctx.get("week")
+                    if not player_id or week is None:
+                        continue
+                    targets.append(
+                        {
+                            "player_id": player_id,
+                            "season": season,
+                            "week": int(week),
+                            "team": team,
+                            "position": row.get("position"),
+                        }
+                    )
+                if targets:
+                    mom = inference_momentum_features(state, pl.DataFrame(targets))
+                    if mom.height:
+                        mom = mom.join(
+                            latest.select(
+                                [pl.col(id_col).alias("player_id"), "pos_group"]
+                            ),
+                            on="player_id",
+                            how="left",
+                        )
+                        mom = apply_momentum_models(mom, momentum_bundle)
+                        momentum_map = {
+                            row["player_id"]: float(row["mom_delta"])
+                            for row in mom.iter_rows(named=True)
+                        }
+        except Exception as exc:
+            print(f"Momentum inference unavailable: {exc}")
+
     recent_cols = [
         "fantasy_points",
         "targets",
@@ -1076,6 +1243,7 @@ def predict_latest(
         ctx = upcoming_ctx.get(team, {})
         infer = infer_map.get(stats.get(id_col)) or {}
         values = None
+        momentum_delta = 0.0
         if model is not None:
             cols = list(feature_names) if feature_names else feature_cols(df)
             values = []
@@ -1115,6 +1283,8 @@ def predict_latest(
                 else:
                     values.append(float(stats.get(c) or 0.0))
             fantasy = float(model.predict([values])[0])
+            momentum_delta = float(momentum_map.get(str(stats.get(id_col)), 0.0))
+            fantasy = max(0.0, fantasy + momentum_delta)
             feature_vectors[str(stats.get(id_col))] = {
                 c: float(v) for c, v in zip(cols, values)
             }
@@ -1171,6 +1341,7 @@ def predict_latest(
                 "projected_yards": round(float(infer.get("roll_yards") or 0.0), 1),
                 "projected_tds": round(float(infer.get("roll_touchdowns") or 0.0), 2),
                 "projected_fantasy_points": round(fantasy, 1),
+                "momentum_delta": round(momentum_delta, 2),
                 "floor_fantasy_points": round(floor, 1),
                 "ceiling_fantasy_points": round(ceiling, 1),
                 "projected_pass_yards": round(float(infer.get("roll_passing_yards") or 0.0), 1)
@@ -1519,6 +1690,10 @@ def main() -> None:
     feature_names = feature_cols(rolling)
     with open("models/player_features.json", "w", encoding="utf-8") as f:
         json.dump({"features": feature_names}, f, indent=2)
+
+    season, _ = upcoming_week()
+    if season is not None:
+        train_momentum_layer(rolling, season)
 
     os.makedirs("reports", exist_ok=True)
     with open("reports/player_backtest.json", "w", encoding="utf-8") as f:

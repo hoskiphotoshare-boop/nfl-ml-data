@@ -245,6 +245,25 @@ def main() -> None:
             }
         )
 
+    momentum = load("reports/momentum_live_gate.json", {}) or {}
+    momentum_result = next(
+        iter((momentum.get("results") or {}).values()), None
+    )
+    if momentum_result:
+        base = momentum_result["pooled"]["baseline"]
+        mom = momentum_result["pooled"]["momentum"]
+        te_base = momentum_result["by_season_position"]["2026"]["TE"]["baseline"]["mae"]
+        te_mom = momentum_result["by_season_position"]["2026"]["TE"]["momentum"]["mae"]
+        rows.append(
+            {
+                "model": "Player momentum (live)",
+                "grade": "B−",
+                "primary": f"pooled MAE {num(base['mae']):.3f}→{num(mom['mae']):.3f} · TE {num(te_base):.3f}→{num(te_mom):.3f}",
+                "baseline": "No momentum layer",
+                "note": "Post-model recency adjustment (shrink 0.3, cap ±2); K excluded.",
+            }
+        )
+
     if playoff:
         rows.append(
             {

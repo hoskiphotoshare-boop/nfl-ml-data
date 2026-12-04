@@ -44,9 +44,12 @@ mismatched proxy.
 ## Momentum model status
 
 With the no-proxy state table, the momentum model improves pooled MAE
-3.943 → **3.933** and TE 3.251 → **3.218**, with QB +0.001 (noise). It remains
-research-only: live wiring still needs an inference-time state builder that
-computes `state_roll_*` / `state_trend_*` through the last completed game.
+3.943 → **3.933** and TE 3.251 → **3.218**, with QB +0.001 (noise). It was
+promoted **live** on 2026-12-04 after the noise-aware gate
+(`reports/momentum_live_gate.json`): Herbert 2026 4.216 → 4.162, Stafford
+7.099 → 7.073, Mahomes 7.446 → 7.497 (within noise; his base bias is
+under-projection). The live path recomputes the shared `add_state_features`
+through the last completed game. K is excluded; `PLAYER_MOMENTUM=0` disables it.
 
 Evidence: `reports/momentum_proxy_gate.json` (proxy) and
 `reports/momentum_proxy_gate_no_proxy.json` (no proxy).

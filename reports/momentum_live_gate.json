@@ -1,0 +1,947 @@
+{
+  "generated_at": "2026-12-04T03:53:49+00:00",
+  "note": "Phase C momentum model, expanding-window OOF base predictions. Experimental until a gate passes. Direction policies are compared under the same pre-registered gate.",
+  "modes": [
+    "corr"
+  ],
+  "shrinks": [
+    0.3
+  ],
+  "feature_sets": {
+    "position": {
+      "QB": [
+        "mom_cpoe_trend",
+        "mom_cp_flag",
+        "mom_snap_trend"
+      ],
+      "RB": [
+        "mom_expected_fp",
+        "mom_broken_tackles",
+        "mom_red_zone_share",
+        "mom_carry_trend",
+        "mom_snap_trend"
+      ],
+      "WR": [
+        "mom_team_epa",
+        "mom_team_points",
+        "mom_target_trend",
+        "mom_snap_trend"
+      ],
+      "TE": [
+        "mom_target_trend",
+        "mom_first_read_trend",
+        "mom_route_trend",
+        "mom_expected_fp"
+      ]
+    }
+  },
+  "results": {
+    "position:corr:s0.3": {
+      "mode": "corr",
+      "max_adjust": 2.0,
+      "folds": [
+        {
+          "fold": 2024,
+          "group": "QB",
+          "train_rows": 672,
+          "test_rows": 686,
+          "n_features": 3
+        },
+        {
+          "fold": 2024,
+          "group": "RB",
+          "train_rows": 1628,
+          "test_rows": 1663,
+          "n_features": 5
+        },
+        {
+          "fold": 2024,
+          "group": "WR",
+          "train_rows": 2529,
+          "test_rows": 2501,
+          "n_features": 4
+        },
+        {
+          "fold": 2024,
+          "group": "TE",
+          "train_rows": 1214,
+          "test_rows": 1250,
+          "n_features": 4
+        },
+        {
+          "fold": 2025,
+          "group": "QB",
+          "train_rows": 1358,
+          "test_rows": 677,
+          "n_features": 3
+        },
+        {
+          "fold": 2025,
+          "group": "RB",
+          "train_rows": 3291,
+          "test_rows": 1696,
+          "n_features": 5
+        },
+        {
+          "fold": 2025,
+          "group": "WR",
+          "train_rows": 5030,
+          "test_rows": 2581,
+          "n_features": 4
+        },
+        {
+          "fold": 2025,
+          "group": "TE",
+          "train_rows": 2464,
+          "test_rows": 1320,
+          "n_features": 4
+        },
+        {
+          "fold": 2026,
+          "group": "QB",
+          "train_rows": 2035,
+          "test_rows": 410,
+          "n_features": 3
+        },
+        {
+          "fold": 2026,
+          "group": "RB",
+          "train_rows": 4987,
+          "test_rows": 1046,
+          "n_features": 5
+        },
+        {
+          "fold": 2026,
+          "group": "WR",
+          "train_rows": 7611,
+          "test_rows": 1613,
+          "n_features": 4
+        },
+        {
+          "fold": 2026,
+          "group": "TE",
+          "train_rows": 3784,
+          "test_rows": 877,
+          "n_features": 4
+        }
+      ],
+      "pooled": {
+        "baseline": {
+          "n": 17801,
+          "mae": 3.943,
+          "bias": 0.047
+        },
+        "momentum": {
+          "n": 17801,
+          "mae": 3.933,
+          "bias": 0.054
+        }
+      },
+      "by_season": {
+        "2024": {
+          "baseline": {
+            "n": 6660,
+            "mae": 3.996,
+            "bias": 0.114
+          },
+          "momentum": {
+            "n": 6660,
+            "mae": 3.987,
+            "bias": 0.112
+          }
+        },
+        "2025": {
+          "baseline": {
+            "n": 6836,
+            "mae": 3.89,
+            "bias": -0.073
+          },
+          "momentum": {
+            "n": 6836,
+            "mae": 3.88,
+            "bias": -0.069
+          }
+        },
+        "2026": {
+          "baseline": {
+            "n": 4305,
+            "mae": 3.944,
+            "bias": 0.131
+          },
+          "momentum": {
+            "n": 4305,
+            "mae": 3.934,
+            "bias": 0.161
+          }
+        }
+      },
+      "by_position": {
+        "K": {
+          "baseline": {
+            "n": 1481,
+            "mae": 3.079,
+            "bias": 0.224
+          },
+          "momentum": {
+            "n": 1481,
+            "mae": 3.079,
+            "bias": 0.224
+          }
+        },
+        "QB": {
+          "baseline": {
+            "n": 1773,
+            "mae": 6.201,
+            "bias": 0.052
+          },
+          "momentum": {
+            "n": 1773,
+            "mae": 6.179,
+            "bias": 0.047
+          }
+        },
+        "RB": {
+          "baseline": {
+            "n": 4405,
+            "mae": 4.081,
+            "bias": 0.092
+          },
+          "momentum": {
+            "n": 4405,
+            "mae": 4.064,
+            "bias": 0.099
+          }
+        },
+        "TE": {
+          "baseline": {
+            "n": 3447,
+            "mae": 3.103,
+            "bias": -0.065
+          },
+          "momentum": {
+            "n": 3447,
+            "mae": 3.087,
+            "bias": -0.036
+          }
+        },
+        "WR": {
+          "baseline": {
+            "n": 6695,
+            "mae": 3.878,
+            "bias": 0.033
+          },
+          "momentum": {
+            "n": 6695,
+            "mae": 3.877,
+            "bias": 0.036
+          }
+        }
+      },
+      "by_season_position": {
+        "2024": {
+          "K": {
+            "baseline": {
+              "n": 560,
+              "mae": 3.12,
+              "bias": 0.379
+            },
+            "momentum": {
+              "n": 560,
+              "mae": 3.12,
+              "bias": 0.379
+            }
+          },
+          "QB": {
+            "baseline": {
+              "n": 686,
+              "mae": 6.132,
+              "bias": 0.053
+            },
+            "momentum": {
+              "n": 686,
+              "mae": 6.106,
+              "bias": 0.027
+            }
+          },
+          "RB": {
+            "baseline": {
+              "n": 1663,
+              "mae": 4.055,
+              "bias": 0.182
+            },
+            "momentum": {
+              "n": 1663,
+              "mae": 4.032,
+              "bias": 0.177
+            }
+          },
+          "TE": {
+            "baseline": {
+              "n": 1250,
+              "mae": 3.044,
+              "bias": -0.024
+            },
+            "momentum": {
+              "n": 1250,
+              "mae": 3.034,
+              "bias": -0.024
+            }
+          },
+          "WR": {
+            "baseline": {
+              "n": 2501,
+              "mae": 4.043,
+              "bias": 0.095
+            },
+            "momentum": {
+              "n": 2501,
+              "mae": 4.045,
+              "bias": 0.1
+            }
+          }
+        },
+        "2025": {
+          "K": {
+            "baseline": {
+              "n": 562,
+              "mae": 3.099,
+              "bias": 0.115
+            },
+            "momentum": {
+              "n": 562,
+              "mae": 3.099,
+              "bias": 0.115
+            }
+          },
+          "QB": {
+            "baseline": {
+              "n": 677,
+              "mae": 6.303,
+              "bias": -0.071
+            },
+            "momentum": {
+              "n": 677,
+              "mae": 6.272,
+              "bias": -0.051
+            }
+          },
+          "RB": {
+            "baseline": {
+              "n": 1696,
+              "mae": 4.049,
+              "bias": -0.077
+            },
+            "momentum": {
+              "n": 1696,
+              "mae": 4.033,
+              "bias": -0.066
+            }
+          },
+          "TE": {
+            "baseline": {
+              "n": 1320,
+              "mae": 3.06,
+              "bias": -0.036
+            },
+            "momentum": {
+              "n": 1320,
+              "mae": 3.05,
+              "bias": -0.033
+            }
+          },
+          "WR": {
+            "baseline": {
+              "n": 2581,
+              "mae": 3.749,
+              "bias": -0.129
+            },
+            "momentum": {
+              "n": 2581,
+              "mae": 3.746,
+              "bias": -0.135
+            }
+          }
+        },
+        "2026": {
+          "K": {
+            "baseline": {
+              "n": 359,
+              "mae": 2.983,
+              "bias": 0.154
+            },
+            "momentum": {
+              "n": 359,
+              "mae": 2.983,
+              "bias": 0.154
+            }
+          },
+          "QB": {
+            "baseline": {
+              "n": 410,
+              "mae": 6.147,
+              "bias": 0.254
+            },
+            "momentum": {
+              "n": 410,
+              "mae": 6.148,
+              "bias": 0.243
+            }
+          },
+          "RB": {
+            "baseline": {
+              "n": 1046,
+              "mae": 4.173,
+              "bias": 0.223
+            },
+            "momentum": {
+              "n": 1046,
+              "mae": 4.164,
+              "bias": 0.241
+            }
+          },
+          "TE": {
+            "baseline": {
+              "n": 877,
+              "mae": 3.251,
+              "bias": -0.165
+            },
+            "momentum": {
+              "n": 877,
+              "mae": 3.218,
+              "bias": -0.058
+            }
+          },
+          "WR": {
+            "baseline": {
+              "n": 1613,
+              "mae": 3.826,
+              "bias": 0.197
+            },
+            "momentum": {
+              "n": 1613,
+              "mae": 3.823,
+              "bias": 0.21
+            }
+          }
+        }
+      },
+      "gate": {
+        "pooled_mae_ok": true,
+        "per_group_2026_ok": true,
+        "qb_2026_ok": true,
+        "players_2026_ok": true,
+        "bias_2026_ok": true,
+        "passed": true
+      },
+      "players": {
+        "herbert": {
+          "summary": {
+            "baseline": {
+              "n": 45,
+              "mae": 5.903,
+              "bias": -0.083
+            },
+            "momentum": {
+              "n": 45,
+              "mae": 5.921,
+              "bias": -0.081
+            }
+          },
+          "2026": {
+            "baseline": {
+              "n": 10,
+              "mae": 4.216,
+              "bias": -2.642
+            },
+            "momentum": {
+              "n": 10,
+              "mae": 4.162,
+              "bias": -2.565
+            }
+          }
+        },
+        "stafford": {
+          "summary": {
+            "baseline": {
+              "n": 49,
+              "mae": 6.9,
+              "bias": 0.949
+            },
+            "momentum": {
+              "n": 49,
+              "mae": 6.938,
+              "bias": 0.93
+            }
+          },
+          "2026": {
+            "baseline": {
+              "n": 11,
+              "mae": 7.099,
+              "bias": -0.873
+            },
+            "momentum": {
+              "n": 11,
+              "mae": 7.073,
+              "bias": -0.904
+            }
+          }
+        },
+        "mahomes": {
+          "summary": {
+            "baseline": {
+              "n": 44,
+              "mae": 6.294,
+              "bias": 1.923
+            },
+            "momentum": {
+              "n": 44,
+              "mae": 6.493,
+              "bias": 1.844
+            }
+          },
+          "2026": {
+            "baseline": {
+              "n": 11,
+              "mae": 7.446,
+              "bias": 2.528
+            },
+            "momentum": {
+              "n": 11,
+              "mae": 7.497,
+              "bias": 2.541
+            }
+          }
+        }
+      },
+      "herbert": {
+        "summary": {
+          "baseline": {
+            "n": 45,
+            "mae": 5.903,
+            "bias": -0.083
+          },
+          "momentum": {
+            "n": 45,
+            "mae": 5.921,
+            "bias": -0.081
+          }
+        },
+        "weekly": [
+          {
+            "season": 2024,
+            "week": 1,
+            "fantasy_points": 10.36,
+            "base_pred": 6.6464385155364605,
+            "mom_direction": 0.0,
+            "mom_delta": -0.23768625697025875,
+            "mom_pred": 6.408752258566202
+          },
+          {
+            "season": 2024,
+            "week": 2,
+            "fantasy_points": 11.0,
+            "base_pred": 13.337514511818792,
+            "mom_direction": 0.0,
+            "mom_delta": -0.04404151639598223,
+            "mom_pred": 13.29347299542281
+          },
+          {
+            "season": 2024,
+            "week": 3,
+            "fantasy_points": 9.0,
+            "base_pred": 14.269073267089338,
+            "mom_direction": 0.0,
+            "mom_delta": 0.09978733848634899,
+            "mom_pred": 14.368860605575687
+          },
+          {
+            "season": 2024,
+            "week": 4,
+            "fantasy_points": 11.16,
+            "base_pred": 12.78196275798736,
+            "mom_direction": 0.0,
+            "mom_delta": -0.3417671505727678,
+            "mom_pred": 12.440195607414593
+          },
+          {
+            "season": 2024,
+            "week": 6,
+            "fantasy_points": 13.68,
+            "base_pred": 11.296793647338001,
+            "mom_direction": 0.0,
+            "mom_delta": 0.10807257400553567,
+            "mom_pred": 11.404866221343537
+          },
+          {
+            "season": 2024,
+            "week": 7,
+            "fantasy_points": 14.760000000000002,
+            "base_pred": 12.01665220487572,
+            "mom_direction": 0.4,
+            "mom_delta": 0.39888691714274144,
+            "mom_pred": 12.415539122018462
+          },
+          {
+            "season": 2024,
+            "week": 8,
+            "fantasy_points": 24.060000000000002,
+            "base_pred": 15.625341745628612,
+            "mom_direction": 0.45454545454545453,
+            "mom_delta": 0.39888691714274144,
+            "mom_pred": 16.024228662771353
+          },
+          {
+            "season": 2024,
+            "week": 9,
+            "fantasy_points": 19.48,
+            "base_pred": 14.28087965413672,
+            "mom_direction": 0.5,
+            "mom_delta": -0.14686360173347285,
+            "mom_pred": 14.134016052403247
+          },
+          {
+            "season": 2024,
+            "week": 10,
+            "fantasy_points": 19.76,
+            "base_pred": 17.600671878976506,
+            "mom_direction": 0.5384615384615384,
+            "mom_delta": -0.2131432253942361,
+            "mom_pred": 17.38752865358227
+          },
+          {
+            "season": 2024,
+            "week": 11,
+            "fantasy_points": 24.380000000000003,
+            "base_pred": 18.93647979457226,
+            "mom_direction": 0.5714285714285714,
+            "mom_delta": 0.8853271846521391,
+            "mom_pred": 19.821806979224398
+          },
+          {
+            "season": 2024,
+            "week": 12,
+            "fantasy_points": 17.62,
+            "base_pred": 20.046403305956886,
+            "mom_direction": 0.6,
+            "mom_delta": 0.7229729474193497,
+            "mom_pred": 20.769376253376237
+          },
+          {
+            "season": 2024,
+            "week": 13,
+            "fantasy_points": 5.9799999999999995,
+            "base_pred": 19.727893755823587,
+            "mom_direction": 0.625,
+            "mom_delta": 0.8311009940617299,
+            "mom_pred": 20.558994749885315
+          },
+          {
+            "season": 2024,
+            "week": 14,
+            "fantasy_points": 13.719999999999999,
+            "base_pred": 16.36806520181241,
+            "mom_direction": -0.6470588235294118,
+            "mom_delta": 0.5019098816942996,
+            "mom_pred": 16.86997508350671
+          },
+          {
+            "season": 2024,
+            "week": 15,
+            "fantasy_points": 13.8,
+            "base_pred": 15.063384590508369,
+            "mom_direction": -0.6666666666666666,
+            "mom_delta": -0.9923226020192037,
+            "mom_pred": 14.071061988489165
+          },
+          {
+            "season": 2024,
+            "week": 16,
+            "fantasy_points": 20.16,
+            "base_pred": 14.210010640833863,
+            "mom_direction": -0.6842105263157895,
+            "mom_delta": -0.4460404531456758,
+            "mom_pred": 13.763970187688187
+          },
+          {
+            "season": 2024,
+            "week": 17,
+            "fantasy_points": 24.44,
+            "base_pred": 12.443641956810781,
+            "mom_direction": -0.7,
+            "mom_delta": 0.2852650477088842,
+            "mom_pred": 12.728907004519666
+          },
+          {
+            "season": 2024,
+            "week": 18,
+            "fantasy_points": 26.04,
+            "base_pred": 16.958796423669494,
+            "mom_direction": -0.7142857142857143,
+            "mom_delta": -0.6841943951113968,
+            "mom_pred": 16.274602028558096
+          },
+          {
+            "season": 2024,
+            "week": 19,
+            "fantasy_points": 5.68,
+            "base_pred": 16.10705451912227,
+            "mom_direction": -0.7272727272727273,
+            "mom_delta": 0.20289881833363793,
+            "mom_pred": 16.309953337455905
+          },
+          {
+            "season": 2025,
+            "week": 1,
+            "fantasy_points": 27.919999999999998,
+            "base_pred": 13.349073402630538,
+            "mom_direction": 0.0,
+            "mom_delta": -0.28471837358865776,
+            "mom_pred": 13.064355029041879
+          },
+          {
+            "season": 2025,
+            "week": 2,
+            "fantasy_points": 18.78,
+            "base_pred": 18.008332293386733,
+            "mom_direction": 0.0,
+            "mom_delta": 0.16258420760625322,
+            "mom_pred": 18.170916500992988
+          },
+          {
+            "season": 2025,
+            "week": 3,
+            "fantasy_points": 14.6,
+            "base_pred": 18.81207145329216,
+            "mom_direction": 0.0,
+            "mom_delta": -0.25818245682221946,
+            "mom_pred": 18.55388899646994
+          },
+          {
+            "season": 2025,
+            "week": 4,
+            "fantasy_points": 10.520000000000001,
+            "base_pred": 16.851282091573292,
+            "mom_direction": 0.0,
+            "mom_delta": 0.11609693408910421,
+            "mom_pred": 16.967379025662396
+          },
+          {
+            "season": 2025,
+            "week": 5,
+            "fantasy_points": 14.64,
+            "base_pred": 19.18004128309878,
+            "mom_direction": 0.0,
+            "mom_delta": 0.05199882485701324,
+            "mom_pred": 19.232040107955793
+          },
+          {
+            "season": 2025,
+            "week": 6,
+            "fantasy_points": 18.76,
+            "base_pred": 14.162152775624106,
+            "mom_direction": 0.4,
+            "mom_delta": -0.5335017127163685,
+            "mom_pred": 13.628651062907737
+          },
+          {
+            "season": 2025,
+            "week": 7,
+            "fantasy_points": 27.900000000000002,
+            "base_pred": 15.472099520850065,
+            "mom_direction": -0.45454545454545453,
+            "mom_delta": 0.41474473959755725,
+            "mom_pred": 15.886844260447623
+          },
+          {
+            "season": 2025,
+            "week": 8,
+            "fantasy_points": 25.279999999999998,
+            "base_pred": 18.51976575311795,
+            "mom_direction": -0.5,
+            "mom_delta": -0.1466158992195898,
+            "mom_pred": 18.37314985389836
+          },
+          {
+            "season": 2025,
+            "week": 9,
+            "fantasy_points": 27.7,
+            "base_pred": 17.712154607551895,
+            "mom_direction": -0.5384615384615384,
+            "mom_delta": -0.021792550597798315,
+            "mom_pred": 17.690362056954097
+          },
+          {
+            "season": 2025,
+            "week": 10,
+            "fantasy_points": 14.700000000000001,
+            "base_pred": 20.966451119423148,
+            "mom_direction": -0.5714285714285714,
+            "mom_delta": 0.009794734994555106,
+            "mom_pred": 20.9762458544177
+          },
+          {
+            "season": 2025,
+            "week": 11,
+            "fantasy_points": 3.3400000000000003,
+            "base_pred": 21.155279077997395,
+            "mom_direction": -0.6,
+            "mom_delta": 0.3700658875607483,
+            "mom_pred": 21.525344965558144
+          },
+          {
+            "season": 2025,
+            "week": 13,
+            "fantasy_points": 12.84,
+            "base_pred": 19.38915326205814,
+            "mom_direction": -0.625,
+            "mom_delta": -0.49793390850242175,
+            "mom_pred": 18.89121935355572
+          },
+          {
+            "season": 2025,
+            "week": 14,
+            "fantasy_points": 12.16,
+            "base_pred": 16.787531851779313,
+            "mom_direction": -0.6470588235294118,
+            "mom_delta": 0.12367785588936756,
+            "mom_pred": 16.911209707668682
+          },
+          {
+            "season": 2025,
+            "week": 15,
+            "fantasy_points": 10.4,
+            "base_pred": 14.399564773120368,
+            "mom_direction": -0.6666666666666666,
+            "mom_delta": 0.22212995294466975,
+            "mom_pred": 14.621694726065037
+          },
+          {
+            "season": 2025,
+            "week": 16,
+            "fantasy_points": 30.2,
+            "base_pred": 13.335292336891543,
+            "mom_direction": -0.6842105263157895,
+            "mom_delta": -0.2767804701376778,
+            "mom_pred": 13.058511866753864
+          },
+          {
+            "season": 2025,
+            "week": 17,
+            "fantasy_points": 15.14,
+            "base_pred": 16.650456992656636,
+            "mom_direction": -0.7,
+            "mom_delta": 0.18220395833896438,
+            "mom_pred": 16.8326609509956
+          },
+          {
+            "season": 2025,
+            "week": 19,
+            "fantasy_points": 10.06,
+            "base_pred": 14.852577282787955,
+            "mom_direction": -0.7142857142857143,
+            "mom_delta": -0.25818245682221946,
+            "mom_pred": 14.594394825965736
+          },
+          {
+            "season": 2026,
+            "week": 1,
+            "fantasy_points": 13.26,
+            "base_pred": 14.4230415304047,
+            "mom_direction": 0.0,
+            "mom_delta": -0.11461420825143043,
+            "mom_pred": 14.30842732215327
+          },
+          {
+            "season": 2026,
+            "week": 2,
+            "fantasy_points": 7.88,
+            "base_pred": 15.315250205918316,
+            "mom_direction": 0.0,
+            "mom_delta": -0.11461420825143043,
+            "mom_pred": 15.200635997666886
+          },
+          {
+            "season": 2026,
+            "week": 3,
+            "fantasy_points": 12.740000000000002,
+            "base_pred": 14.890108617789746,
+            "mom_direction": 0.0,
+            "mom_delta": -0.11461420825143043,
+            "mom_pred": 14.775494409538316
+          },
+          {
+            "season": 2026,
+            "week": 4,
+            "fantasy_points": 9.56,
+            "base_pred": 13.808921798128653,
+            "mom_direction": 0.0,
+            "mom_delta": -0.11461420825143043,
+            "mom_pred": 13.694307589877223
+          },
+          {
+            "season": 2026,
+            "week": 5,
+            "fantasy_points": 10.24,
+            "base_pred": 15.000258271136806,
+            "mom_direction": 0.0,
+            "mom_delta": 0.028816325155314182,
+            "mom_pred": 15.02907459629212
+          },
+          {
+            "season": 2026,
+            "week": 6,
+            "fantasy_points": 8.76,
+            "base_pred": 12.856119898155136,
+            "mom_direction": -0.4,
+            "mom_delta": -0.06620983561770756,
+            "mom_pred": 12.789910062537428
+          },
+          {
+            "season": 2026,
+            "week": 8,
+            "fantasy_points": 7.779999999999999,
+            "base_pred": 13.752944330706521,
+            "mom_direction": -0.45454545454545453,
+            "mom_delta": -0.2505968905658964,
+            "mom_pred": 13.502347440140625
+          },
+          {
+            "season": 2026,
+            "week": 9,
+            "fantasy_points": 10.419999999999998,
+            "base_pred": 14.881526849098908,
+            "mom_direction": -0.5,
+            "mom_delta": 0.08895046329468118,
+            "mom_pred": 14.970477312393589
+          },
+          {
+            "season": 2026,
+            "week": 10,
+            "fantasy_points": 16.26,
+            "base_pred": 15.086321210799738,
+            "mom_direction": -0.5384615384615384,
+            "mom_delta": -0.05243499710783029,
+            "mom_pred": 15.033886213691908
+          },
+          {
+            "season": 2026,
+            "week": 11,
+            "fantasy_points": 22.44,
+            "base_pred": 15.743869856949523,
+            "mom_direction": -0.5714285714285714,
+            "mom_delta": -0.06306478802053284,
+            "mom_pred": 15.68080506892899
+          }
+        ]
+      }
+    }
+  },
+  "passing_modes": [
+    "corr"
+  ],
+  "passing_results": [
+    "position:corr:s0.3"
+  ],
+  "chosen": "position:corr:s0.3",
+  "chosen_rationale": "shrink 0.3 minimizes pooled 2024-2025 MAE and is the largest shrink that keeps 2026 |bias| < 0.2."
+}

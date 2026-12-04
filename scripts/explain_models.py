@@ -429,6 +429,7 @@ def player_explanations() -> dict:
         ]
 
         chosen = []
+        momentum_by_id: dict[str, float] = {}
         if player_vectors:
             candidates = [
                 record
@@ -441,6 +442,10 @@ def player_explanations() -> dict:
                 reverse=True,
             )
             chosen = candidates[:LOCAL_PLAYERS]
+            momentum_by_id = {
+                str(record["player_id"]): float(record.get("momentum_delta") or 0.0)
+                for record in chosen
+            }
 
         if chosen:
             top_matrix = np.asarray(
@@ -485,7 +490,15 @@ def player_explanations() -> dict:
                     "player_id": str(player_id),
                     "name": str(name),
                     "team": str(team),
-                    "prediction": round(float(predictions[position]), 2),
+                    "base_prediction": round(float(predictions[position]), 2),
+                    "momentum_delta": round(
+                        float(momentum_by_id.get(str(player_id), 0.0)), 2
+                    ),
+                    "prediction": round(
+                        float(predictions[position])
+                        + float(momentum_by_id.get(str(player_id), 0.0)),
+                        2,
+                    ),
                     "drivers": short_features(
                         features, top_matrix[position], local_values[position], player_label
                     ),
@@ -497,6 +510,10 @@ def player_explanations() -> dict:
             "model": type(model).__name__,
             "sample_size": int(len(sample)),
             "base_value": round(base_value, 3),
+            "momentum_note": (
+                "SHAP explains the base model; momentum_delta is a post-model "
+                "recency adjustment."
+            ),
             "global": global_drivers,
             "players": players,
         }

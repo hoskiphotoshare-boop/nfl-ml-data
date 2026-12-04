@@ -17,6 +17,11 @@ from __future__ import annotations
 
 import numpy as np
 import polars as pl
+from sklearn.ensemble import HistGradientBoostingRegressor
+
+MOMENTUM_HGB_PARAMS = dict(
+    max_iter=200, learning_rate=0.05, max_depth=3, random_state=42
+)
 
 # Curated inputs from ``features/player_state_features.parquet``. All are
 # already shifted by the state builder (weeks strictly before the row week).
@@ -57,6 +62,97 @@ MOMENTUM_FEATURES = [
     "mom_first_read_trend",
     "mom_route_trend",
 ]
+
+# Contemporaneous state columns that get shifted momentum versions.
+STATE_COLUMNS = [
+    "snap_share",
+    "pass_play_participation",
+    "target_share",
+    "carry_share",
+    "red_zone_share",
+    "first_read_share",
+    "route_participation",
+    "epa_per_play",
+    "cpoe",
+    "yards_per_route",
+    "adot",
+    "yac_per_rec",
+    "separation",
+    "pressure_rate",
+    "time_to_throw",
+    "drop_rate",
+    "broken_tackles",
+    "expected_fantasy_points",
+    "fantasy_points_over_expected",
+    "team_pass_attempts",
+    "team_rush_attempts",
+    "team_pass_rate",
+    "team_epa_per_play",
+    "team_points",
+    "vacated_target_share",
+    "vacated_carry_share",
+]
+
+MOMENTUM_COLUMNS = ["target_share", "epa_per_play", "fantasy_points_over_expected"]
+
+
+def add_state_features(df: pl.DataFrame) -> pl.DataFrame:
+    """Add shifted rolling/trend/CUSUM/change-point state columns.
+
+    Every derived column uses weeks strictly before the row's week. This is the
+    single implementation used by both the training builder and live inference,
+    so the two cannot drift.
+    """
+    df = df.sort(["player_id", "season", "week"])
+    exprs = []
+    for col in STATE_COLUMNS:
+        if col not in df.columns:
+            continue
+        series = pl.col(col).cast(pl.Float64)
+        roll = series.shift(1).rolling_mean(4, min_samples=1).over("player_id")
+        exprs.append(roll.alias(f"state_roll_{col}"))
+        exprs.append(
+            (series.shift(1).over("player_id") - roll).alias(f"state_trend_{col}")
+        )
+    df = df.with_columns(exprs)
+
+    # Tabular CUSUM of standardized prior-week residuals.
+    for col in MOMENTUM_COLUMNS:
+        if col not in df.columns:
+            continue
+        series = pl.col(col).cast(pl.Float64)
+        prior_mean = series.shift(1).rolling_mean(4, min_samples=1).over("player_id")
+        prior_std = series.shift(1).rolling_std(4, min_samples=2).over("player_id")
+        z = (
+            pl.when(prior_std > 0)
+            .then((series - prior_mean) / prior_std)
+            .otherwise(0.0)
+        ).clip(-5.0, 5.0)
+        df = df.with_columns(
+            z.fill_null(0.0).cum_sum().shift(1).over("player_id").alias(f"cusum_{col}")
+        )
+
+    # Change-point flag: fast (3-game) vs slow (6-game) prior mean.
+    flags = []
+    for col, threshold in [("target_share", 0.10), ("epa_per_play", 0.5)]:
+        if col not in df.columns:
+            continue
+        series = pl.col(col).cast(pl.Float64)
+        fast = series.shift(1).rolling_mean(3, min_samples=2).over("player_id")
+        slow = series.shift(1).rolling_mean(6, min_samples=3).over("player_id")
+        flags.append(((fast - slow).abs() > threshold).fill_null(False))
+    if flags:
+        expr = flags[0]
+        for flag in flags[1:]:
+            expr = expr | flag
+        df = df.with_columns(expr.alias("change_point_flag"))
+    else:
+        df = df.with_columns(pl.lit(False).alias("change_point_flag"))
+
+    prior_games = pl.int_range(1, pl.len() + 1).over("player_id") - 1
+    df = df.with_columns((prior_games >= 1).alias("state_ready"))
+    return df
+
 
 # The planner's original OVE-centric set, kept for an apples-to-apples test.
 SPEC_FEATURES = [
@@ -165,40 +261,126 @@ def build_momentum_features(
         exprs.append(pl.lit(0.0).alias("mom_cusum_ove"))
     joined = joined.with_columns(exprs)
 
-    joined = _position_mask(joined)
-    joined = joined.with_columns(
-        (
-            0.4 * pl.col("mom_snap_trend").fill_null(0.0)
-            + 0.4 * pl.col("mom_target_trend").fill_null(0.0)
-            + 0.2 * pl.col("mom_carry_trend").fill_null(0.0)
-        ).alias("mom_role_slope")
-    )
-
     # Per-season prior games drive both feature reliability and direction.
     joined = joined.sort(["player_id", "season", "week"]).with_columns(
         (
             pl.int_range(1, pl.len() + 1).over(["player_id", "season"]) - 1
         ).alias("mom_prior_games")
     )
+    joined = momentum_features_from_state(joined, k_feat=k_feat)
+    return joined, list(MOMENTUM_FEATURES)
+
+
+def momentum_features_from_state(
+    df: pl.DataFrame, *, k_feat: float = 8.0
+) -> pl.DataFrame:
+    """Mask, scale and fill the curated momentum features.
+
+    ``df`` must already contain the raw ``mom_*`` columns and
+    ``mom_prior_games`` (games this season before the row). Shared by training
+    and live inference so the two paths cannot drift.
+    """
+    df = _position_mask(df)
+    df = df.with_columns(
+        (
+            0.4 * pl.col("mom_snap_trend").fill_null(0.0)
+            + 0.4 * pl.col("mom_target_trend").fill_null(0.0)
+            + 0.2 * pl.col("mom_carry_trend").fill_null(0.0)
+        ).alias("mom_role_slope")
+    )
     reliability = (
         pl.col("mom_prior_games") / (pl.col("mom_prior_games") + k_feat)
     ).cast(pl.Float64)
-    joined = joined.with_columns(reliability.alias("mom_reliability"))
-
+    df = df.with_columns(reliability.alias("mom_reliability"))
     for name in MOMENTUM_FEATURES:
         if name in ("mom_ove_gap_scaled", "mom_role_slope"):
             continue
-        if name in joined.columns:
-            joined = joined.with_columns(
+        if name in df.columns:
+            df = df.with_columns(
                 (pl.col(name) * pl.col("mom_reliability")).alias(name)
             )
-
-    joined = joined.with_columns(
+    df = df.with_columns(
         (pl.col("mom_role_slope") * pl.col("mom_reliability")).alias("mom_role_slope")
     )
     # Scaled gap is filled in by ``estimate_direction`` once the sign exists.
-    joined = joined.with_columns(pl.lit(0.0).alias("mom_ove_gap_scaled"))
-    return joined, list(MOMENTUM_FEATURES)
+    return df.with_columns(pl.lit(0.0).alias("mom_ove_gap_scaled"))
+
+
+def inference_state_features(
+    state: pl.DataFrame,
+    targets: pl.DataFrame,
+    *,
+    history: int = 8,
+) -> pl.DataFrame:
+    """Next-game state features for each target player-week.
+
+    ``targets`` needs ``player_id``, ``season``, ``week``, ``team`` and
+    ``position``. For each target, the player's last ``history`` games are
+    cloned with a synthetic row at the target week. Every derived column uses
+    ``shift(1)``, so the synthetic row's own stats never leak.
+    """
+    rows = []
+    for target in targets.iter_rows(named=True):
+        pid = target["player_id"]
+        season = int(target["season"])
+        week = int(target["week"])
+        hist = (
+            state.filter(
+                (pl.col("player_id") == pid)
+                & (
+                    (pl.col("season") < season)
+                    | ((pl.col("season") == season) & (pl.col("week") < week))
+                )
+            )
+            .sort(["season", "week"])
+            .tail(history)
+        )
+        if hist.height == 0:
+            continue
+        prior_this_season = int(
+            hist.filter(pl.col("season") == season).height
+        )
+        synth = hist.tail(1).with_columns(
+            pl.lit(week).cast(hist.schema["week"]).alias("week"),
+            pl.lit(season).cast(hist.schema["season"]).alias("season"),
+            pl.lit(target.get("team")).cast(pl.Utf8).alias("team"),
+            pl.lit(target.get("position")).cast(pl.Utf8).alias("position"),
+        )
+        enriched = add_state_features(
+            pl.concat([hist, synth], how="vertical_relaxed")
+        )
+        last = enriched.sort(["player_id", "season", "week"]).tail(1)
+        rows.append(
+            last.with_columns(pl.lit(prior_this_season).alias("mom_prior_games"))
+        )
+    if not rows:
+        return pl.DataFrame()
+    return pl.concat(rows, how="diagonal_relaxed")
+
+
+def inference_momentum_features(
+    state: pl.DataFrame,
+    targets: pl.DataFrame,
+    *,
+    k_feat: float = 8.0,
+    history: int = 8,
+) -> pl.DataFrame:
+    """Curated momentum feature rows for the upcoming games."""
+    state_rows = inference_state_features(state, targets, history=history)
+    if state_rows.height == 0:
+        return state_rows
+    available = {
+        name: src for name, src in RAW_FEATURES.items() if src in state_rows.columns
+    }
+    missing = [src for src in RAW_FEATURES.values() if src not in state_rows.columns]
+    if missing and set(missing) - {"cusum_fantasy_points_over_expected"}:
+        raise ValueError(f"state table missing momentum columns: {missing}")
+    exprs = [pl.col(src).cast(pl.Float64).alias(name) for name, src in available.items()]
+    if "mom_cusum_ove" not in available:
+        exprs.append(pl.lit(0.0).alias("mom_cusum_ove"))
+    df = state_rows.with_columns(exprs)
+    df = momentum_features_from_state(df, k_feat=k_feat)
+    return df.select(["player_id"] + list(MOMENTUM_FEATURES))
 
 
 def estimate_direction(
@@ -301,3 +483,83 @@ def apply_momentum_correction(
     """Clip the momentum delta and add it to the base prediction."""
     delta = np.clip(np.asarray(mom_pred, dtype=float), -max_adjust, max_adjust)
     return np.clip(np.asarray(base_pred, dtype=float) + delta, 0.0, None)
+
+
+def train_momentum_models(
+    joined: pl.DataFrame,
+    *,
+    feature_sets: dict[str, list[str]] | None = None,
+    shrink: float = 0.3,
+    max_adjust: float = 2.0,
+) -> dict:
+    """Train per-position residual models on out-of-fold base residuals.
+
+    ``joined`` must contain ``pos_group``, ``base_resid`` and the curated
+    momentum columns. Returns ``{"models": ..., "meta": ...}`` ready to be
+    saved with joblib + JSON.
+    """
+    feature_sets = feature_sets or POSITION_FEATURES
+    models: dict[str, object] = {}
+    features_used: dict[str, list[str]] = {}
+    resid_mean: dict[str, float] = {}
+    for group, features in feature_sets.items():
+        data = joined.filter(pl.col("pos_group") == group)
+        if data.height < 100 or "base_resid" not in data.columns:
+            continue
+        cols = []
+        for name in features:
+            if name not in data.columns:
+                continue
+            values = data[name].to_numpy().astype(float)
+            if np.all(np.isnan(values)) or float(np.nanstd(values)) == 0.0:
+                continue
+            cols.append(name)
+        if not cols:
+            continue
+        X = data.select(
+            [pl.col(c).fill_null(0.0) for c in cols]
+        ).to_numpy().astype(float)
+        y = data["base_resid"].to_numpy().astype(float)
+        model = HistGradientBoostingRegressor(**MOMENTUM_HGB_PARAMS)
+        model.fit(X, y)
+        models[group] = model
+        features_used[group] = cols
+        resid_mean[group] = float(np.mean(y))
+    return {
+        "models": models,
+        "meta": {
+            "features": features_used,
+            "resid_mean": resid_mean,
+            "shrink": float(shrink),
+            "max_adjust": float(max_adjust),
+            "k_feat": 8.0,
+        },
+    }
+
+
+def apply_momentum_models(features: pl.DataFrame, bundle: dict) -> pl.DataFrame:
+    """Add ``mom_delta`` from the saved per-position residual models."""
+    models = bundle.get("models") or {}
+    meta = bundle.get("meta") or {}
+    if not models or features.height == 0:
+        return features.with_columns(pl.lit(0.0).alias("mom_delta"))
+    deltas = np.zeros(features.height, dtype=float)
+    shrink = float(meta.get("shrink", 0.3))
+    cap = float(meta.get("max_adjust", 2.0))
+    for group, model in models.items():
+        cols = meta.get("features", {}).get(group, [])
+        if not cols:
+            continue
+        idx = np.where((features["pos_group"] == group).to_numpy())[0]
+        if idx.size == 0:
+            continue
+        X = (
+            features.select([pl.col(c).fill_null(0.0) for c in cols])
+            .to_numpy()
+            .astype(float)[idx]
+        )
+        delta = (
+            model.predict(X) - float(meta.get("resid_mean", {}).get(group, 0.0))
+        ) * shrink
+        deltas[idx] = np.clip(delta, -cap, cap)
+    return features.with_columns(pl.Series("mom_delta", deltas))
