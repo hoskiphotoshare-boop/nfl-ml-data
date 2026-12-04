@@ -105,4 +105,15 @@ All 31 production baseline features are 100% non-null in 2026 (rolling frame), s
 - NO early-vs-late drift and NO cold-start problem: week-bucket (1-4/5-8/9-13/14+), snap-tier (starter vs backup), rookie-vs-veteran, home/away, dome/outdoor and short-rest slices all flip sign across seasons with |bias|<0.5 — treat as noise. Only QB games-played 5-8 is marginally real (-1.56, n=204, 3/3).
 - INTERVAL CALIBRATION (report only): stored q10/q90 under-cover for QB (0.764-0.802) and K (0.764-0.799) vs nominal 0.80; the CQR offset is one constant per group (QB 0.619, K 0.267, rest 0) fit on the last training season only, so it is stale and does not adapt per season.
 - DATA-COVERAGE (experimental state parquet, NOT the production 31): 2026 has 7 fully-null columns (pass_play_participation, route_participation, pressure_rate_right, time_to_throw_right, routes, yards_per_route, first_read_share) and 8 constant columns (injury_status, roster_status, vacated_target_share, vacated_carry_share + their state_roll/trend) that silently neutralize those features. All 31 production baseline features are 100% populated in 2026, so production is unaffected.
+
+## Update (2026-12-04)
+
+`first_read_share` for 2026 is no longer a coverage hole. nflverse FTN charting
+2026 is available, and `src/ingest.py::fetch_ftn_charting` now fetches each
+season separately, normalises mixed `UTC`/`Etc/UTC` datetime metadata, and
+concatenates. The rebuilt state table has 2026 `first_read_share` at **46.8%**
+(2023 47.2%, 2024 47.0%, 2025 47.6%). The remaining 2026 gaps
+(`pass_play_participation`, `route_participation`, `routes`,
+`pressure_rate_right`, `time_to_throw_right`, `yards_per_route`) are upstream:
+the `pbp_participation` 2026 release does not exist yet (checked 2026-12-04).
 - Named 2026 state coverage (exact): pass_play_participation 0.0%, expected_fantasy_points 78.84%, snap_share 99.73%, target_share 100%, carry_share 100%.

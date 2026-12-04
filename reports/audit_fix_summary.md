@@ -71,9 +71,9 @@ Do **not** hand-tune Herbert. To ship the return-from-miss fix, re-register the
 gate with a noise-aware rule before re-running, e.g. per-group ≤ baseline
 + 0.01 and Herbert judged by bias/CI rather than a 10-game MAE point estimate.
 The two candidates are availability-only, or a position-scoped combination
-(K excluded; QB team-context; RB/TE/WR availability). Separately, ingest the
-2026 participation feeds so `route_participation` / `first_read_share` stop
-being null in the state table.
+(K excluded; QB team-context; RB/TE/WR availability). Separately, FTN 2026
+first-read data is now ingested (`first_read_share` ≈47% populated for 2026);
+`route_participation` still awaits the 2026 participation release.
 
 ---
 

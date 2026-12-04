@@ -185,14 +185,49 @@ def fetch_rosters(season: int | None = None) -> pl.DataFrame:
     return load_rosters(seasons=season)
 
 
+def _normalise_datetimes(df: pl.DataFrame) -> pl.DataFrame:
+    """Cast every datetime column to UTC microseconds.
+
+    nflverse releases occasionally tag one season's timestamps as ``Etc/UTC``
+    and another's as ``UTC``; Polars refuses to concatenate the two even though
+    the instants are identical.
+    """
+    exprs = [
+        pl.col(name).cast(pl.Datetime("us", "UTC"))
+        for name, dtype in df.schema.items()
+        if isinstance(dtype, pl.Datetime)
+    ]
+    return df.with_columns(exprs) if exprs else df
+
+
 def fetch_ftn_charting(
     season: int | None = None,
     week: int | None = None,
 ) -> pl.DataFrame:
-    """Fetch FTN charting data (CC-BY-SA 4.0; attribution required)."""
+    """Fetch FTN charting data (CC-BY-SA 4.0; attribution required).
+
+    Fetching several seasons in one ``load_ftn_charting`` call can fail because
+    the releases mix ``UTC`` and ``Etc/UTC`` datetime metadata. Fetch each
+    season separately, normalise the timestamps, then concatenate so the newest
+    season (e.g. 2026) is not silently dropped by the caller's fallback.
+    """
     if not FTN_CHARTING_AVAILABLE:
         raise RuntimeError("nflreadpy ftn_charting not available")
-    df = load_ftn_charting(seasons=season)
+    if season is None or isinstance(season, int):
+        df = load_ftn_charting(seasons=season)
+    else:
+        frames = []
+        for value in season:
+            try:
+                frames.append(load_ftn_charting(seasons=[value]))
+            except Exception as exc:  # noqa: BLE001 - a season may lag the release
+                print(f"ftn_charting {value} unavailable ({exc}); skipping")
+        if not frames:
+            raise RuntimeError("nflreadpy ftn_charting returned no seasons")
+        df = pl.concat(
+            [_normalise_datetimes(frame) for frame in frames],
+            how="diagonal_relaxed",
+        )
     if week is not None and "week" in df.columns:
         df = df.filter(pl.col("week") == week)
     return df
