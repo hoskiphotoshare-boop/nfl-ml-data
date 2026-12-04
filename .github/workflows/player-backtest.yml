@@ -24,6 +24,7 @@ jobs:
 
       - run: python scripts/download_data.py
       - run: python scripts/build_features.py || true
+      - run: python scripts/build_player_state_features.py || true
       - run: python scripts/train_player_models.py || true
       - run: python scripts/add_player_matchups.py
       - run: python scripts/build_game_context.py || true

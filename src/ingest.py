@@ -24,6 +24,11 @@ from nflreadpy import (
     load_trades,
     load_players,
     load_pfr_advstats,
+    load_ff_opportunity,
+    load_contracts,
+    load_draft_picks,
+    load_combine,
+    load_ff_playerids,
 )
 
 try:  # optional tables
@@ -227,6 +232,40 @@ def fetch_pfr_advstats(
         stat_type=stat_type,  # type: ignore[arg-type]
         summary_level=summary_level,  # type: ignore[arg-type]
     )
+
+
+def fetch_ff_opportunity(
+    season: int | list[int] | None = None,
+    stat_type: str = "weekly",
+) -> pl.DataFrame:
+    """Fetch expected fantasy points and opportunity shares (ffverse).
+
+    ``stat_type`` is one of ``weekly``, ``pbp_pass`` or ``pbp_rush``.
+    """
+    return load_ff_opportunity(
+        seasons=season,
+        stat_type=stat_type,  # type: ignore[arg-type]
+    )
+
+
+def fetch_contracts() -> pl.DataFrame:
+    """Fetch historical NFL contract data (OverTheCap via nflverse)."""
+    return load_contracts()
+
+
+def fetch_draft_picks(season: int | list[int] | None = None) -> pl.DataFrame:
+    """Fetch draft picks (Pro Football Reference via nflverse)."""
+    return load_draft_picks(seasons=True if season is None else season)
+
+
+def fetch_combine(season: int | list[int] | None = None) -> pl.DataFrame:
+    """Fetch NFL Combine measurements and testing results."""
+    return load_combine(seasons=True if season is None else season)
+
+
+def fetch_ff_playerids() -> pl.DataFrame:
+    """Fetch cross-platform fantasy player IDs (DynastyProcess)."""
+    return load_ff_playerids()
 
 
 def main() -> None:

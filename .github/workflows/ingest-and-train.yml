@@ -54,6 +54,8 @@ jobs:
       # Build feature tables (match + player). These must succeed: a silent
       # failure would train on stale features and publish wrong predictions.
       - run: python scripts/build_features.py
+      # Player-state table is additive in Phase A; do not block training yet.
+      - run: python scripts/build_player_state_features.py || true
       - run: python scripts/add_match_context.py
       - run: python scripts/add_player_context.py
 

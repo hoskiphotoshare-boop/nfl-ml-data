@@ -30,6 +30,8 @@ jobs:
       # numbers (this is how the QB-availability bug went unnoticed).
       - run: python scripts/download_data.py
       - run: python scripts/build_features.py
+      # Player-state table is additive in Phase A; do not block predictions yet.
+      - run: python scripts/build_player_state_features.py || true
       - run: python scripts/add_match_context.py
       - run: python scripts/add_player_context.py
       - run: python scripts/build_predictions.py

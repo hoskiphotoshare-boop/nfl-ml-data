@@ -33,6 +33,11 @@ from src.ingest import (
     fetch_pfr_advstats,
     fetch_participation,
     fetch_ftn_charting,
+    fetch_ff_opportunity,
+    fetch_contracts,
+    fetch_draft_picks,
+    fetch_combine,
+    fetch_ff_playerids,
 )
 import polars as pl
 
@@ -194,6 +199,43 @@ def main() -> None:
     players_master = with_retries("players", fetch_players)
     players_master.write_parquet("data/players_latest.parquet")
     print(f"Wrote players: {players_master.shape[0]} rows x {players_master.shape[1]} cols")
+
+    # 11) Player-state inputs: expected points, contracts, draft/combine, IDs.
+    print(f"Fetching ff_opportunity ({seasons_for_model})…")
+    opportunity = optional(
+        "ff_opportunity",
+        lambda: fetch_ff_opportunity(season=seasons_for_model),
+    )
+    if opportunity is not None:
+        opportunity.write_parquet("data/ff_opportunity_latest.parquet")
+        print(
+            f"Wrote ff_opportunity: {opportunity.shape[0]} rows x "
+            f"{opportunity.shape[1]} cols"
+        )
+
+    print("Fetching contracts…")
+    contracts = optional("contracts", fetch_contracts)
+    if contracts is not None:
+        contracts.write_parquet("data/contracts_latest.parquet")
+        print(f"Wrote contracts: {contracts.shape[0]} rows x {contracts.shape[1]} cols")
+
+    print("Fetching draft picks…")
+    draft = optional("draft_picks", fetch_draft_picks)
+    if draft is not None:
+        draft.write_parquet("data/draft_picks_latest.parquet")
+        print(f"Wrote draft picks: {draft.shape[0]} rows x {draft.shape[1]} cols")
+
+    print("Fetching combine…")
+    combine = optional("combine", fetch_combine)
+    if combine is not None:
+        combine.write_parquet("data/combine_latest.parquet")
+        print(f"Wrote combine: {combine.shape[0]} rows x {combine.shape[1]} cols")
+
+    print("Fetching fantasy player IDs…")
+    player_ids = optional("ff_playerids", fetch_ff_playerids)
+    if player_ids is not None:
+        player_ids.write_parquet("data/player_ids_latest.parquet")
+        print(f"Wrote player IDs: {player_ids.shape[0]} rows x {player_ids.shape[1]} cols")
 
     print("Latest data downloaded and written to data/.")
 
