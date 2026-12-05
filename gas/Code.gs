@@ -1,7 +1,7 @@
 /**
  * NFL ML external GitHub Actions dispatcher.
  *
- * Replaces GitHub's best-effort schedule queue with an Apps Script 1-minute
+ * Replaces GitHub's best-effort schedule queue with an Apps Script 5-minute
  * trigger that dispatches workflows at exact America/New_York wall-clock times.
  *
  * Setup: call nflSetupTriggers() once (reuses GITHUB_TOKEN or NFL_GITHUB_TOKEN).
@@ -238,4 +238,8 @@ function nflStatus() {
     slots: NFL_SLOTS.length,
     lastDispatch: props.getProperty(NFL_CONFIG.lastDispatchProperty) || null
   };
+}
+
+function nflStatusLog() {
+  Logger.log(JSON.stringify(nflStatus(), null, 2));
 }
