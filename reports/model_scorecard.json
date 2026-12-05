@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T05:32:31.757371+00:00",
+  "generated_at": "2026-12-05T06:31:45.809575+00:00",
   "headline": "Baseline-relative assessment. The market benchmark is still unverified.",
   "rows": [
     {
@@ -26,7 +26,7 @@
     {
       "model": "Total",
       "grade": "C",
-      "primary": "2026 MAE 11.59 pts",
+      "primary": "2026 MAE 11.57 pts",
       "baseline": "Train mean 11.46",
       "note": "Small edge over a constant; still shares the match feature set."
     },
@@ -89,14 +89,14 @@
     {
       "model": "SB futures",
       "grade": "D",
-      "primary": "Mean |edge| 1.0 pp",
+      "primary": "Mean |edge| 0.9 pp",
       "baseline": "Uniform prior",
       "note": "Near-uniform skill; treat futures edges as low confidence."
     }
   ],
   "caveats": [
     "No historical closing odds, so market log loss and CLV are unmeasured.",
-    "Market board: mean |edge| 6.8 pp, 8 games at 20+ pp \u2014 signal or overconfidence is unknown.",
+    "Market board: mean |edge| 6.8 pp, 9 games at 20+ pp \u2014 signal or overconfidence is unknown.",
     "2026 is a partial-season sample; the pooled multi-season figure is the more reliable one.",
     "The call ledger is 0 graded and CLV is 0 until odds move before kickoff.",
     "Kicker projections and SB futures are the weakest outputs; total is close to a constant."

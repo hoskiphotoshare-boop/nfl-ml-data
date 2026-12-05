@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-05T05:32:29.623888+00:00",
+  "generated_at": "2026-12-05T06:31:43.569440+00:00",
   "match_backtest": {
     "accuracy": 0.6707224334600761,
     "log_loss": 0.625569213499355,
@@ -16,7 +16,7 @@
   },
   "market": {
     "games": 27,
-    "outliers": 8,
+    "outliers": 9,
     "outlier_games": [
       "2026_13_MIA_DEN",
       "2026_13_CAR_MIN",
@@ -25,6 +25,7 @@
       "2026_14_TEN_DET",
       "2026_14_CHI_MIA",
       "2026_14_DEN_NYJ",
+      "2026_14_KC_CIN",
       "2026_14_PIT_JAX"
     ],
     "mean_abs_edge": 0.0679,
@@ -32,8 +33,8 @@
     "blend_conflicts": 0
   },
   "futures": {
-    "mean_abs_edge": 0.0096,
-    "max_abs_edge": 0.0661,
+    "mean_abs_edge": 0.0089,
+    "max_abs_edge": 0.0657,
     "teams_matched": 32
   },
   "calls": {
@@ -173,9 +174,31 @@
       "drift_bias": 0.5
     }
   },
+  "player_weather": {
+    "enabled": true,
+    "gate_passed": true,
+    "rows": 15710,
+    "applied": 9147,
+    "pooled_delta_mae": -0.0285,
+    "by_position": {
+      "QB": -0.044,
+      "RB": -0.0175,
+      "WR": -0.0343,
+      "TE": -0.0235
+    }
+  },
+  "weather_total_gate": {
+    "gate_passed": true,
+    "pooled_gain": 0.078,
+    "season_deltas": {
+      "2024": -0.062,
+      "2025": -0.146,
+      "2026": 0.003
+    }
+  },
   "weather": {
-    "games_with_forecast": 34,
-    "games_missing": 42,
+    "games_with_forecast": 35,
+    "games_missing": 41,
     "games": 92
   },
   "injuries": {
@@ -198,7 +221,8 @@
     "requests_remaining": 466,
     "month": null,
     "monthly_budget": null,
-    "next_reset": null
+    "next_reset": null,
+    "phase": null
   },
   "futures_api": {
     "fetched_at": "2026-12-04T12:03:48.167125+00:00",
@@ -261,6 +285,34 @@
     "status": "monitor_only",
     "min_graded": 100,
     "note": "Promotion requires a pre-registered improvement in log loss/Brier with a confidence interval, not a point estimate on a small sample."
+  },
+  "movement_ledger": {
+    "games": 27,
+    "graded": 0,
+    "applied": 10,
+    "with_movement": 27
+  },
+  "participation": {
+    "available": false,
+    "columns": {
+      "pass_play_participation": {
+        "non_null": 0,
+        "rows": 4439,
+        "coverage": 0.0
+      },
+      "route_participation": {
+        "non_null": 0,
+        "rows": 4439,
+        "coverage": 0.0
+      },
+      "routes": {
+        "non_null": 0,
+        "rows": 4439,
+        "coverage": 0.0
+      }
+    },
+    "note": "nflverse participation is not published for 2026; raw route/pass-play columns are null and the feature build falls back to prior-season values.",
+    "season": 2026
   },
   "integrity": {
     "market_started": [],
