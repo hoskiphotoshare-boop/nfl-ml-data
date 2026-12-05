@@ -119,6 +119,7 @@ jobs:
           python scripts/evaluate_movement_ledger.py || true
           python scripts/monitor_momentum.py || true
           python scripts/build_health_report.py || true
+          python scripts/build_model_scorecard.py || true
 
       - name: Commit odds and reports
         if: steps.changes.outputs.changed == 'true'
