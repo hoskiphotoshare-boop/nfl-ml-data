@@ -1,18 +1,18 @@
 {
-  "generated_at": "2026-12-05T05:07:26.680096+00:00",
+  "generated_at": "2026-12-05T05:32:29.623888+00:00",
   "match_backtest": {
-    "accuracy": 0.6712328767123288,
-    "log_loss": 0.6257432847785105,
-    "brier": 0.21800951592617904,
-    "auc": 0.7048540965207631
+    "accuracy": 0.6707224334600761,
+    "log_loss": 0.625569213499355,
+    "brier": 0.21792200254851035,
+    "auc": 0.7054154995331465
   },
   "calibration": {
     "enabled": false,
-    "a": 0.921982,
-    "b": -0.055644,
-    "raw_log_loss": 0.625743,
-    "calibrated_log_loss": 0.624832,
-    "n": 1314
+    "a": 0.92463,
+    "b": -0.059266,
+    "raw_log_loss": 0.625569,
+    "calibrated_log_loss": 0.624631,
+    "n": 1315
   },
   "market": {
     "games": 27,
@@ -27,13 +27,13 @@
       "2026_14_DEN_NYJ",
       "2026_14_PIT_JAX"
     ],
-    "mean_abs_edge": 0.0675,
+    "mean_abs_edge": 0.0679,
     "max_abs_edge": 0.236,
     "blend_conflicts": 0
   },
   "futures": {
-    "mean_abs_edge": 0.0095,
-    "max_abs_edge": 0.0589,
+    "mean_abs_edge": 0.0096,
+    "max_abs_edge": 0.0661,
     "teams_matched": 32
   },
   "calls": {
@@ -98,8 +98,8 @@
     }
   },
   "score_models": {
-    "margin": 13.334,
-    "total": 14.14
+    "margin": 13.391,
+    "total": 14.013
   },
   "playoff_backtest": {
     "playoff": {
@@ -120,29 +120,29 @@
   },
   "player_intervals": {
     "QB": {
-      "coverage_80": 0.754,
-      "coverage_80_adj": 0.841,
+      "coverage_80": 0.762,
+      "coverage_80_adj": 0.847,
       "mae": 6.147
     },
     "RB": {
-      "coverage_80": 0.815,
-      "coverage_80_adj": 0.837,
-      "mae": 4.173
+      "coverage_80": 0.813,
+      "coverage_80_adj": 0.832,
+      "mae": 4.177
     },
     "WR": {
       "coverage_80": 0.807,
-      "coverage_80_adj": 0.825,
-      "mae": 3.826
+      "coverage_80_adj": 0.826,
+      "mae": 3.818
     },
     "TE": {
-      "coverage_80": 0.878,
-      "coverage_80_adj": 0.878,
-      "mae": 3.251
+      "coverage_80": 0.879,
+      "coverage_80_adj": 0.879,
+      "mae": 3.25
     },
     "K": {
-      "coverage_80": 0.769,
-      "coverage_80_adj": 0.855,
-      "mae": 2.964
+      "coverage_80": 0.768,
+      "coverage_80_adj": 0.854,
+      "mae": 2.969
     }
   },
   "players": {
@@ -156,7 +156,7 @@
     "pooled_mae_momentum": 3.933,
     "te_2026_base": 3.251,
     "te_2026_momentum": 3.218,
-    "players_with_delta": 215,
+    "players_with_delta": 216,
     "players": 250
   },
   "momentum_monitor": {

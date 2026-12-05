@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-05T05:07:28.505460+00:00",
+  "generated_at": "2026-12-05T05:32:31.757371+00:00",
   "headline": "Baseline-relative assessment. The market benchmark is still unverified.",
   "rows": [
     {
       "model": "Match",
       "grade": "B",
-      "primary": "2026: 0.652 acc \u00b7 0.620 log loss \u00b7 0.721 AUC",
+      "primary": "2026: 0.648 acc \u00b7 0.622 log loss \u00b7 0.719 AUC",
       "baseline": "Home team: 0.548 acc \u00b7 0.689 log loss (pooled)",
       "note": "Clearly beats naive baselines; closing-line skill is still unverified."
     },
@@ -14,12 +14,12 @@
       "grade": "B",
       "primary": "2022\u201326: 0.671 acc \u00b7 0.626 log loss \u00b7 0.705 AUC",
       "baseline": "Home team: 0.548 acc \u00b7 0.689 log loss",
-      "note": "1314 games; 95% accuracy interval roughly \u00b12.6 pp."
+      "note": "1315 games; 95% accuracy interval roughly \u00b12.6 pp."
     },
     {
       "model": "Margin",
       "grade": "C+",
-      "primary": "2026 MAE 10.07 pts",
+      "primary": "2026 MAE 10.09 pts",
       "baseline": "Train mean 10.92",
       "note": "Modest skill; the displayed spread is derived from win probability."
     },
@@ -40,14 +40,14 @@
     {
       "model": "Player \u00b7 RB",
       "grade": "C",
-      "primary": "2026 MAE 4.17 (n=1050)",
+      "primary": "2026 MAE 4.18 (n=1050)",
       "baseline": "Persistence 4.20 \u00b7 position mean 6.03",
       "note": "Marginal over a four-game average."
     },
     {
       "model": "Player \u00b7 WR",
       "grade": "B\u2212",
-      "primary": "2026 MAE 3.83 (n=1623)",
+      "primary": "2026 MAE 3.82 (n=1623)",
       "baseline": "Persistence 3.93 \u00b7 position mean 5.14",
       "note": "Modest but consistent."
     },
@@ -61,14 +61,14 @@
     {
       "model": "Player \u00b7 K",
       "grade": "D",
-      "primary": "2026 MAE 2.96 (n=362)",
+      "primary": "2026 MAE 2.97 (n=362)",
       "baseline": "Persistence 3.18 \u00b7 position mean 2.94",
       "note": "No demonstrated skill \u2014 a positional constant is better."
     },
     {
       "model": "Player intervals",
       "grade": "B+",
-      "primary": "80% coverage QB 75\u219284% \u00b7 RB 82\u219284% \u00b7 WR 81\u219282% \u00b7 TE 88\u219288% \u00b7 K 77\u219286%",
+      "primary": "80% coverage QB 76\u219285% \u00b7 RB 81\u219283% \u00b7 WR 81\u219283% \u00b7 TE 88\u219288% \u00b7 K 77\u219285%",
       "baseline": "Nominal 80%",
       "note": "Aligned for QB/K/WR/RB; TE stays conservative at 88%."
     },
@@ -89,7 +89,7 @@
     {
       "model": "SB futures",
       "grade": "D",
-      "primary": "Mean |edge| 0.9 pp",
+      "primary": "Mean |edge| 1.0 pp",
       "baseline": "Uniform prior",
       "note": "Near-uniform skill; treat futures edges as low confidence."
     }
