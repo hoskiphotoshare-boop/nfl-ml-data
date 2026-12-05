@@ -116,6 +116,7 @@ jobs:
 
       # Research diagnostics: practice participation, total errors, feature use.
       - run: python scripts/ablate_practice.py || true
+      - run: python scripts/evaluate_total_weather_source.py || true
       - run: python scripts/audit_total_errors.py || true
       - run: python scripts/audit_feature_stability.py || true
 

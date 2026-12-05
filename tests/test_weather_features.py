@@ -100,3 +100,14 @@ def test_component_weather_source_is_gated(monkeypatch):
     assert component_models._weather_source() == "forecast"
     monkeypatch.setenv("WEATHER_TRAIN_SOURCE", "bogus")
     assert component_models._weather_source() == "actual"
+
+
+def test_total_weather_source_defaults_to_forecast(monkeypatch):
+    import build_features
+
+    monkeypatch.delenv("WEATHER_TOTAL_SOURCE", raising=False)
+    assert build_features.total_weather_source() == "forecast"
+    monkeypatch.setenv("WEATHER_TOTAL_SOURCE", "actual")
+    assert build_features.total_weather_source() == "actual"
+    monkeypatch.setenv("WEATHER_TOTAL_SOURCE", "bogus")
+    assert build_features.total_weather_source() == "forecast"

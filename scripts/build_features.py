@@ -27,6 +27,19 @@ from src.features import (
 )
 
 
+def total_weather_source() -> str:
+    """Weather source used for the total model's ``wx_*`` features.
+
+    Inference prices the total from the current forecast, so training on the
+    historical-forecast archive removes the train/serve mismatch.  The gate
+    (walk-forward, served on forecast) improves pooled total MAE without a
+    material season regression; ``WEATHER_TOTAL_SOURCE=actual`` restores the
+    old behaviour for comparison.
+    """
+    value = os.environ.get("WEATHER_TOTAL_SOURCE", "forecast").strip().lower()
+    return value if value in {"actual", "forecast"} else "forecast"
+
+
 def load_table(name: str) -> pl.DataFrame | None:
     """Load ``data/<name>.parquet`` if it exists, otherwise ``data/<name>.csv``."""
     parquet = f"data/{name}.parquet"
@@ -181,7 +194,9 @@ def main() -> None:
                 import sys as _sys
                 _sys.path.insert(0, os.path.dirname(__file__))
                 from weather_features import attach_weather as _attach_wx
-                match_features = _attach_wx(match_features, source="actual")
+                match_features = _attach_wx(
+                    match_features, source=total_weather_source()
+                )
             except Exception as _exc:
                 print(f"Weather attach skipped: {_exc}")
 
