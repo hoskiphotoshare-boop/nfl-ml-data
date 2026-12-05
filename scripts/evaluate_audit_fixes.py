@@ -78,7 +78,8 @@ def _frozen_baseline() -> list[str] | None:
 
 def build_rolling_frame() -> tuple[pl.DataFrame, list[str]]:
     os.environ["PLAYER_AUDIT_FIXES"] = "1"
-    df = t.load_player_features()    df = t.enrich_context(df)
+    df = t.load_player_features()
+    df = t.enrich_context(df)
     df = t.add_position_group(df)
     df = t.enrich_defense_rating(df)
     rolling, _ = t.build_rolling(df)

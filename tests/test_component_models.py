@@ -79,16 +79,12 @@ def test_gate_fallback_logic():
     assert b["gate"]["passed"] is True
 
 
-def test_player_multiplier_identity():
-    import json, copy
-    players = json.load(open("predictions/players_week.json"))
-    # Find a player on a dome team? Instead check weather_adjustment exists
-    assert any("weather_adjustment" in p for p in players)
-    # ratios should be 1.0 for some players (dome teams) 
-    neutral_players = [p for p in players if p.get("weather_adjustment", {}).get("applied") is False]
-    assert len(neutral_players) > 0
-    for p in neutral_players:
-        wa = p["weather_adjustment"]
-        assert wa["pass_ratio"] == 1.0
-        assert wa["rush_ratio"] == 1.0
-        assert wa["fg_ratio"] == 1.0
+def test_player_weather_multiplier_defaults_off(monkeypatch):
+    import adjust_player_weather
+
+    monkeypatch.delenv("PLAYER_WEATHER", raising=False)
+    assert adjust_player_weather.env_enabled("PLAYER_WEATHER") is False
+    monkeypatch.setenv("PLAYER_WEATHER", "1")
+    assert adjust_player_weather.env_enabled("PLAYER_WEATHER") is True
+    monkeypatch.setenv("PLAYER_WEATHER", "off")
+    assert adjust_player_weather.env_enabled("PLAYER_WEATHER") is False

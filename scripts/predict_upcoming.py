@@ -63,6 +63,9 @@ WEATHER_FIELDS = (
     "weather_code",
     "humidity",
     "weather_fetched_at",
+    "weather_source",
+    "forecast_issued_at",
+    "weather_missing",
 )
 
 
@@ -80,7 +83,12 @@ def merge_weather(row: dict, previous: dict | None, fresh: dict | None = None) -
             for field in WEATHER_FIELDS
             if fresh.get(field) is not None
         }
-        weather["weather_fetched_at"] = datetime.now(timezone.utc).isoformat()
+        weather["weather_fetched_at"] = fresh.get("weather_fetched_at") or datetime.now(
+            timezone.utc
+        ).isoformat()
+        weather["weather_source"] = fresh.get("weather_source", "open-meteo")
+        weather["forecast_issued_at"] = fresh.get("forecast_issued_at")
+        weather["weather_missing"] = bool(fresh.get("weather_missing", False))
         weather["weather_stale"] = False
         return weather
 
@@ -90,6 +98,14 @@ def merge_weather(row: dict, previous: dict | None, fresh: dict | None = None) -
         if previous and previous.get(field) is not None
     }
     weather["weather_stale"] = True
+    weather.setdefault("weather_source", previous.get("weather_source") if previous else None)
+    weather.setdefault(
+        "forecast_issued_at", previous.get("forecast_issued_at") if previous else None
+    )
+    weather.setdefault(
+        "weather_missing",
+        not bool(weather.get("weather_fetched_at")) if previous else True,
+    )
     fetched = weather.get("weather_fetched_at")
     if fetched:
         try:
@@ -658,6 +674,7 @@ def main() -> None:
             _fw.prefetch_forecasts(upcoming_dicts, datetime.now(timezone.utc), _weather_cache)
         except Exception:
             _weather_cache = {}
+    now = datetime.now(timezone.utc)
     for rd in upcoming_dicts:
         gid = str(rd.get("game_id"))
         try:
@@ -667,15 +684,33 @@ def main() -> None:
             roof = rd.get("roof")
             if str(roof or "").lower() in {"dome", "closed"}:
                 game_weather[gid] = _wf.forecast_weather(roof=roof)
+                game_weather_card[gid] = {
+                    "roof": roof,
+                    "weather_source": "dome",
+                    "forecast_issued_at": now.isoformat(),
+                    "weather_missing": False,
+                }
                 continue
             kickoff = kickoff_utc(rd.get("gameday"), rd.get("gametime"))
             if kickoff is None or _fw is None:
                 game_weather[gid] = _wf.forecast_weather(roof=roof)
+                game_weather_card[gid] = {
+                    "roof": roof,
+                    "weather_source": None,
+                    "forecast_issued_at": None,
+                    "weather_missing": True,
+                }
                 continue
             day = kickoff.strftime("%Y-%m-%d")
             hourly = _fw.fetch_forecast(rd.get("home_team"), day, _weather_cache)
             if not hourly:
                 game_weather[gid] = _wf.forecast_weather(roof=roof)
+                game_weather_card[gid] = {
+                    "roof": roof,
+                    "weather_source": None,
+                    "forecast_issued_at": None,
+                    "weather_missing": True,
+                }
                 continue
             temp = _fw.hourly_value(hourly, "temperature_2m", kickoff)
             wind = _fw.hourly_value(hourly, "wind_speed_10m", kickoff)
@@ -696,9 +731,19 @@ def main() -> None:
                 "precip": _fw.hourly_value(hourly, "precipitation_probability", kickoff),
                 "humidity": _fw.hourly_value(hourly, "relative_humidity_2m", kickoff),
                 "weather_code": _fw.hourly_value(hourly, "weather_code", kickoff),
+                "roof": roof,
+                "weather_source": "open-meteo",
+                "forecast_issued_at": now.isoformat(),
+                "weather_missing": not (temp is not None or wind is not None),
             }
         except Exception:
             game_weather[gid] = _wf.forecast_weather(roof=rd.get("roof")) if _wf else {}
+            game_weather_card[gid] = {
+                "roof": rd.get("roof"),
+                "weather_source": None,
+                "forecast_issued_at": None,
+                "weather_missing": True,
+            }
 
     stats_cache: dict[str, dict] = {}
     records = season_records(schedules, current_season)

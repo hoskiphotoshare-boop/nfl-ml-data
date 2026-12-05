@@ -195,9 +195,13 @@ def main() -> None:
             ),
         },
         "momentum": momentum,
+        "momentum_monitor": load("reports/momentum_live_monitor.json", {}).get("all", {}),
         "weather": {
             "games_with_forecast": sum(
                 1 for game in upcoming if game.get("temp") is not None
+            ),
+            "games_missing": sum(
+                1 for game in upcoming if game.get("weather_missing") is True
             ),
             "games": len(upcoming),
         },
@@ -208,6 +212,9 @@ def main() -> None:
             "credits": odds_meta.get("credits"),
             "requests_used": odds_meta.get("requests_used"),
             "requests_remaining": odds_meta.get("requests_remaining"),
+            "month": odds_meta.get("month"),
+            "monthly_budget": odds_meta.get("monthly_budget"),
+            "next_reset": odds_meta.get("next_reset"),
         },
         "futures_api": {
             "fetched_at": futures_meta.get("fetched_at"),
@@ -221,6 +228,7 @@ def main() -> None:
             "games": movement.get("games"),
             "summary": movement.get("summary", {}),
         },
+        "movement_evaluation": load("reports/movement_evaluation.json", {}),
         "integrity": {
             "market_started": market_started,
             "open_calls_past_kickoff_6h": open_calls_past,

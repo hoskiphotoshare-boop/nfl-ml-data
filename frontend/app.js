@@ -1097,6 +1097,10 @@ function gameCard(game, rank) {
     precip_mm: game.precip_mm ?? contextWeather.precip_mm,
     snow: game.snow ?? contextWeather.snow,
     weather_code: game.weather_code ?? contextWeather.weather_code,
+    roof: game.roof ?? contextWeather.roof,
+    weather_missing: game.weather_missing ?? contextWeather.weather_missing,
+    weather_source: game.weather_source ?? contextWeather.weather_source,
+    weather_stale: game.weather_stale ?? contextWeather.weather_stale,
   };
   const weather = [
     wx.temp !== null && wx.temp !== undefined ? `${wx.temp}°F` : null,
@@ -1123,15 +1127,33 @@ function gameCard(game, rank) {
       .join(' · ');
     top.appendChild(w);
   }
+  const indoor = ['dome', 'closed', 'indoor'].includes(
+    String(wx.roof || '').toLowerCase()
+  );
+  // Keep these thresholds in sync with scripts/weather_policy.py.
   const severeWeather =
-    (wx.gust !== null && wx.gust !== undefined && wx.gust >= 30) ||
-    (wx.wind !== null && wx.wind !== undefined && wx.wind >= 20) ||
-    (wx.snow !== null && wx.snow !== undefined && wx.snow > 0);
+    !indoor &&
+    ((wx.gust !== null && wx.gust !== undefined && wx.gust >= 30) ||
+      (wx.wind !== null && wx.wind !== undefined && wx.wind >= 20) ||
+      (wx.snow !== null && wx.snow !== undefined && wx.snow > 0) ||
+      (wx.temp !== null && wx.temp !== undefined && wx.temp <= 20) ||
+      (wx.precip !== null && wx.precip !== undefined && wx.precip >= 50));
   if (severeWeather) {
     const severe = el('span', 'tag amber', 'Severe weather');
     severe.title =
       'Forecast at kickoff is outside normal playing conditions. Weather is now a model input; treat weather-sensitive edges with appropriate caution.';
     top.appendChild(severe);
+  }
+  if (wx.weather_missing === true) {
+    const missing = el('span', 'tag amber', 'Weather unavailable');
+    missing.title =
+      'No kickoff forecast was available for this game. The total model used neutral weather and the market comparison does not treat a weather edge as clean.';
+    top.appendChild(missing);
+  } else if (wx.weather_stale === true) {
+    const stale = el('span', 'tag', 'Weather stale');
+    stale.title =
+      'The displayed forecast is a fallback from an earlier fetch. Check the kickoff forecast before acting on a weather-sensitive edge.';
+    top.appendChild(stale);
   }
   const liveScore = el('span', 'live-score');
   liveScore.dataset.liveScore = game.game_id;
@@ -2369,6 +2391,23 @@ function renderPlayers() {
     fill.style.width = `${Math.max(4, (proj(player) / maxProj) * 100)}%`;
     bar.appendChild(fill);
     projTd.appendChild(bar);
+    if (player.base_prediction !== undefined && player.base_prediction !== null) {
+      const base = Number(player.base_prediction);
+      const delta = Number(player.momentum_delta ?? 0);
+      const breakdown = el('details', 'stat-range');
+      breakdown.open = false;
+      const summary = el('summary', '', 'Build-up');
+      summary.title =
+        'Base model projection, then the bounded momentum adjustment, then the published value.';
+      breakdown.appendChild(summary);
+      const steps = [`base ${base.toFixed(1)}`];
+      if (delta) {
+        steps.push(`momentum ${delta > 0 ? '+' : ''}${delta.toFixed(1)}`);
+      }
+      steps.push(`final ${proj(player).toFixed(1)}`);
+      breakdown.appendChild(el('span', 'range-value', steps.join(' → ')));
+      projTd.appendChild(breakdown);
+    }
     if (player.floor_fantasy_points !== undefined && player.ceiling_fantasy_points !== undefined) {
       const range = el('details', 'stat-range');
       range.open = !window.matchMedia('(max-width: 760px)').matches;

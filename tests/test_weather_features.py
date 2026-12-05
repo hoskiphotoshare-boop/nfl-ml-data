@@ -64,3 +64,39 @@ def test_attach_weather_dome_neutral():
 def test_weather_features_list():
     assert WEATHER_FEATURES == WF
     assert len(WEATHER_FEATURES) == 10
+
+
+def test_attach_weather_forecast_source_reads_archive():
+    df = pl.DataFrame({"game_id": ["g1"]})
+    import tempfile
+    w = pl.DataFrame(
+        {
+            "game_id": ["g1"],
+            "is_dome": [0],
+            "forecast_temp": [35.0],
+            "forecast_wind": [21.0],
+            "forecast_gust": [33.0],
+            "forecast_precip": [2.0],
+            "forecast_snow": [0.0],
+            "forecast_humidity": [80.0],
+        }
+    )
+    path = os.path.join(tempfile.gettempdir(), "wx_forecast_test.parquet")
+    w.write_parquet(path)
+    out = attach_weather(df, source="forecast", weather_path=path)
+    row = out.to_dicts()[0]
+    assert row["wx_temp"] == 35.0
+    assert row["wx_wind"] == 21.0
+    assert row["wx_wind_15"] == 1
+    os.remove(path)
+
+
+def test_component_weather_source_is_gated(monkeypatch):
+    import component_models
+
+    monkeypatch.delenv("WEATHER_TRAIN_SOURCE", raising=False)
+    assert component_models._weather_source() == "actual"
+    monkeypatch.setenv("WEATHER_TRAIN_SOURCE", "forecast")
+    assert component_models._weather_source() == "forecast"
+    monkeypatch.setenv("WEATHER_TRAIN_SOURCE", "bogus")
+    assert component_models._weather_source() == "actual"

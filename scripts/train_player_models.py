@@ -1244,6 +1244,7 @@ def predict_latest(
         infer = infer_map.get(stats.get(id_col)) or {}
         values = None
         momentum_delta = 0.0
+        base_prediction = None
         if model is not None:
             cols = list(feature_names) if feature_names else feature_cols(df)
             values = []
@@ -1282,14 +1283,15 @@ def predict_latest(
                         values.append(0.0)
                 else:
                     values.append(float(stats.get(c) or 0.0))
-            fantasy = float(model.predict([values])[0])
+            base_prediction = float(model.predict([values])[0])
             momentum_delta = float(momentum_map.get(str(stats.get(id_col)), 0.0))
-            fantasy = max(0.0, fantasy + momentum_delta)
+            fantasy = max(0.0, base_prediction + momentum_delta)
             feature_vectors[str(stats.get(id_col))] = {
                 c: float(v) for c, v in zip(cols, values)
             }
         else:
             fantasy = float(infer.get("roll_fantasy_points") or 0.0)
+            base_prediction = fantasy
 
         interval = intervals.get(group, {})
         residual_floor = max(0.0, fantasy + float(interval.get("q10", 0.0)))
@@ -1341,6 +1343,9 @@ def predict_latest(
                 "projected_yards": round(float(infer.get("roll_yards") or 0.0), 1),
                 "projected_tds": round(float(infer.get("roll_touchdowns") or 0.0), 2),
                 "projected_fantasy_points": round(fantasy, 1),
+                "base_prediction": round(base_prediction, 1)
+                if base_prediction is not None
+                else None,
                 "momentum_delta": round(momentum_delta, 2),
                 "floor_fantasy_points": round(floor, 1),
                 "ceiling_fantasy_points": round(ceiling, 1),

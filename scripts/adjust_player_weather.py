@@ -16,6 +16,21 @@ UPCOMING = "predictions/upcoming_games.json"
 STATE = "predictions/.players_weather_state.json"
 META = "predictions/meta.json"
 
+# The historical player-weather multiplier has no walk-forward promotion gate
+# and duplicates the weather-aware field-goal model for kickers.  Keep it off
+# by default until the pre-registered gate passes; the env switch allows a
+# deliberate, reviewed re-enable.
+def env_enabled(name: str, default: str = "0") -> bool:
+    return os.environ.get(name, default).strip().lower() not in {
+        "0",
+        "false",
+        "no",
+        "off",
+    }
+
+
+ENABLED = env_enabled("PLAYER_WEATHER", "0")
+
 
 def load(path, default):
     if not os.path.exists(path):
@@ -82,11 +97,41 @@ def fantasy_ratio(pos, p, pr, rr, fr):
     return 1.0
 
 
+def restore_previous(players):
+    """Undo a previous multiplier run without touching the underlying model."""
+    restored = 0
+    for player in players:
+        if not isinstance(player, dict):
+            continue
+        adjustment = player.get("weather_adjustment")
+        if not isinstance(adjustment, dict):
+            continue
+        base = adjustment.get("base")
+        if isinstance(base, dict):
+            for key, value in base.items():
+                player[key] = value
+            restored += 1
+        adjustment["applied"] = False
+        adjustment["disabled"] = True
+        adjustment["reason"] = "player weather multiplier is gated off"
+    return restored
+
+
 def main():
     players = load(PLAYERS, [])
     upcoming = load(UPCOMING, [])
     if not isinstance(players, list) or not isinstance(upcoming, list):
         print("Missing data; skipping.")
+        return
+
+    if not ENABLED:
+        restored = restore_previous(players)
+        dump(PLAYERS, players)
+        dump(STATE, {"signature": None, "mode": "disabled"})
+        print(
+            f"Player weather multiplier disabled (PLAYER_WEATHER=0); "
+            f"restored {restored} prior adjustment(s)."
+        )
         return
 
     # Idempotency: skip if source unchanged.
@@ -121,8 +166,20 @@ def main():
 
         team = p.get("team")
         pr, rr, fr = team_ratios.get(team, (1.0, 1.0, 1.0))
-        material = any(abs(r - 1.0) > 0.005 for r in (pr, rr, fr))
         pos = (p.get("position") or "").upper()
+        if pos == "K":
+            # The field-goal model already prices wind, gust, snow and cold.
+            # Applying fg_ratio here would double-count weather for kickers.
+            p["weather_adjustment"] = {
+                "pass_ratio": round(pr, 4),
+                "rush_ratio": round(rr, 4),
+                "fg_ratio": round(fr, 4),
+                "fantasy_ratio": 1.0,
+                "applied": False,
+                "reason": "kicker weather is priced in the FG model",
+            }
+            continue
+        material = any(abs(r - 1.0) > 0.005 for r in (pr, rr))
 
         # snapshot base before any mutation
         base_snapshot = {k: p.get(k) for k in NUMERIC_FIELDS}
@@ -161,35 +218,33 @@ def main():
                     p["projected_yards"] = round(float(p["projected_yards"]) * rr, 1)
                 if p.get("projected_tds") is not None:
                     p["projected_tds"] = round(float(p["projected_tds"]) * rr, 2)
-            if pos == "K":
-                if p.get("projected_fg") is not None:
-                    p["projected_fg"] = round(float(p["projected_fg"]) * fr, 2)
-                if p.get("projected_fg_att") is not None:
-                    p["projected_fg_att"] = round(float(p["projected_fg_att"]) * fr, 2)
 
-            fratio = fantasy_ratio(pos, p, pr, rr, fr)
-            # apply fantasy ratio to derived totals (use original base snapshot values)
+            # Compute the fantasy ratio from the pre-adjustment snapshot so it
+            # is not compounded by the stat scaling above.
+            base_p = {k: base_snapshot.get(k) for k in NUMERIC_FIELDS}
+            fratio = fantasy_ratio(pos, base_p, pr, rr, fr)
             for field in ("projected_fantasy_points", "floor_fantasy_points", "ceiling_fantasy_points"):
                 orig = base_snapshot.get(field)
                 if orig is not None:
-                    p[field] = round(float(orig) * fratio, 1 if field != "projected_fantasy_points" else 1)
-            if p.get("projected_fantasy_points") is not None and base_snapshot.get("projected_fantasy_points") is not None:
-                p["projected_fantasy_points"] = round(float(base_snapshot["projected_fantasy_points"]) * fratio, 1)
+                    p[field] = round(float(orig) * fratio, 1)
 
         p["weather_adjustment"] = {
             "pass_ratio": round(pr, 4),
             "rush_ratio": round(rr, 4),
             "fg_ratio": round(fr, 4),
-            "fantasy_ratio": round(fantasy_ratio(pos, p if not material else p, pr, rr, fr), 4) if False else round(fantasy_ratio(pos, {**p, **{k: base_snapshot.get(k) for k in NUMERIC_FIELDS}}, pr, rr, fr), 4),
+            "fantasy_ratio": round(
+                fantasy_ratio(
+                    pos,
+                    {k: base_snapshot.get(k) for k in NUMERIC_FIELDS},
+                    pr,
+                    rr,
+                    fr,
+                ),
+                4,
+            ),
             "applied": material,
             "base": base_snapshot if material else None,
         }
-        # Fix fantasy_ratio computation using base snapshot for material case
-        if material:
-            base_p = {**p}
-            for k in NUMERIC_FIELDS:
-                base_p[k] = base_snapshot.get(k)
-            p["weather_adjustment"]["fantasy_ratio"] = round(fantasy_ratio(pos, base_p, pr, rr, fr), 4)
 
     dump(PLAYERS, players)
     dump(STATE, {"signature": current_sig})

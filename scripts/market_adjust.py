@@ -44,6 +44,16 @@ except Exception:
     MOVEMENT_SPREAD = 0.9
     MOVEMENT_ML = 0.03
 
+# Coherent mode blends each market from its own pure value and does not let a
+# spread move alone rewrite the win probability.  Set to 0 to reproduce the
+# historical behaviour while evaluating.
+COHERENT = os.environ.get("MARKET_ADJUST_COHERENT", "1").strip().lower() not in {
+    "0",
+    "false",
+    "no",
+    "off",
+}
+
 
 def load_json(path):
     if not os.path.exists(path):
@@ -147,13 +157,20 @@ def apply_market_adjustment(predictions, now):
             except Exception:
                 pass
 
-        # Preserve pure model values.
-        pure_prob = game.get("home_win_prob")
-        pure_total = game.get("total")
-        pure_spread = game.get("spread")
-        game["model_home_win_prob"] = game.get("model_home_win_prob", pure_prob)
-        game["model_total"] = game.get("model_total", pure_total)
-        game["model_spread"] = game.get("model_spread", pure_spread)
+        # Preserve pure model values.  If this runs twice, always start from the
+        # stored pure value rather than compounding the previous adjustment.
+        pure_prob = game.get("model_home_win_prob")
+        if pure_prob is None:
+            pure_prob = game.get("home_win_prob")
+        pure_total = game.get("model_total")
+        if pure_total is None:
+            pure_total = game.get("total")
+        pure_spread = game.get("model_spread")
+        if pure_spread is None:
+            pure_spread = game.get("spread")
+        game["model_home_win_prob"] = pure_prob
+        game["model_total"] = pure_total
+        game["model_spread"] = pure_spread
 
         ml_move = None
         total_move = None
@@ -187,7 +204,10 @@ def apply_market_adjustment(predictions, now):
         w_ml = movement_weight(ml_move, MOVEMENT_ML)
         w_total = movement_weight(total_move, MOVEMENT_TOTAL)
         w_spread = movement_weight(spread_move, MOVEMENT_SPREAD)
-        w_prob = max(w_ml, w_spread)
+        # Coherent: only an ML move changes the win probability.  A spread move
+        # changes the spread.  Legacy: the larger of the two changed the
+        # probability and the spread was re-derived from it.
+        w_prob = w_ml if COHERENT else max(w_ml, w_spread)
 
         applied = False
         new_prob = pure_prob
@@ -201,7 +221,24 @@ def apply_market_adjustment(predictions, now):
             if market_total is not None and w_total > 0:
                 new_total = blend_toward(pure_total, market_total, w_total)
                 applied = True
-            if applied and new_prob is not None and pure_prob is not None and new_prob != pure_prob:
+            if COHERENT:
+                if market_spread is not None and w_spread > 0:
+                    new_spread = blend_toward(pure_spread, market_spread, w_spread)
+                    applied = True
+                elif (
+                    new_prob is not None
+                    and pure_prob is not None
+                    and new_prob != pure_prob
+                ):
+                    derived = derive_spread_from_prob(new_prob, SIGMA_MARGIN)
+                    if derived is not None:
+                        new_spread = derived
+            elif (
+                applied
+                and new_prob is not None
+                and pure_prob is not None
+                and new_prob != pure_prob
+            ):
                 derived = derive_spread_from_prob(new_prob, SIGMA_MARGIN)
                 if derived is not None:
                     new_spread = derived
@@ -216,6 +253,8 @@ def apply_market_adjustment(predictions, now):
         if applied:
             if new_prob is not None:
                 game["home_win_prob"] = round(float(new_prob), 3)
+                if "away_win_prob" in game:
+                    game["away_win_prob"] = round(1.0 - float(new_prob), 3)
             if new_total is not None:
                 game["total"] = round(float(new_total), 1)
             if new_spread is not None:
@@ -223,6 +262,7 @@ def apply_market_adjustment(predictions, now):
 
         game["market_adjustment"] = {
             "applied": applied,
+            "mode": "coherent" if COHERENT else "legacy",
             "weights": {
                 "ml": round(w_ml, 4),
                 "total": round(w_total, 4),
@@ -240,6 +280,8 @@ def apply_market_adjustment(predictions, now):
             "total_move": total_move,
             "spread_move": spread_move,
             "source_timestamp": source_ts,
+            "odds_age_hours": round(odds_age, 2) if odds_age is not None else None,
+            "movement_source": "market/history",
         }
 
     return predictions

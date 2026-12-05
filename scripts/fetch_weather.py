@@ -186,9 +186,15 @@ def main() -> None:
 
     for game in games:
         if (game.get("roof") or "").lower() in {"dome", "closed"}:
+            game["weather_source"] = "dome"
+            game["forecast_issued_at"] = now.isoformat()
+            game["weather_missing"] = False
             continue
         kickoff = kickoff_utc(game)
         if kickoff is None:
+            game["weather_source"] = None
+            game["forecast_issued_at"] = None
+            game["weather_missing"] = True
             continue
         # predict_upcoming publishes the forecast it actually priced. Refresh
         # only when that value is missing or a few hours old, so the card and
@@ -208,6 +214,9 @@ def main() -> None:
         day = kickoff.strftime("%Y-%m-%d")
         hourly = fetch_forecast(game.get("home_team", ""), day, cache)
         if not hourly:
+            game["weather_source"] = None
+            game["forecast_issued_at"] = None
+            game["weather_missing"] = True
             continue
         game["temp"] = hourly_value(hourly, "temperature_2m", kickoff)
         game["wind"] = hourly_value(hourly, "wind_speed_10m", kickoff)
@@ -218,7 +227,12 @@ def main() -> None:
         game["snow"] = hourly_value(hourly, "snowfall", kickoff)
         game["weather_code"] = hourly_value(hourly, "weather_code", kickoff)
         game["weather_fetched_at"] = now.isoformat()
-        if game.get("temp") is not None or game.get("wind") is not None:
+        game["weather_source"] = "open-meteo"
+        game["forecast_issued_at"] = now.isoformat()
+        game["weather_missing"] = not (
+            game.get("temp") is not None or game.get("wind") is not None
+        )
+        if not game["weather_missing"]:
             updated += 1
 
     with open(PREDICTIONS, "w", encoding="utf-8") as f:

@@ -1,28 +1,22 @@
 #!/usr/bin/env python3
 """Summarise line movement from stored odds snapshots.
 
-Reads every ``market/history/*.json`` snapshot (daily, pre-game and
-timestamped runs), builds an opening-to-latest series per game and writes
-``reports/market_backtest.json``.
-
-Unlike a simple first-vs-last file comparison, this keeps a game’s own
-timeline, so new snapshots of the next slate do not erase movement measured
-for games that have already kicked off.
+Reads every ``market/history/*.json`` snapshot, builds an opening-to-latest
+series per game and writes ``reports/market_backtest.json``.  The canonical
+reader in ``odds_movement`` enforces pre-kickoff-only prices.
 """
 
 from __future__ import annotations
 
-import glob
 import json
 import os
 import statistics
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from odds_movement import load_snapshots, summarize_snapshots  # noqa: E402
 
 HISTORY_GLOB = "market/history/*.json"
-
-
-def load(path: str):
-    with open(path, encoding="utf-8") as f:
-        return json.load(f)
 
 
 def num(value):
@@ -40,54 +34,28 @@ def movement(first, last, key):
 
 
 def main() -> None:
-    files = sorted(glob.glob(HISTORY_GLOB))
-    payload = {
-        "snapshots": [os.path.basename(f) for f in files],
-        "games": 0,
-        "summary": {},
-        "movements": [],
-    }
-
-    if not files:
-        payload["summary"] = {"note": "No odds history yet; the next fetch starts it."}
-        write(payload)
-        return
-
-    # game key -> ordered list of (snapshot name, event)
-    series: dict[tuple, list[tuple[str, dict]]] = {}
-    for path in files:
-        name = os.path.basename(path)
-        for event in load(path):
-            key = (
-                event.get("home_team"),
-                event.get("away_team"),
-                event.get("commence_time"),
-            )
-            series.setdefault(key, []).append((name, event))
-
-    movements = []
-    for key, points in series.items():
-        first_name, first = points[0]
-        last_name, last = points[-1]
-        row = {
-            "home_team": key[0],
-            "away_team": key[1],
-            "commence_time": key[2],
-            "snapshots": len(points),
-            "first_snapshot": first_name,
-            "last_snapshot": last_name,
-            "opening_spread": num(first.get("home_spread")),
-            "latest_spread": num(last.get("home_spread")),
-            "opening_total": num(first.get("total")),
-            "latest_total": num(last.get("total")),
-            "opening_home_ml": num(first.get("home_moneyline")),
-            "latest_home_ml": num(last.get("home_moneyline")),
+    rows = summarize_snapshots(load_snapshots(HISTORY_GLOB))
+    movements = [
+        {
+            "home_team": row["home_team"],
+            "away_team": row["away_team"],
+            "commence_time": row["commence_time"],
+            "snapshots": row["snapshots"],
+            "first_snapshot": row["opening_seen_at"],
+            "last_snapshot": row["latest_seen_at"],
+            "opening_spread": row["open_home_spread"],
+            "latest_spread": row["latest_home_spread"],
+            "opening_total": row["open_total"],
+            "latest_total": row["latest_total"],
+            "opening_home_ml": row["open_home_ml"],
+            "latest_home_ml": row["latest_home_ml"],
+            "spread_move": row["spread_move"],
+            "total_move": row["total_move"],
+            "home_ml_move": row["home_ml_move"],
+            "closing_is_true": row["closing_is_true"],
         }
-        row["spread_move"] = movement(first, last, "home_spread")
-        row["total_move"] = movement(first, last, "total")
-        row["home_ml_move"] = movement(first, last, "home_moneyline")
-        movements.append(row)
-
+        for row in rows
+    ]
     movements.sort(
         key=lambda r: abs(r["spread_move"]) if r["spread_move"] is not None else -1,
         reverse=True,
@@ -96,25 +64,24 @@ def main() -> None:
     spread_moves = [abs(m["spread_move"]) for m in movements if m["spread_move"] is not None]
     total_moves = [abs(m["total_move"]) for m in movements if m["total_move"] is not None]
     live_games = [m for m in movements if m["snapshots"] >= 2]
-
-    payload.update(
-        {
-            "games": len(movements),
+    payload = {
+        "snapshots": [row["opening_seen_at"] for row in rows],
+        "games": len(movements),
+        "games_with_history": len(live_games),
+        "summary": {
             "games_with_history": len(live_games),
-            "summary": {
-                "games_with_history": len(live_games),
-                "mean_abs_spread_move": round(statistics.mean(spread_moves), 3)
-                if spread_moves
-                else None,
-                "max_abs_spread_move": round(max(spread_moves), 3) if spread_moves else None,
-                "mean_abs_total_move": round(statistics.mean(total_moves), 3)
-                if total_moves
-                else None,
-                "max_abs_total_move": round(max(total_moves), 3) if total_moves else None,
-            },
-            "movements": movements,
-        }
-    )
+            "mean_abs_spread_move": round(statistics.mean(spread_moves), 3)
+            if spread_moves
+            else None,
+            "max_abs_spread_move": round(max(spread_moves), 3) if spread_moves else None,
+            "mean_abs_total_move": round(statistics.mean(total_moves), 3)
+            if total_moves
+            else None,
+            "max_abs_total_move": round(max(total_moves), 3) if total_moves else None,
+            "closing_snapshots": sum(1 for m in movements if m.get("closing_is_true")),
+        },
+        "movements": movements,
+    }
     write(payload)
 
 

@@ -36,10 +36,31 @@ META_PATH = "market/odds_meta.json"
 PREDICTIONS_PATH = "predictions/upcoming_games.json"
 
 CACHE_HOURS = float(os.environ.get("ODDS_CACHE_HOURS", "6"))
-MIN_REMAINING = int(os.environ.get("ODDS_MIN_REMAINING", "12"))
+# Keep a comfortable reserve under the 500-credit free tier.  The workflow can
+# still override this, but the default must not run the account to the floor.
+MIN_REMAINING = int(os.environ.get("ODDS_MIN_REMAINING", "100"))
+MONTHLY_BUDGET = int(os.environ.get("ODDS_MONTHLY_BUDGET", "400"))
 REQUIRE_DAYS = os.environ.get("ODDS_REQUIRE_GAME_WITHIN_DAYS")
 REQUIRE_HOURS = os.environ.get("ODDS_REQUIRE_GAME_WITHIN_HOURS")
 CREDIT_COST = len([m for m in MARKETS.split(",") if m]) * len(REGIONS.split(","))
+
+# Target snapshots: early, T-72h, T-6h and closing.  A phase is captured once;
+# a nearer phase is allowed to bypass the normal cache so the closing number is
+# not lost to a fetch that happened a few hours earlier.  The budget guard
+# still runs before any request.
+CLOSING_WINDOW_MINUTES = float(os.environ.get("ODDS_CLOSING_WINDOW_MINUTES", "60"))
+PHASE_MIN_GAP_HOURS = float(os.environ.get("ODDS_PHASE_MIN_GAP_HOURS", "0.25"))
+
+
+def current_month() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m")
+
+
+def next_reset() -> str:
+    now = datetime.now(timezone.utc)
+    year = now.year + (1 if now.month == 12 else 0)
+    month = 1 if now.month == 12 else now.month + 1
+    return datetime(year, month, 1, tzinfo=timezone.utc).isoformat()
 
 
 def read_json(path: str, default):
@@ -78,6 +99,22 @@ def next_kickoff() -> datetime | None:
     now = datetime.now(timezone.utc)
     upcoming = [dt for dt in (game_datetime_utc(g) for g in games) if dt and dt >= now]
     return min(upcoming) if upcoming else None
+
+
+def snapshot_phase(now: datetime | None = None) -> str:
+    """Label the nearest snapshot target for the current run."""
+    now = now or datetime.now(timezone.utc)
+    kickoff = next_kickoff()
+    if kickoff is None:
+        return "none"
+    hours = (kickoff - now).total_seconds() / 3600.0
+    if hours <= CLOSING_WINDOW_MINUTES / 60.0:
+        return "closing"
+    if hours <= 6.5:
+        return "T-6h"
+    if hours <= 72.5:
+        return "T-72h"
+    return "early"
 
 
 def guard_allows_fetch() -> bool:
@@ -128,6 +165,20 @@ def recent_cache() -> bool:
         age_hours = (datetime.now(timezone.utc) - datetime.fromisoformat(fetched_at)).total_seconds() / 3600
     except Exception:
         return False
+
+    phase = snapshot_phase()
+    cached_phase = meta.get("phase")
+    if (
+        phase in {"T-72h", "T-6h", "closing"}
+        and phase != cached_phase
+        and age_hours >= PHASE_MIN_GAP_HOURS
+    ):
+        print(
+            f"Odds snapshot phase {phase} not captured yet "
+            f"(last phase {cached_phase or 'unknown'}); fetching."
+        )
+        return False
+
     if age_hours < CACHE_HOURS:
         slate = current_slate()
         cached_slate = meta.get("slate")
@@ -148,6 +199,7 @@ def recent_cache() -> bool:
 def budget_exhausted() -> bool:
     meta = read_json(META_PATH, {})
     remaining = meta.get("requests_remaining")
+    used = meta.get("requests_used")
     if remaining is None:
         return False
     try:
@@ -160,6 +212,19 @@ def budget_exhausted() -> bool:
             "skipping API call to preserve the monthly allowance."
         )
         return True
+    # Guard the self-imposed monthly budget even if the provider header is
+    # missing or stale.  The month check avoids carrying last month's count.
+    if str(meta.get("month") or "") == current_month() and used is not None:
+        try:
+            used = int(used)
+        except Exception:
+            used = None
+        if used is not None and used + CREDIT_COST > MONTHLY_BUDGET:
+            print(
+                f"Odds monthly budget reached ({used}+{CREDIT_COST} > "
+                f"{MONTHLY_BUDGET}); skipping API call."
+            )
+            return True
     return False
 
 
@@ -365,6 +430,11 @@ def main() -> None:
                 "credits": CREDIT_COST,
                 "requests_used": int(used) if str(used).isdigit() else used,
                 "requests_remaining": int(remaining) if str(remaining).isdigit() else remaining,
+                "month": current_month(),
+                "monthly_budget": MONTHLY_BUDGET,
+                "min_remaining": MIN_REMAINING,
+                "next_reset": next_reset(),
+                "phase": snapshot_phase(now),
             },
             f,
             indent=2,
@@ -373,8 +443,13 @@ def main() -> None:
     history_dir = "market/history"
     os.makedirs(history_dir, exist_ok=True)
     stamp = now.strftime("%Y-%m-%dT%H%MZ")
+    phase = snapshot_phase(now)
     with open(f"{history_dir}/{stamp}.json", "w", encoding="utf-8") as f:
-        json.dump([compact(e) for e in events], f, indent=2)
+        json.dump(
+            [{**compact(e), "snapshot_phase": phase} for e in events],
+            f,
+            indent=2,
+        )
 
     print(
         f"Wrote market/odds_latest.json ({len(events)} events) and "

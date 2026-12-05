@@ -456,8 +456,21 @@
           `pooled MAE ${fmtMom(mom?.pooled_mae_base)} → ${fmtMom(mom?.pooled_mae_momentum)}`,
           `TE 2026 ${fmtMom(mom?.te_2026_base)} → ${fmtMom(mom?.te_2026_momentum)} · K excluded`,
         ]));
+        const momMon = h.momentum_monitor || {};
+        elm.appendChild(card("Momentum live monitor", [
+          `${momMon.status ?? "waiting"} · ${momMon.graded ?? 0} graded player-weeks`,
+          `pooled MAE ${fmtMom(momMon.pooled?.mae_base)} → ${fmtMom(momMon.pooled?.mae_momentum)}`,
+          `${(momMon.flags || []).length} drift flag(s)${
+            (momMon.flags || []).length
+              ? ` · ${(momMon.flags || []).map((f) => f.position).join(", ")}`
+              : ""
+          }`,
+        ]));
         elm.appendChild(card("Weather", [
           `${h.weather?.games_with_forecast ?? 0} of ${h.weather?.games ?? 0} games`,
+          h.weather?.games_missing
+            ? `${h.weather.games_missing} missing forecast(s) — flagged`
+            : "No missing forecasts",
           "Open-Meteo at kickoff · model input for totals (outdoor, 16-day horizon)",
         ]));
         elm.appendChild(card("Score models", [
@@ -475,6 +488,11 @@
           `${odds.credits ?? "—"} credits/fetch · ${
             odds.fetched_at ? new Date(odds.fetched_at).toLocaleString() : "—"
           }`,
+          odds.month
+            ? `${odds.month} · budget ${odds.monthly_budget ?? "—"} · resets ${
+                odds.next_reset ? new Date(odds.next_reset).toLocaleDateString() : "—"
+              }`
+            : "monthly budget not recorded",
         ]));
         elm.appendChild(card("Futures API", [
           `${futuresApi.requests_remaining ?? "—"} credits left`,
@@ -491,8 +509,15 @@
         ]));
         elm.appendChild(card("Line movement", [
           `${movement.snapshots ?? 0} snapshots`,
-          `${movement.games ?? 0} games`,
+          `${movement.games ?? 0} games · ${movement.summary?.closing_snapshots ?? 0} true closing`,
           `mean |spread| ${movement.summary?.mean_abs_spread_move ?? "—"}`,
+        ]));
+        const movementEval = h.movement_evaluation || {};
+        elm.appendChild(card("Movement evaluation", [
+          `${movementEval.status ?? "waiting"} · ${movementEval.graded ?? 0} graded`,
+          `ML log loss ${movementEval.ml?.log_loss_pure ?? "—"} → ${movementEval.ml?.log_loss_final ?? "—"}`,
+          `total MAE ${movementEval.total?.mae_pure ?? "—"} → ${movementEval.total?.mae_final ?? "—"}`,
+          `CLV ${movementEval.clv?.mean_prob ?? "—"} · ${movementEval.clv?.n ?? 0} graded`,
         ]));
         const integrity = h.integrity || {};
         const dirty =

@@ -37,7 +37,8 @@ jobs:
     env:
       ODDS_CACHE_HOURS: "0.4"                 # avoid duplicate calls within ~25 min
       ODDS_REQUIRE_GAME_WITHIN_DAYS: "10"     # no NFL games → no credits
-      ODDS_MIN_REMAINING: "12"                # keep a small reserve
+      ODDS_MIN_REMAINING: "100"               # keep a comfortable free-tier reserve
+      ODDS_MONTHLY_BUDGET: "400"
       FUTURES_CACHE_HOURS: "20"               # one Super Bowl futures fetch per day
       FORCE_ODDS_FETCH: ${{ inputs.force && '1' || '0' }}
     steps:
@@ -114,6 +115,9 @@ jobs:
         if: steps.changes.outputs.changed == 'true'
         run: |
           python scripts/line_movement.py || true
+          python scripts/build_movement_ledger.py || true
+          python scripts/evaluate_movement_ledger.py || true
+          python scripts/monitor_momentum.py || true
           python scripts/build_health_report.py || true
 
       - name: Commit odds and reports

@@ -31,3 +31,86 @@ def test_blend():
 def test_derive_spread_consistent():
     s = derive_spread_from_prob(0.5, 13.5)
     assert abs(s) < 1e-9
+
+
+def _write_market(tmp_path, monkeypatch, movement):
+    import market_adjust
+
+    monkeypatch.chdir(tmp_path)
+    (tmp_path / "market").mkdir()
+    (tmp_path / "market" / "odds_latest.json").write_text(
+        json.dumps(
+            [
+                {
+                    "home_team": "BUF",
+                    "away_team": "KC",
+                    "commence_time": "2026-12-06T18:00:00Z",
+                    "market_home_win_prob": 0.50,
+                    "home_spread": -2.0,
+                    "away_spread": 2.0,
+                    "total": 45.0,
+                }
+            ]
+        )
+    )
+    (tmp_path / "market" / "odds_meta.json").write_text(
+        json.dumps({"fetched_at": "2026-12-04T12:00:00Z"})
+    )
+    monkeypatch.setattr(market_adjust, "team_name_map", lambda: {"BUF": "BUF", "KC": "KC"})
+    monkeypatch.setattr(market_adjust, "pregame_history", lambda: movement)
+    return market_adjust
+
+
+def _game():
+    return {
+        "home_team": "BUF",
+        "away_team": "KC",
+        "gameday": "2026-12-06",
+        "commence_time": "2026-12-06T18:00:00Z",
+        "home_win_prob": 0.60,
+        "away_win_prob": 0.40,
+        "total": 47.0,
+        "spread": -3.0,
+    }
+
+
+def test_coherent_spread_move_does_not_rewrite_probability(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+
+    movement = {
+        ("BUF", "KC", "2026-12-06T18:00:00Z"): {
+            "ml_move": 0.0,
+            "total_move": 0.0,
+            "spread_move": 1.2,
+        }
+    }
+    market_adjust = _write_market(tmp_path, monkeypatch, movement)
+    game = _game()
+    market_adjust.apply_market_adjustment(
+        [game], datetime(2026, 12, 4, 18, tzinfo=timezone.utc)
+    )
+    # A spread move changes the spread, not the win probability.
+    assert game["home_win_prob"] == 0.60
+    assert game["away_win_prob"] == 0.40
+    assert game["spread"] != -3.0
+    assert game["market_adjustment"]["mode"] == "coherent"
+    assert game["market_adjustment"]["w_prob"] == 0.0
+
+
+def test_coherent_probability_move_keeps_complement(tmp_path, monkeypatch):
+    from datetime import datetime, timezone
+
+    movement = {
+        ("BUF", "KC", "2026-12-06T18:00:00Z"): {
+            "ml_move": 0.05,
+            "total_move": 0.0,
+            "spread_move": 0.0,
+        }
+    }
+    market_adjust = _write_market(tmp_path, monkeypatch, movement)
+    game = _game()
+    market_adjust.apply_market_adjustment(
+        [game], datetime(2026, 12, 4, 18, tzinfo=timezone.utc)
+    )
+    assert abs(game["home_win_prob"] + game["away_win_prob"] - 1.0) < 1e-9
+    assert game["home_win_prob"] < 0.60

@@ -8,14 +8,20 @@ Reads ``predictions/upcoming_games.json`` (falling back to
 
 from __future__ import annotations
 
-import glob
 import json
 import math
 import os
-import re
 import statistics
 import sys
 from datetime import datetime, timezone
+
+try:
+    from weather_policy import is_severe, severity as weather_severity
+    from odds_movement import load_snapshots, movement_map, summarize_snapshots
+except Exception:  # pragma: no cover - direct script execution
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+    from weather_policy import is_severe, severity as weather_severity
+    from odds_movement import load_snapshots, movement_map, summarize_snapshots
 
 try:
     from nflreadpy import load_teams
@@ -117,82 +123,17 @@ def implied_prob(price) -> float | None:
 
 
 def pregame_history() -> dict[tuple, dict]:
-    """Opening/latest pre-kickoff compact snapshots, keyed by game."""
-    by_game: dict[tuple, list] = {}
-    for path in sorted(glob.glob("market/history/*.json")):
-        match = re.search(r"(\d{4}-\d{2}-\d{2})T(\d{2})(\d{2})Z", path)
-        if not match:
-            continue
-        try:
-            stamp = datetime.strptime(
-                f"{match.group(1)}T{match.group(2)}{match.group(3)}Z",
-                "%Y-%m-%dT%H%MZ",
-            ).replace(tzinfo=timezone.utc)
-        except ValueError:
-            continue
-        try:
-            with open(path, encoding="utf-8") as handle:
-                events = json.load(handle)
-        except Exception:
-            continue
-        for event in events:
-            try:
-                kickoff = datetime.fromisoformat(
-                    str(event.get("commence_time", "")).replace("Z", "+00:00")
-                )
-            except Exception:
-                kickoff = None
-            if kickoff is not None and stamp >= kickoff:
-                continue  # never use a live/post-kickoff price as movement
-            key = (
-                event.get("home_team"),
-                event.get("away_team"),
-                event.get("commence_time"),
-            )
-            by_game.setdefault(key, []).append((stamp, event))
+    """Opening/latest pre-kickoff snapshots, keyed by game.
 
-    movements = {}
-    for key, rows in by_game.items():
-        rows.sort(key=lambda item: item[0])
-        opening = rows[0][1]
-        latest = rows[-1][1]
-
-        def delta(field):
-            a, b = opening.get(field), latest.get(field)
-            return round(float(b) - float(a), 3) if a is not None and b is not None else None
-
-        open_ml = implied_prob(opening.get("home_moneyline"))
-        latest_ml = implied_prob(latest.get("home_moneyline"))
-        movements[key] = {
-            "commence_time": key[2],
-            "snapshots": len(rows),
-            "open_total": opening.get("total"),
-            "latest_total": latest.get("total"),
-            "total_move": delta("total"),
-            "open_home_spread": opening.get("home_spread"),
-            "latest_home_spread": latest.get("home_spread"),
-            "spread_move": delta("home_spread"),
-            "open_home_ml": opening.get("home_moneyline"),
-            "latest_home_ml": latest.get("home_moneyline"),
-            "ml_move": round(latest_ml - open_ml, 4)
-            if open_ml is not None and latest_ml is not None
-            else None,
-        }
-    return movements
+    Delegates to the canonical movement reader so post-kickoff prices and the
+    closing definition cannot drift between consumers.
+    """
+    return movement_map(summarize_snapshots(load_snapshots()))
 
 
 def weather_severe(game: dict) -> bool:
     """Extreme conditions where a model over total is not actionable."""
-    if (game.get("roof") or "").lower() in {"dome", "closed"}:
-        return False
-    gust = game.get("gust")
-    wind = game.get("wind")
-    snow = game.get("snow")
-    return bool(
-        (gust is not None and float(gust) >= 30)
-        or (wind is not None and float(wind) >= 20)
-        or (snow is not None and float(snow) > 0)
-    )
+    return bool(is_severe(game))
 
 
 def movement_for_event(
@@ -498,10 +439,12 @@ def main() -> None:
         movement = movement_for_event(
             movements, home_full, away_full, event.get("commence_time")
         )
-        severe_weather = weather_severe(game)
+        severity_info = weather_severity(game)
+        severe_weather = bool(severity_info.get("severe"))
         for key, market in markets.items():
             movement_entry = movement_for(movement, key, market.get("side"))
             market["movement"] = movement_entry
+            market["weather_severity"] = severity_info
             weather_risk = bool(
                 severe_weather and key == "total" and market.get("side") == "over"
             )
@@ -509,7 +452,6 @@ def main() -> None:
             if key == "total":
                 edge_val = market.get("edge")
                 suppressed = False
-                capped = False
                 mt = game.get("total")
                 if mt is not None and market_total is not None:
                     try:
@@ -517,9 +459,17 @@ def main() -> None:
                             suppressed = True
                     except (TypeError, ValueError):
                         suppressed = False
-                if suppressed:
+                if weather_risk:
+                    # A severe-weather over is not actionable even when the
+                    # model still shows an edge.  Keep the edge visible for
+                    # diagnostics, but never let it become the best market.
+                    market["actionable_edge"] = 0.0
+                    market["edge_suppressed"] = "severe_weather"
+                    market["edge_capped"] = False
+                elif suppressed:
                     market["actionable_edge"] = 0.0
                     market["edge_suppressed"] = "total_disagreement"
+                    market["edge_capped"] = False
                 else:
                     if edge_val is not None and edge_val > 0.10:
                         market["actionable_edge"] = 0.10
@@ -527,7 +477,6 @@ def main() -> None:
                     else:
                         market["actionable_edge"] = edge_val
                         market["edge_capped"] = False
-                if not suppressed:
                     market["edge_suppressed"] = None
             else:
                 market["actionable_edge"] = market.get("edge")
@@ -650,6 +599,11 @@ def main() -> None:
             1 for c in comparisons
             for m in (c.get("markets", {}) or {}).values()
             if m.get("edge_suppressed") == "total_disagreement"
+        ),
+        "edge_suppressed_severe_weather": sum(
+            1 for c in comparisons
+            for m in (c.get("markets", {}) or {}).values()
+            if m.get("edge_suppressed") == "severe_weather"
         ),
         "edge_capped": sum(
             1 for c in comparisons

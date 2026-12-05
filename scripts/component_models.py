@@ -11,6 +11,15 @@ from sklearn.linear_model import LinearRegression, Ridge
 from sklearn.metrics import mean_absolute_error, roc_auc_score
 from weather_features import WEATHER_FEATURES, attach_weather, forecast_weather
 TARGETS = ["c_pass_att","c_rush_att","c_pass_yds","c_rush_yds","c_sacks","c_off_td","c_fg_att_short","c_fg_att_40p"]
+
+# Training weather source.  Inference has always used the forecast; training
+# used realised conditions, which is a mild train/serve mismatch.  Switching
+# to the historical forecast archive is gated: only promote it after the
+# walk-forward gate shows it does not worsen any target.
+def _weather_source():
+    value = os.environ.get("WEATHER_TRAIN_SOURCE", "actual").strip().lower()
+    return value if value in {"actual", "forecast"} else "actual"
+
 TEST_SEASONS = (2024,2025,2026)
 CLAMP_ENVELOPES = {"c_pass_att":(-0.08,0.02),"c_rush_att":(-0.02,0.10),"c_pass_yds":(-0.10,0.02),"c_rush_yds":(-0.02,0.10),"c_fg_att_40p":(-0.40,0.00),"c_sacks":(-0.20,0.20),"c_off_td":(-0.20,0.20),"c_fg_att_short":(-0.20,0.20)}
 K_GRID=[round(i*0.05,2) for i in range(21)]
@@ -45,7 +54,7 @@ def build_component_frame():
     if os.path.exists("features/match_features.parquet"):
         mf=pl.read_parquet("features/match_features.parquet")
         frame=frame.join(mf,on="game_id",how="left")
-    frame=attach_weather(frame,source="actual")
+    frame=attach_weather(frame,source=_weather_source())
     sched=None
     for path in ("data/schedules.parquet","data/schedules.csv"):
         if os.path.exists(path):
@@ -65,7 +74,7 @@ def build_kick_frame():
     fg=pbp.filter((pl.col("season")>=2022)&(pl.col("season_type")=="REG")&pl.col("game_id").is_in(list(completed))&(pl.col("field_goal_attempt")==1))
     fg=fg.with_columns((pl.col("field_goal_result")=="made").cast(pl.Int8).alias("made"))
     game_ids=fg.select("game_id").unique()
-    gw=attach_weather(game_ids,source="actual")
+    gw=attach_weather(game_ids,source=_weather_source())
     fg=fg.join(gw,on="game_id",how="left")
     return fg
 
