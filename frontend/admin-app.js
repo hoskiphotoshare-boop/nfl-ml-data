@@ -354,6 +354,9 @@
     }
 
     async function load() {
+      // Shared across the health and diagnostics sections so the participation
+      // card can read the health payload without re-fetching it.
+      let healthParticipation = null;
       // Data freshness
       try {
         const meta = await getJSON(`${P}/meta.json`);
@@ -385,6 +388,7 @@
       // Model health
       try {
         const h = await getJSON(`${R}/model_health.json`);
+        healthParticipation = h.participation || {};
         const elm = document.getElementById("health");
         elm.innerHTML = "";
         const bt = h.match_backtest || {};
@@ -659,7 +663,7 @@
             practice.accepted ? "gate passed · research only" : "gate not met · not promoted",
           ]));
         }
-        const participation = h.participation || {};
+        const participation = healthParticipation || {};
         elm.appendChild(card("Route participation", [
           `${participation.available ? "available" : "unavailable"} for ${participation.season ?? "—"}`,
           Object.entries(participation.columns || {})

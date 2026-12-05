@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import subprocess
 from pathlib import Path
 
@@ -88,6 +89,38 @@ def test_weather_policy_is_mirrored_in_frontend():
     assert "scripts/weather_policy.py" in app
     # The frontend cannot import Python; the comment is the contract.
     assert "Keep these thresholds in sync" in app
+
+
+def test_admin_health_payload_stays_in_scope():
+    """The diagnostics section must not read the health payload's local ``h``.
+
+    ``h`` is declared inside the model-health ``try`` block. Referencing it
+    later threw ``ReferenceError: h is not defined`` and silently blanked the
+    research diagnostics (including the participation card).
+    """
+    admin = (ROOT / "frontend" / "admin-app.js").read_text(encoding="utf-8")
+    marker = "// Research diagnostics"
+    assert marker in admin, "research diagnostics marker moved; update this test"
+    diagnostics = admin.split(marker, 1)[1]
+    offenders = re.findall(r"(?<![\w.])h\.", diagnostics)
+    assert not offenders, (
+        "diagnostics reference the out-of-scope health payload; share what it "
+        "needs via a variable declared in load()"
+    )
+
+
+def test_frontend_javascript_parses():
+    node = shutil.which("node")
+    if node is None:
+        return
+    for path in sorted((ROOT / "frontend").glob("*.js")):
+        result = subprocess.run(
+            [node, "--check", str(path)],
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        assert result.returncode == 0, f"{path.name} failed node --check:\n{result.stderr}"
 
 
 def test_generated_reports_committed_are_valid_json():

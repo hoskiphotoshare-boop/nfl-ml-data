@@ -1141,7 +1141,7 @@ function gameCard(game, rank) {
   if (severeWeather) {
     const severe = el('span', 'tag amber', 'Severe weather');
     severe.title =
-      'Forecast at kickoff is outside normal playing conditions. Weather is now a model input; treat weather-sensitive edges with appropriate caution.';
+      'Forecast at kickoff is outside normal playing conditions. The total model already prices the forecast, and a severe forecast makes an over total non-actionable; treat weather-sensitive edges with caution.';
     top.appendChild(severe);
   }
   if (wx.weather_missing === true) {
