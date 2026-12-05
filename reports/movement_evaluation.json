@@ -1,0 +1,43 @@
+{
+  "graded": 0,
+  "applied": 0,
+  "unapplied": 0,
+  "ml": {
+    "log_loss_pure": null,
+    "log_loss_final": null,
+    "brier_pure": null,
+    "brier_final": null
+  },
+  "total": {
+    "mae_pure": null,
+    "mae_final": null
+  },
+  "spread": {
+    "mae_pure": null,
+    "mae_final": null
+  },
+  "clv": {
+    "n": 0,
+    "mean_prob": null,
+    "positive_rate": null
+  },
+  "by_applied": {
+    "applied": {
+      "n": 0,
+      "log_loss_pure": null,
+      "log_loss_final": null,
+      "total_mae_pure": null,
+      "total_mae_final": null
+    },
+    "unapplied": {
+      "n": 0,
+      "log_loss_pure": null,
+      "log_loss_final": null,
+      "total_mae_pure": null,
+      "total_mae_final": null
+    }
+  },
+  "status": "monitor_only",
+  "min_graded": 100,
+  "note": "Promotion requires a pre-registered improvement in log loss/Brier with a confidence interval, not a point estimate on a small sample."
+}

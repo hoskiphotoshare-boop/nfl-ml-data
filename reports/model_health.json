@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T22:35:28.505193+00:00",
+  "generated_at": "2026-12-05T05:07:26.680096+00:00",
   "match_backtest": {
     "accuracy": 0.6712328767123288,
     "log_loss": 0.6257432847785105,
@@ -16,9 +16,10 @@
   },
   "market": {
     "games": 27,
-    "outliers": 7,
+    "outliers": 8,
     "outlier_games": [
       "2026_13_MIA_DEN",
+      "2026_13_CAR_MIN",
       "2026_14_MIN_NE",
       "2026_14_ATL_CLE",
       "2026_14_TEN_DET",
@@ -26,13 +27,13 @@
       "2026_14_DEN_NYJ",
       "2026_14_PIT_JAX"
     ],
-    "mean_abs_edge": 0.0661,
+    "mean_abs_edge": 0.0675,
     "max_abs_edge": 0.236,
     "blend_conflicts": 0
   },
   "futures": {
-    "mean_abs_edge": 0.0097,
-    "max_abs_edge": 0.0717,
+    "mean_abs_edge": 0.0095,
+    "max_abs_edge": 0.0589,
     "teams_matched": 32
   },
   "calls": {
@@ -155,11 +156,26 @@
     "pooled_mae_momentum": 3.933,
     "te_2026_base": 3.251,
     "te_2026_momentum": 3.218,
-    "players_with_delta": 213,
+    "players_with_delta": 215,
     "players": 250
   },
+  "momentum_monitor": {
+    "status": "monitor_only",
+    "graded": 0,
+    "by_position": {},
+    "pooled": {
+      "n": 0
+    },
+    "flags": [],
+    "thresholds": {
+      "min_group_n": 20,
+      "drift_mae": 0.15,
+      "drift_bias": 0.5
+    }
+  },
   "weather": {
-    "games_with_forecast": 25,
+    "games_with_forecast": 34,
+    "games_missing": 42,
     "games": 92
   },
   "injuries": {
@@ -179,7 +195,10 @@
     "events": 27,
     "credits": 3,
     "requests_used": 34,
-    "requests_remaining": 466
+    "requests_remaining": 466,
+    "month": null,
+    "monthly_budget": null,
+    "next_reset": null
   },
   "futures_api": {
     "fetched_at": "2026-12-04T12:03:48.167125+00:00",
@@ -196,8 +215,52 @@
       "mean_abs_spread_move": 1.027,
       "max_abs_spread_move": 4.5,
       "mean_abs_total_move": 1.435,
-      "max_abs_total_move": 6.5
+      "max_abs_total_move": 6.5,
+      "closing_snapshots": 2
     }
+  },
+  "movement_evaluation": {
+    "graded": 0,
+    "applied": 0,
+    "unapplied": 0,
+    "ml": {
+      "log_loss_pure": null,
+      "log_loss_final": null,
+      "brier_pure": null,
+      "brier_final": null
+    },
+    "total": {
+      "mae_pure": null,
+      "mae_final": null
+    },
+    "spread": {
+      "mae_pure": null,
+      "mae_final": null
+    },
+    "clv": {
+      "n": 0,
+      "mean_prob": null,
+      "positive_rate": null
+    },
+    "by_applied": {
+      "applied": {
+        "n": 0,
+        "log_loss_pure": null,
+        "log_loss_final": null,
+        "total_mae_pure": null,
+        "total_mae_final": null
+      },
+      "unapplied": {
+        "n": 0,
+        "log_loss_pure": null,
+        "log_loss_final": null,
+        "total_mae_pure": null,
+        "total_mae_final": null
+      }
+    },
+    "status": "monitor_only",
+    "min_graded": 100,
+    "note": "Promotion requires a pre-registered improvement in log loss/Brier with a confidence interval, not a point estimate on a small sample."
   },
   "integrity": {
     "market_started": [],

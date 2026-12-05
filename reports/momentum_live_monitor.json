@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-05T05:07:20.606650+00:00",
+  "added": 250,
+  "ledger_entries": 250,
+  "all": {
+    "status": "monitor_only",
+    "graded": 0,
+    "by_position": {},
+    "pooled": {
+      "n": 0
+    },
+    "flags": [],
+    "thresholds": {
+      "min_group_n": 20,
+      "drift_mae": 0.15,
+      "drift_bias": 0.5
+    }
+  },
+  "rolling_4w": {
+    "weeks": [],
+    "status": "monitor_only",
+    "graded": 0,
+    "by_position": {},
+    "pooled": {
+      "n": 0
+    },
+    "flags": [],
+    "thresholds": {
+      "min_group_n": 20,
+      "drift_mae": 0.15,
+      "drift_bias": 0.5
+    }
+  },
+  "note": "Monitoring only. Base is the model before momentum; momentum adds momentum_delta. Weather is excluded from this comparison."
+}
