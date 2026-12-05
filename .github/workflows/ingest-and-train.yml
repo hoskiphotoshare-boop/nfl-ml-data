@@ -11,6 +11,10 @@ on:
         description: "Create or comment on the weekly model report issue"
         type: boolean
         default: false
+      skip_readiness:
+        description: "Skip the latest-week completeness wait (deliberate mid-week retrain)"
+        type: boolean
+        default: false
 
 # Scheduling is handled by the Google Apps Script project in gas/.
 # This workflow only executes when dispatched or run manually.
@@ -40,6 +44,7 @@ jobs:
       - run: python scripts/download_data.py
 
       - name: Wait for the latest NFL week
+        if: github.event.inputs.skip_readiness != 'true'
         run: |
           for attempt in 1 2 3 4 5 6; do
             if python scripts/check_data_ready.py; then
