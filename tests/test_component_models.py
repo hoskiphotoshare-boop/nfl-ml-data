@@ -79,12 +79,12 @@ def test_gate_fallback_logic():
     assert b["gate"]["passed"] is True
 
 
-def test_player_weather_multiplier_defaults_off(monkeypatch):
+def test_player_weather_multiplier_defaults_on(monkeypatch):
     import adjust_player_weather
 
     monkeypatch.delenv("PLAYER_WEATHER", raising=False)
-    assert adjust_player_weather.env_enabled("PLAYER_WEATHER") is False
-    monkeypatch.setenv("PLAYER_WEATHER", "1")
     assert adjust_player_weather.env_enabled("PLAYER_WEATHER") is True
+    monkeypatch.setenv("PLAYER_WEATHER", "0")
+    assert adjust_player_weather.env_enabled("PLAYER_WEATHER") is False
     monkeypatch.setenv("PLAYER_WEATHER", "off")
     assert adjust_player_weather.env_enabled("PLAYER_WEATHER") is False

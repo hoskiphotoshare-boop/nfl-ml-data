@@ -23,6 +23,9 @@ def main() -> None:
     backtest = load("reports/backtest.json", {})
     futures = load("reports/futures_comparison.json", {})
     movement = load("reports/line_movement.json", {})
+    movement_ledger = load("reports/movement_ledger.json", {})
+    player_weather = load("reports/player_weather_gate.json", {})
+    weather_total_gate = load("reports/weather_total_gate.json", {})
     playoff = load("reports/playoff_backtest.json", {})
     player_backtest = load("reports/player_backtest.json", {})
     calls = load("reports/calls_scoreboard.json", {})
@@ -196,6 +199,25 @@ def main() -> None:
         },
         "momentum": momentum,
         "momentum_monitor": load("reports/momentum_live_monitor.json", {}).get("all", {}),
+        "player_weather": {
+            "enabled": any(
+                (player.get("weather_adjustment") or {}).get("applied")
+                for player in players
+            ),
+            "gate_passed": (player_weather.get("gate") or {}).get("passed"),
+            "rows": player_weather.get("rows"),
+            "applied": player_weather.get("applied"),
+            "pooled_delta_mae": (player_weather.get("pooled") or {}).get("delta_mae"),
+            "by_position": {
+                group: values.get("delta_mae")
+                for group, values in (player_weather.get("by_position") or {}).items()
+            },
+        },
+        "weather_total_gate": {
+            "gate_passed": (weather_total_gate.get("gate") or {}).get("passed"),
+            "pooled_gain": weather_total_gate.get("pooled_gain"),
+            "season_deltas": weather_total_gate.get("season_deltas"),
+        },
         "weather": {
             "games_with_forecast": sum(
                 1 for game in upcoming if game.get("temp") is not None
@@ -215,6 +237,7 @@ def main() -> None:
             "month": odds_meta.get("month"),
             "monthly_budget": odds_meta.get("monthly_budget"),
             "next_reset": odds_meta.get("next_reset"),
+            "phase": odds_meta.get("phase"),
         },
         "futures_api": {
             "fetched_at": futures_meta.get("fetched_at"),
@@ -229,6 +252,8 @@ def main() -> None:
             "summary": movement.get("summary", {}),
         },
         "movement_evaluation": load("reports/movement_evaluation.json", {}),
+        "movement_ledger": movement_ledger.get("summary", {}),
+        "participation": load("reports/participation_status.json", {}),
         "integrity": {
             "market_started": market_started,
             "open_calls_past_kickoff_6h": open_calls_past,

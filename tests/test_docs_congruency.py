@@ -1,0 +1,95 @@
+"""Keep the local operator docs, GAS schedule and admin health congruent.
+
+These tests run in CI. They deliberately avoid reading the generated reports:
+the report contents change on every refresh, but the *structure* (the keys the
+admin reads and the slots the dispatcher knows) must stay stable.
+"""
+
+from __future__ import annotations
+
+import json
+import re
+import subprocess
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def _check_ignored(path: str) -> bool:
+    try:
+        result = subprocess.run(
+            ["git", "check-ignore", "-q", path],
+            cwd=ROOT,
+            check=False,
+        )
+    except Exception:
+        return False
+    return result.returncode == 0
+
+
+def test_operator_readmes_are_local_only():
+    for path in ("README.md", "gas/README.md", "worker/README.md"):
+        assert (ROOT / path).exists(), f"{path} is missing"
+        assert _check_ignored(path), f"{path} must stay gitignored"
+    tracked = subprocess.run(
+        ["git", "ls-files"],
+        cwd=ROOT,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout.lower()
+    assert "readme" not in tracked
+
+
+def test_gas_readme_slots_match_code():
+    code = (ROOT / "gas" / "Code.gs").read_text(encoding="utf-8")
+    readme = (ROOT / "gas" / "README.md").read_text(encoding="utf-8")
+    code_slots = set(re.findall(r'id:\s*"([^"]+)"', code))
+    readme_slots = set(re.findall(r"^\|\s*`([^`]+)`\s*\|", readme, re.MULTILINE))
+    assert code_slots, "no dispatch slots found in Code.gs"
+    assert code_slots == readme_slots, (
+        f"GAS slot drift: only in Code.gs {sorted(code_slots - readme_slots)}, "
+        f"only in README {sorted(readme_slots - code_slots)}"
+    )
+
+
+def test_public_frontend_does_not_reference_github():
+    offenders = []
+    for path in (ROOT / "frontend").rglob("*"):
+        if not path.is_file():
+            continue
+        if any(part in {"data", "teams"} for part in path.parts):
+            continue
+        if path.suffix.lower() not in {".html", ".js", ".json", ".webmanifest", ".css"}:
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except Exception:
+            continue
+        if re.search(r"github", text, re.IGNORECASE):
+            offenders.append(str(path.relative_to(ROOT)))
+    assert not offenders, f"public frontend references GitHub: {offenders}"
+
+
+def test_health_report_and_admin_share_new_cards():
+    health = (ROOT / "scripts" / "build_health_report.py").read_text(encoding="utf-8")
+    admin = (ROOT / "frontend" / "admin-app.js").read_text(encoding="utf-8")
+    for key in ("player_weather", "weather_total_gate", "movement_ledger", "participation"):
+        assert f'"{key}"' in health, f"health report is missing {key}"
+    for title in ("Player weather", "Weather total gate", "Movement ledger", "Route participation"):
+        assert f'card("{title}"' in admin, f"admin is missing the {title} card"
+
+
+def test_weather_policy_is_mirrored_in_frontend():
+    app = (ROOT / "frontend" / "app.js").read_text(encoding="utf-8")
+    assert "scripts/weather_policy.py" in app
+    # The frontend cannot import Python; the comment is the contract.
+    assert "Keep these thresholds in sync" in app
+
+
+def test_generated_reports_committed_are_valid_json():
+    for path in (ROOT / "reports").glob("*.json"):
+        try:
+            json.loads(path.read_text(encoding="utf-8"))
+        except Exception as exc:
+            raise AssertionError(f"{path} is not valid JSON: {exc}")

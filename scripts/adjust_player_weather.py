@@ -16,11 +16,11 @@ UPCOMING = "predictions/upcoming_games.json"
 STATE = "predictions/.players_weather_state.json"
 META = "predictions/meta.json"
 
-# The historical player-weather multiplier has no walk-forward promotion gate
-# and duplicates the weather-aware field-goal model for kickers.  Keep it off
-# by default until the pre-registered gate passes; the env switch allows a
-# deliberate, reviewed re-enable.
-def env_enabled(name: str, default: str = "0") -> bool:
+# The historical reconstruction gate (reports/player_weather_gate.json) shows a
+# consistent walk-forward MAE improvement for every position group and season,
+# so the multiplier is enabled by default. Kickers are still excluded because
+# the FG model already prices their weather. Set PLAYER_WEATHER=0 to disable.
+def env_enabled(name: str, default: str = "1") -> bool:
     return os.environ.get(name, default).strip().lower() not in {
         "0",
         "false",
@@ -29,7 +29,7 @@ def env_enabled(name: str, default: str = "0") -> bool:
     }
 
 
-ENABLED = env_enabled("PLAYER_WEATHER", "0")
+ENABLED = env_enabled("PLAYER_WEATHER", "1")
 
 
 def load(path, default):

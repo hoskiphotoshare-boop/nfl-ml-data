@@ -61,6 +61,7 @@ jobs:
       - run: python scripts/build_features.py
       # Player-state table is additive in Phase A; do not block training yet.
       - run: python scripts/build_player_state_features.py || true
+      - run: python scripts/check_participation.py || true
       - run: python scripts/add_match_context.py
       - run: python scripts/add_player_context.py
 
@@ -122,6 +123,7 @@ jobs:
       # Research diagnostics: practice participation, total errors, feature use.
       - run: python scripts/ablate_practice.py || true
       - run: python scripts/evaluate_total_weather_source.py || true
+      - run: python scripts/evaluate_player_weather_multiplier.py || true
       - run: python scripts/audit_total_errors.py || true
       - run: python scripts/audit_feature_stability.py || true
 

@@ -2404,6 +2404,11 @@ function renderPlayers() {
       if (delta) {
         steps.push(`momentum ${delta > 0 ? '+' : ''}${delta.toFixed(1)}`);
       }
+      const wa = player.weather_adjustment || {};
+      const wratio = Number(wa.fantasy_ratio ?? 1);
+      if (wa.applied && Math.abs(wratio - 1) > 0.0005) {
+        steps.push(`weather ×${wratio.toFixed(3)}`);
+      }
       steps.push(`final ${proj(player).toFixed(1)}`);
       breakdown.appendChild(el('span', 'range-value', steps.join(' → ')));
       projTd.appendChild(breakdown);

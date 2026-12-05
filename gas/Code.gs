@@ -30,12 +30,18 @@ var NFL_SLOTS = [
   { id: "odds_tue_wed_fri_sat_1730", days: [2, 3, 5, 6], hour: 17, minute: 30, workflow: "odds-refresh.yml", inputs: { force: false } },
   { id: "odds_sun_0800", days: [7], hour: 8, minute: 0, workflow: "odds-refresh.yml", inputs: { force: false } },
   { id: "odds_sun_1130", days: [7], hour: 11, minute: 30, workflow: "odds-refresh.yml", inputs: { force: false } },
+  // Closing-window slots: fetch inside 60 minutes of kickoff so the ledger
+  // records a true closing line, not merely the last morning snapshot.
+  { id: "odds_sun_1220", days: [7], hour: 12, minute: 20, workflow: "odds-refresh.yml", inputs: { force: true } },
   { id: "odds_sun_1430", days: [7], hour: 14, minute: 30, workflow: "odds-refresh.yml", inputs: { force: false } },
   { id: "odds_sun_1515", days: [7], hour: 15, minute: 15, workflow: "odds-refresh.yml", inputs: { force: false } },
-  { id: "odds_sun_1950", days: [7], hour: 19, minute: 50, workflow: "odds-refresh.yml", inputs: { force: false } },
+  { id: "odds_sun_1545", days: [7], hour: 15, minute: 45, workflow: "odds-refresh.yml", inputs: { force: true } },
+  { id: "odds_sun_1950", days: [7], hour: 19, minute: 50, workflow: "odds-refresh.yml", inputs: { force: true } },
   { id: "odds_thu_1200", days: [4], hour: 12, minute: 0, workflow: "odds-refresh.yml", inputs: { force: false } },
   { id: "odds_thu_1845", days: [4], hour: 18, minute: 45, workflow: "odds-refresh.yml", inputs: { force: false } },
-  { id: "odds_mon_1845", days: [1], hour: 18, minute: 45, workflow: "odds-refresh.yml", inputs: { force: false } }
+  { id: "odds_thu_1940", days: [4], hour: 19, minute: 40, workflow: "odds-refresh.yml", inputs: { force: true } },
+  { id: "odds_mon_1845", days: [1], hour: 18, minute: 45, workflow: "odds-refresh.yml", inputs: { force: false } },
+  { id: "odds_mon_1940", days: [1], hour: 19, minute: 40, workflow: "odds-refresh.yml", inputs: { force: true } }
 ];
 
 function nflGetToken_(props) {

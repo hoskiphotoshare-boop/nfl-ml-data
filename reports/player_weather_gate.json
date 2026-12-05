@@ -1,0 +1,120 @@
+{
+  "status": "evaluated",
+  "method": "walk-forward OOF player base predictions; component weather/neutral ratios served on the historical forecast; rolling pre-game stat lines",
+  "rows": 15710,
+  "applied": 9147,
+  "by_position": {
+    "QB": {
+      "base": {
+        "n": 1707,
+        "mae": 6.1925,
+        "bias": 0.0402
+      },
+      "adjusted": {
+        "n": 1707,
+        "mae": 6.1485,
+        "bias": 0.2999
+      },
+      "delta_mae": -0.044
+    },
+    "RB": {
+      "base": {
+        "n": 4240,
+        "mae": 4.07,
+        "bias": 0.1117
+      },
+      "adjusted": {
+        "n": 4240,
+        "mae": 4.0525,
+        "bias": 0.1853
+      },
+      "delta_mae": -0.0175
+    },
+    "WR": {
+      "base": {
+        "n": 6434,
+        "mae": 3.8691,
+        "bias": 0.0236
+      },
+      "adjusted": {
+        "n": 6434,
+        "mae": 3.8348,
+        "bias": 0.1478
+      },
+      "delta_mae": -0.0343
+    },
+    "TE": {
+      "base": {
+        "n": 3329,
+        "mae": 3.0931,
+        "bias": -0.0563
+      },
+      "adjusted": {
+        "n": 3329,
+        "mae": 3.0696,
+        "bias": 0.0409
+      },
+      "delta_mae": -0.0235
+    }
+  },
+  "by_season": {
+    "2024": {
+      "base": {
+        "n": 5822,
+        "mae": 4.0665,
+        "bias": 0.1021
+      },
+      "adjusted": {
+        "n": 5822,
+        "mae": 4.0404,
+        "bias": 0.2304
+      },
+      "delta_mae": -0.0261
+    },
+    "2025": {
+      "base": {
+        "n": 5967,
+        "mae": 3.946,
+        "bias": -0.0946
+      },
+      "adjusted": {
+        "n": 5967,
+        "mae": 3.9082,
+        "bias": 0.0318
+      },
+      "delta_mae": -0.0378
+    },
+    "2026": {
+      "base": {
+        "n": 3921,
+        "mae": 4.0289,
+        "bias": 0.1217
+      },
+      "adjusted": {
+        "n": 3921,
+        "mae": 4.0107,
+        "bias": 0.2176
+      },
+      "delta_mae": -0.0182
+    }
+  },
+  "pooled": {
+    "base": {
+      "n": 15710,
+      "mae": 4.0113,
+      "bias": 0.0323
+    },
+    "adjusted": {
+      "n": 15710,
+      "mae": 3.9828,
+      "bias": 0.1518
+    },
+    "delta_mae": -0.0285
+  },
+  "gate": {
+    "rule": "adjusted MAE must not worsen any position group; pooled must improve",
+    "worst_position_delta": -0.0175,
+    "passed": true
+  },
+  "note": "K is excluded; the FG model already prices kicker weather."
+}

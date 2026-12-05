@@ -456,6 +456,16 @@
           `pooled MAE ${fmtMom(mom?.pooled_mae_base)} → ${fmtMom(mom?.pooled_mae_momentum)}`,
           `TE 2026 ${fmtMom(mom?.te_2026_base)} → ${fmtMom(mom?.te_2026_momentum)} · K excluded`,
         ]));
+        const pw = h.player_weather || {};
+        const pwDeltas = Object.entries(pw.by_position || {})
+          .map(([k, v]) => `${k} ${v == null ? "—" : Number(v).toFixed(3)}`)
+          .join(" · ");
+        elm.appendChild(card("Player weather", [
+          `${pw.enabled ? "live" : "off"} · gate ${pw.gate_passed ? "passed" : "not passed"}`,
+          `pooled ΔMAE ${fmtMom(pw.pooled_delta_mae)} · ${pw.applied ?? 0} of ${pw.rows ?? 0} rows adjusted`,
+          pwDeltas || "no position deltas",
+          "K excluded · multiplier gate from reports/player_weather_gate.json",
+        ]));
         const momMon = h.momentum_monitor || {};
         elm.appendChild(card("Momentum live monitor", [
           `${momMon.status ?? "waiting"} · ${momMon.graded ?? 0} graded player-weeks`,
@@ -471,7 +481,15 @@
           h.weather?.games_missing
             ? `${h.weather.games_missing} missing forecast(s) — flagged`
             : "No missing forecasts",
-          "Open-Meteo at kickoff · model input for totals (outdoor, 16-day horizon)",
+          "Open-Meteo at kickoff · forecast-trained total; live forecast for the card",
+        ]));
+        const wtg = h.weather_total_gate || {};
+        elm.appendChild(card("Weather total gate", [
+          `${wtg.gate_passed ? "passed" : "not passed"} · pooled gain ${fmtMom(wtg.pooled_gain)}`,
+          Object.entries(wtg.season_deltas || {})
+            .map(([season, delta]) => `${season} ${delta == null ? "—" : Number(delta).toFixed(3)}`)
+            .join(" · ") || "no season deltas",
+          "Train on historical forecast, serve on forecast",
         ]));
         elm.appendChild(card("Score models", [
           `margin σ ${score.margin ?? "—"}`,
@@ -493,6 +511,7 @@
                 odds.next_reset ? new Date(odds.next_reset).toLocaleDateString() : "—"
               }`
             : "monthly budget not recorded",
+          odds.phase ? `snapshot phase ${odds.phase}` : "snapshot phase not recorded",
         ]));
         elm.appendChild(card("Futures API", [
           `${futuresApi.requests_remaining ?? "—"} credits left`,
@@ -511,6 +530,12 @@
           `${movement.snapshots ?? 0} snapshots`,
           `${movement.games ?? 0} games · ${movement.summary?.closing_snapshots ?? 0} true closing`,
           `mean |spread| ${movement.summary?.mean_abs_spread_move ?? "—"}`,
+        ]));
+        const ledger = h.movement_ledger || {};
+        elm.appendChild(card("Movement ledger", [
+          `${ledger.games ?? 0} games · ${ledger.graded ?? 0} graded`,
+          `${ledger.applied ?? 0} adjusted · ${ledger.with_movement ?? 0} with movement`,
+          `promotion floor ${h.movement_evaluation?.min_graded ?? 100} graded`,
         ]));
         const movementEval = h.movement_evaluation || {};
         elm.appendChild(card("Movement evaluation", [
@@ -634,6 +659,14 @@
             practice.accepted ? "gate passed · research only" : "gate not met · not promoted",
           ]));
         }
+        const participation = h.participation || {};
+        elm.appendChild(card("Route participation", [
+          `${participation.available ? "available" : "unavailable"} for ${participation.season ?? "—"}`,
+          Object.entries(participation.columns || {})
+            .map(([key, value]) => `${key} ${value.coverage != null ? `${(value.coverage * 100).toFixed(1)}%` : "—"}`)
+            .join(" · ") || "no coverage recorded",
+          participation.note || "nflverse pbp_participation",
+        ]));
         if (total) {
           const all = total.all || {};
           elm.appendChild(card("Total errors (walk-forward)", [
