@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-07T00:55:25.945702+00:00",
+  "generated_at": "2026-12-07T11:04:06.466597+00:00",
   "match_backtest": {
     "accuracy": 0.6707224334600761,
     "log_loss": 0.625569213499355,
@@ -15,36 +15,35 @@
     "n": 1315
   },
   "market": {
-    "games": 17,
-    "outliers": 6,
+    "games": 16,
+    "outliers": 5,
     "outlier_games": [
-      "2026_13_HOU_PIT",
       "2026_14_MIN_NE",
       "2026_14_CHI_MIA",
       "2026_14_DEN_NYJ",
       "2026_14_BUF_GB",
       "2026_14_PIT_JAX"
     ],
-    "mean_abs_edge": 0.0792,
-    "max_abs_edge": 0.2517,
+    "mean_abs_edge": 0.0756,
+    "max_abs_edge": 0.2407,
     "blend_conflicts": 0
   },
   "futures": {
-    "mean_abs_edge": 0.0081,
-    "max_abs_edge": 0.0289,
+    "mean_abs_edge": 0.0073,
+    "max_abs_edge": 0.0282,
     "teams_matched": 30
   },
   "calls": {
-    "graded": 26,
-    "open": 17,
+    "graded": 27,
+    "open": 16,
     "void": 1,
-    "wins": 13,
+    "wins": 14,
     "losses": 13,
     "pushes": 0,
-    "win_rate": 0.5,
-    "roi": 0.0465,
-    "profit": 1.21,
-    "mean_edge_delta": -0.0444,
+    "win_rate": 0.5185,
+    "roi": 0.113,
+    "profit": 3.05,
+    "mean_edge_delta": -0.048,
     "by_market": {
       "spread": {
         "n": 6,
@@ -65,24 +64,24 @@
         "win_rate": 0.7273
       },
       "ml": {
-        "n": 9,
-        "wins": 3,
+        "n": 10,
+        "wins": 4,
         "losses": 6,
         "pushes": 0,
-        "profit": -0.87,
-        "roi": -0.0967,
-        "win_rate": 0.3333
+        "profit": 0.97,
+        "roi": 0.097,
+        "win_rate": 0.4
       }
     },
     "by_edge": {
       "10%+": {
-        "n": 20,
-        "wins": 10,
+        "n": 21,
+        "wins": 11,
         "losses": 10,
         "pushes": 0,
-        "profit": 0.91,
-        "roi": 0.0455,
-        "win_rate": 0.5
+        "profit": 2.75,
+        "roi": 0.131,
+        "win_rate": 0.5238
       },
       "5\u201310%": {
         "n": 6,
@@ -154,7 +153,7 @@
     "pooled_mae_momentum": 3.933,
     "te_2026_base": 3.251,
     "te_2026_momentum": 3.218,
-    "players_with_delta": 216,
+    "players_with_delta": 214,
     "players": 250
   },
   "momentum_monitor": {
@@ -194,9 +193,9 @@
     }
   },
   "weather": {
-    "games_with_forecast": 27,
+    "games_with_forecast": 26,
     "games_missing": 40,
-    "games": 81
+    "games": 80
   },
   "injuries": {
     "seasons": [
@@ -294,17 +293,17 @@
     "columns": {
       "pass_play_participation": {
         "non_null": 0,
-        "rows": 4439,
+        "rows": 4744,
         "coverage": 0.0
       },
       "route_participation": {
         "non_null": 0,
-        "rows": 4439,
+        "rows": 4744,
         "coverage": 0.0
       },
       "routes": {
         "non_null": 0,
-        "rows": 4439,
+        "rows": 4744,
         "coverage": 0.0
       }
     },
