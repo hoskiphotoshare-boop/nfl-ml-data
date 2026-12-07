@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-06T20:49:29.738683+00:00",
+  "generated_at": "2026-12-07T00:55:25.945702+00:00",
   "match_backtest": {
     "accuracy": 0.6707224334600761,
     "log_loss": 0.625569213499355,
@@ -15,79 +15,83 @@
     "n": 1315
   },
   "market": {
-    "games": 6,
-    "outliers": 2,
+    "games": 17,
+    "outliers": 6,
     "outlier_games": [
-      "2026_13_MIA_DEN",
-      "2026_13_CAR_MIN"
+      "2026_13_HOU_PIT",
+      "2026_14_MIN_NE",
+      "2026_14_CHI_MIA",
+      "2026_14_DEN_NYJ",
+      "2026_14_BUF_GB",
+      "2026_14_PIT_JAX"
     ],
-    "mean_abs_edge": 0.0739,
-    "max_abs_edge": 0.1486,
+    "mean_abs_edge": 0.0792,
+    "max_abs_edge": 0.2517,
     "blend_conflicts": 0
   },
   "futures": {
-    "mean_abs_edge": 0.0099,
-    "max_abs_edge": 0.0601,
-    "teams_matched": 32
+    "mean_abs_edge": 0.0081,
+    "max_abs_edge": 0.0289,
+    "teams_matched": 30
   },
   "calls": {
-    "graded": 15,
-    "open": 28,
+    "graded": 26,
+    "open": 17,
     "void": 1,
-    "wins": 6,
-    "losses": 9,
+    "wins": 13,
+    "losses": 13,
     "pushes": 0,
-    "win_rate": 0.4,
-    "roi": -0.148,
-    "profit": -2.22,
-    "mean_edge_delta": -0.019,
+    "win_rate": 0.5,
+    "roi": 0.0465,
+    "profit": 1.21,
+    "mean_edge_delta": -0.0444,
     "by_market": {
       "spread": {
-        "n": 3,
-        "wins": 0,
-        "losses": 3,
+        "n": 6,
+        "wins": 2,
+        "losses": 4,
         "pushes": 0,
-        "profit": -3.0,
-        "roi": -1.0,
-        "win_rate": 0.0
+        "profit": -2.09,
+        "roi": -0.3483,
+        "win_rate": 0.3333
       },
       "total": {
-        "n": 7,
-        "wins": 4,
+        "n": 11,
+        "wins": 8,
         "losses": 3,
         "pushes": 0,
-        "profit": 0.57,
-        "roi": 0.0814,
-        "win_rate": 0.5714
+        "profit": 4.17,
+        "roi": 0.3791,
+        "win_rate": 0.7273
       },
       "ml": {
-        "n": 5,
-        "wins": 2,
-        "losses": 3,
+        "n": 9,
+        "wins": 3,
+        "losses": 6,
         "pushes": 0,
-        "profit": 0.21,
-        "roi": 0.042,
-        "win_rate": 0.4
+        "profit": -0.87,
+        "roi": -0.0967,
+        "win_rate": 0.3333
       }
     },
     "by_edge": {
       "10%+": {
-        "n": 12,
-        "wins": 5,
-        "losses": 7,
+        "n": 20,
+        "wins": 10,
+        "losses": 10,
         "pushes": 0,
-        "profit": -1.63,
-        "roi": -0.1358,
-        "win_rate": 0.4167
+        "profit": 0.91,
+        "roi": 0.0455,
+        "win_rate": 0.5
       },
       "5\u201310%": {
-        "n": 3,
-        "wins": 1,
-        "losses": 2,
+        "n": 6,
+        "wins": 3,
+        "losses": 3,
         "pushes": 0,
-        "profit": -0.59,
-        "roi": -0.1967,
-        "win_rate": 0.3333
+        "profit": 0.3,
+        "roi": 0.05,
+        "win_rate": 0.5
       }
     }
   },
@@ -190,9 +194,9 @@
     }
   },
   "weather": {
-    "games_with_forecast": 35,
-    "games_missing": 41,
-    "games": 92
+    "games_with_forecast": 27,
+    "games_missing": 40,
+    "games": 81
   },
   "injuries": {
     "seasons": [
@@ -207,33 +211,33 @@
     "rows": 27746
   },
   "odds": {
-    "fetched_at": "2026-12-06T20:48:49.058507+00:00",
-    "events": 6,
+    "fetched_at": "2026-12-07T00:54:28.168614+00:00",
+    "events": 17,
     "credits": 3,
-    "requests_used": 64,
-    "requests_remaining": 436,
+    "requests_used": 68,
+    "requests_remaining": 432,
     "month": "2026-12",
     "monthly_budget": 400,
     "next_reset": "2027-01-01T00:00:00+00:00",
     "phase": "closing"
   },
   "futures_api": {
-    "fetched_at": "2026-12-06T20:48:49.272370+00:00",
-    "teams": 32,
+    "fetched_at": "2026-12-07T00:54:28.368375+00:00",
+    "teams": 30,
     "credits": 1,
-    "requests_used": 65,
-    "requests_remaining": 435
+    "requests_used": 69,
+    "requests_remaining": 431
   },
   "line_movement": {
-    "snapshots": 35,
-    "games": 46,
+    "snapshots": 36,
+    "games": 47,
     "summary": {
-      "games_with_movement": 46,
-      "mean_abs_spread_move": 1.076,
+      "games_with_movement": 47,
+      "mean_abs_spread_move": 1.202,
       "max_abs_spread_move": 5.0,
-      "mean_abs_total_move": 1.56,
+      "mean_abs_total_move": 1.745,
       "max_abs_total_move": 8.0,
-      "closing_snapshots": 13
+      "closing_snapshots": 14
     }
   },
   "movement_evaluation": {
@@ -280,10 +284,10 @@
     "note": "Promotion requires a pre-registered improvement in log loss/Brier with a confidence interval, not a point estimate on a small sample."
   },
   "movement_ledger": {
-    "games": 27,
+    "games": 28,
     "graded": 0,
-    "applied": 15,
-    "with_movement": 27
+    "applied": 17,
+    "with_movement": 28
   },
   "participation": {
     "available": false,
