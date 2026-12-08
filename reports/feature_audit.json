@@ -1,76 +1,76 @@
 {
-  "generated_at": "2026-12-05T05:32:28.105035+00:00",
+  "generated_at": "2026-12-08T11:11:07.780081+00:00",
   "method": "logistic C=0.03 train 2022-2025, permutation importance on 2026",
   "baseline_2026": {
-    "log_loss": 0.6219,
-    "accuracy": 0.648,
-    "auc": 0.7194,
-    "n": 179
+    "log_loss": 0.6273,
+    "accuracy": 0.651,
+    "auc": 0.7068,
+    "n": 192
   },
   "features": {
     "blend_diff_diff": {
-      "mean_delta_log_loss": 0.06131,
-      "std": 0.01225,
+      "mean_delta_log_loss": 0.04765,
+      "std": 0.01487,
       "coef": 0.0615
     },
     "home_blend_diff": {
-      "mean_delta_log_loss": 0.01491,
-      "std": 0.00734,
+      "mean_delta_log_loss": 0.01464,
+      "std": 0.00384,
       "coef": 0.0257
     },
-    "home_prior_games": {
-      "mean_delta_log_loss": 0.0086,
-      "std": 0.0047,
-      "coef": -0.0449
-    },
-    "away_qb_starts": {
-      "mean_delta_log_loss": 0.00826,
-      "std": 0.00496,
-      "coef": -0.0557
+    "away_prior_games": {
+      "mean_delta_log_loss": 0.01024,
+      "std": 0.00763,
+      "coef": 0.044
     },
     "home_qb_starts": {
-      "mean_delta_log_loss": 0.00585,
-      "std": 0.00784,
-      "coef": 0.0672
-    },
-    "away_prior_games": {
-      "mean_delta_log_loss": 0.0041,
-      "std": 0.0052,
-      "coef": 0.0437
+      "mean_delta_log_loss": 0.00507,
+      "std": 0.00688,
+      "coef": 0.0676
     },
     "home_inj_impact": {
-      "mean_delta_log_loss": 0.00275,
-      "std": 0.0025,
+      "mean_delta_log_loss": 0.002,
+      "std": 0.00257,
       "coef": -0.0051
     },
-    "home_passing_epa": {
-      "mean_delta_log_loss": 0.0016,
-      "std": 0.00103,
-      "coef": 0.018
+    "home_prior_games": {
+      "mean_delta_log_loss": 0.0012,
+      "std": 0.00346,
+      "coef": -0.0453
+    },
+    "away_qb_starts": {
+      "mean_delta_log_loss": 0.00117,
+      "std": 0.00563,
+      "coef": -0.0559
     },
     "away_inj_impact": {
       "mean_delta_log_loss": 0.00031,
-      "std": 0.00082,
+      "std": 0.00063,
       "coef": 0.0017
     },
-    "away_passing_epa": {
-      "mean_delta_log_loss": 0.00023,
-      "std": 0.00187,
-      "coef": -0.0265
+    "home_passing_epa": {
+      "mean_delta_log_loss": -8e-05,
+      "std": 0.00157,
+      "coef": 0.018
     },
     "home_win_pct": {
-      "mean_delta_log_loss": -0.0001,
+      "mean_delta_log_loss": -8e-05,
       "std": 6e-05,
-      "coef": -0.0066
+      "coef": -0.0076
     },
     "away_win_pct": {
-      "mean_delta_log_loss": -0.00034,
-      "std": 0.00024,
-      "coef": -0.0291
+      "mean_delta_log_loss": -0.00033,
+      "std": 0.00031,
+      "coef": -0.0313
+    },
+    "away_passing_epa": {
+      "mean_delta_log_loss": -0.00098,
+      "std": 0.0016,
+      "coef": -0.0262
     },
     "away_blend_diff": {
-      "mean_delta_log_loss": -0.00637,
-      "std": 0.00847,
+      "mean_delta_log_loss": -0.00205,
+      "std": 0.00327,
       "coef": -0.0358
     }
   },

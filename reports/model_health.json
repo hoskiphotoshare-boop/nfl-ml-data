@@ -1,48 +1,49 @@
 {
-  "generated_at": "2026-12-08T00:45:14.538752+00:00",
+  "generated_at": "2026-12-08T11:11:09.270401+00:00",
   "match_backtest": {
-    "accuracy": 0.6707224334600761,
-    "log_loss": 0.625569213499355,
-    "brier": 0.21792200254851035,
-    "auc": 0.7054154995331465
+    "accuracy": 0.6701807228915663,
+    "log_loss": 0.6265618558565643,
+    "brier": 0.218377555300675,
+    "auc": 0.7032436890090256
   },
   "calibration": {
     "enabled": false,
-    "a": 0.92463,
-    "b": -0.059266,
-    "raw_log_loss": 0.625569,
-    "calibrated_log_loss": 0.624631,
-    "n": 1315
+    "a": 0.905324,
+    "b": -0.039896,
+    "raw_log_loss": 0.626562,
+    "calibrated_log_loss": 0.625655,
+    "n": 1328
   },
   "market": {
-    "games": 16,
-    "outliers": 4,
+    "games": 15,
+    "outliers": 5,
     "outlier_games": [
       "2026_14_MIN_NE",
       "2026_14_CHI_MIA",
       "2026_14_DEN_NYJ",
-      "2026_14_BUF_GB"
+      "2026_14_BUF_GB",
+      "2026_14_PIT_JAX"
     ],
-    "mean_abs_edge": 0.0819,
-    "max_abs_edge": 0.2355,
+    "mean_abs_edge": 0.0806,
+    "max_abs_edge": 0.2345,
     "blend_conflicts": 0
   },
   "futures": {
-    "mean_abs_edge": 0.0071,
-    "max_abs_edge": 0.0279,
+    "mean_abs_edge": 0.0074,
+    "max_abs_edge": 0.034,
     "teams_matched": 30
   },
   "calls": {
-    "graded": 27,
-    "open": 16,
+    "graded": 28,
+    "open": 15,
     "void": 1,
-    "wins": 14,
+    "wins": 15,
     "losses": 13,
     "pushes": 0,
-    "win_rate": 0.5185,
-    "roi": 0.113,
-    "profit": 3.05,
-    "mean_edge_delta": -0.048,
+    "win_rate": 0.5357,
+    "roi": 0.1421,
+    "profit": 3.98,
+    "mean_edge_delta": -0.0489,
     "by_market": {
       "spread": {
         "n": 6,
@@ -54,13 +55,13 @@
         "win_rate": 0.3333
       },
       "total": {
-        "n": 11,
-        "wins": 8,
+        "n": 12,
+        "wins": 9,
         "losses": 3,
         "pushes": 0,
-        "profit": 4.17,
-        "roi": 0.3791,
-        "win_rate": 0.7273
+        "profit": 5.1,
+        "roi": 0.425,
+        "win_rate": 0.75
       },
       "ml": {
         "n": 10,
@@ -74,13 +75,13 @@
     },
     "by_edge": {
       "10%+": {
-        "n": 21,
-        "wins": 11,
+        "n": 22,
+        "wins": 12,
         "losses": 10,
         "pushes": 0,
-        "profit": 2.75,
-        "roi": 0.131,
-        "win_rate": 0.5238
+        "profit": 3.68,
+        "roi": 0.1673,
+        "win_rate": 0.5455
       },
       "5\u201310%": {
         "n": 6,
@@ -94,8 +95,8 @@
     }
   },
   "score_models": {
-    "margin": 13.391,
-    "total": 14.013
+    "margin": 13.402,
+    "total": 14.053
   },
   "playoff_backtest": {
     "playoff": {
@@ -116,29 +117,29 @@
   },
   "player_intervals": {
     "QB": {
-      "coverage_80": 0.762,
-      "coverage_80_adj": 0.847,
-      "mae": 6.147
+      "coverage_80": 0.755,
+      "coverage_80_adj": 0.84,
+      "mae": 6.195
     },
     "RB": {
-      "coverage_80": 0.813,
-      "coverage_80_adj": 0.832,
-      "mae": 4.177
+      "coverage_80": 0.816,
+      "coverage_80_adj": 0.838,
+      "mae": 4.109
     },
     "WR": {
-      "coverage_80": 0.807,
-      "coverage_80_adj": 0.826,
-      "mae": 3.818
+      "coverage_80": 0.805,
+      "coverage_80_adj": 0.825,
+      "mae": 3.848
     },
     "TE": {
-      "coverage_80": 0.879,
-      "coverage_80_adj": 0.879,
-      "mae": 3.25
+      "coverage_80": 0.885,
+      "coverage_80_adj": 0.885,
+      "mae": 3.194
     },
     "K": {
-      "coverage_80": 0.768,
-      "coverage_80_adj": 0.854,
-      "mae": 2.969
+      "coverage_80": 0.773,
+      "coverage_80_adj": 0.856,
+      "mae": 2.968
     }
   },
   "players": {
@@ -152,7 +153,7 @@
     "pooled_mae_momentum": 3.933,
     "te_2026_base": 3.251,
     "te_2026_momentum": 3.218,
-    "players_with_delta": 213,
+    "players_with_delta": 214,
     "players": 250
   },
   "momentum_monitor": {
@@ -172,29 +173,29 @@
   "player_weather": {
     "enabled": true,
     "gate_passed": true,
-    "rows": 15710,
+    "rows": 16030,
     "applied": 9147,
-    "pooled_delta_mae": -0.0285,
+    "pooled_delta_mae": -0.0284,
     "by_position": {
-      "QB": -0.044,
-      "RB": -0.0175,
-      "WR": -0.0343,
-      "TE": -0.0235
+      "QB": -0.0477,
+      "RB": -0.0172,
+      "WR": -0.0335,
+      "TE": -0.0231
     }
   },
   "weather_total_gate": {
-    "gate_passed": true,
-    "pooled_gain": 0.078,
+    "gate_passed": false,
+    "pooled_gain": -0.01,
     "season_deltas": {
       "2024": -0.062,
-      "2025": -0.146,
-      "2026": 0.003
+      "2025": 0.081,
+      "2026": 0.012
     }
   },
   "weather": {
-    "games_with_forecast": 26,
+    "games_with_forecast": 25,
     "games_missing": 40,
-    "games": 80
+    "games": 79
   },
   "injuries": {
     "seasons": [
@@ -209,15 +210,15 @@
     "rows": 27746
   },
   "odds": {
-    "fetched_at": "2026-12-08T00:44:30.888765+00:00",
-    "events": 16,
+    "fetched_at": "2026-12-08T11:05:09.744320+00:00",
+    "events": 15,
     "credits": 3,
-    "requests_used": 79,
-    "requests_remaining": 421,
+    "requests_used": 83,
+    "requests_remaining": 417,
     "month": "2026-12",
     "monthly_budget": 400,
     "next_reset": "2027-01-01T00:00:00+00:00",
-    "phase": "closing"
+    "phase": "T-72h"
   },
   "futures_api": {
     "fetched_at": "2026-12-08T00:44:31.053830+00:00",
@@ -227,13 +228,13 @@
     "requests_remaining": 420
   },
   "line_movement": {
-    "snapshots": 39,
+    "snapshots": 40,
     "games": 47,
     "summary": {
       "games_with_movement": 47,
       "mean_abs_spread_move": 1.282,
       "max_abs_spread_move": 5.0,
-      "mean_abs_total_move": 1.745,
+      "mean_abs_total_move": 1.739,
       "max_abs_total_move": 8.0,
       "closing_snapshots": 15
     }
@@ -292,17 +293,17 @@
     "columns": {
       "pass_play_participation": {
         "non_null": 0,
-        "rows": 4744,
+        "rows": 4767,
         "coverage": 0.0
       },
       "route_participation": {
         "non_null": 0,
-        "rows": 4744,
+        "rows": 4767,
         "coverage": 0.0
       },
       "routes": {
         "non_null": 0,
-        "rows": 4744,
+        "rows": 4767,
         "coverage": 0.0
       }
     },
