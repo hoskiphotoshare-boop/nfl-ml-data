@@ -1,0 +1,150 @@
+{
+  "generated_at": "2026-12-09T16:50:00.359492+00:00",
+  "model": "logistic C=0.03",
+  "features": 53,
+  "gate": {
+    "min_improvement": 0.003,
+    "max_season_regression": 0.005,
+    "passed": false
+  },
+  "seasons": [
+    {
+      "season": 2024,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "baseline": {
+        "n": 285,
+        "log_loss": 0.58676,
+        "brier": 0.20107,
+        "accuracy": 0.7053
+      },
+      "refit_through_current_season": {
+        "n": 285,
+        "log_loss": 0.58632,
+        "brier": 0.20104,
+        "accuracy": 0.6912
+      },
+      "delta_log_loss": -0.00044,
+      "delta_brier": -3e-05,
+      "delta_accuracy": -0.0141
+    },
+    {
+      "season": 2025,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15,
+        16,
+        17,
+        18,
+        19,
+        20,
+        21,
+        22
+      ],
+      "baseline": {
+        "n": 284,
+        "log_loss": 0.62092,
+        "brier": 0.21584,
+        "accuracy": 0.6866
+      },
+      "refit_through_current_season": {
+        "n": 284,
+        "log_loss": 0.62321,
+        "brier": 0.21681,
+        "accuracy": 0.6761
+      },
+      "delta_log_loss": 0.00229,
+      "delta_brier": 0.00097,
+      "delta_accuracy": -0.0105
+    },
+    {
+      "season": 2026,
+      "weeks": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13
+      ],
+      "baseline": {
+        "n": 192,
+        "log_loss": 0.62731,
+        "brier": 0.219,
+        "accuracy": 0.651
+      },
+      "refit_through_current_season": {
+        "n": 192,
+        "log_loss": 0.62864,
+        "brier": 0.21963,
+        "accuracy": 0.6458
+      },
+      "delta_log_loss": 0.00133,
+      "delta_brier": 0.00063,
+      "delta_accuracy": -0.0052
+    }
+  ],
+  "pooled": {
+    "baseline": {
+      "n": 761,
+      "log_loss": 0.60974,
+      "brier": 0.21111,
+      "accuracy": 0.6846
+    },
+    "refit_through_current_season": {
+      "n": 761,
+      "log_loss": 0.61077,
+      "brier": 0.21161,
+      "accuracy": 0.6741
+    },
+    "delta_log_loss": 0.00103,
+    "delta_brier": 0.0005,
+    "delta_log_loss_ci95": [
+      -0.00119,
+      0.00318
+    ]
+  },
+  "note": "Prequential: each week is predicted from games played before it. A pass means the live bundle should be refit on all available seasons, while holdout metrics stay from the time split."
+}

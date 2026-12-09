@@ -1,0 +1,302 @@
+{
+  "generated_at": "2026-12-09T17:02:40.752697+00:00",
+  "source": "Action Network public-betting scoreboard (consensus, book 15)",
+  "note": "Closing splits only. Historical data cannot show when a gap first appeared, so a pass here is a necessary condition, not proof a live capture will work.",
+  "seasons": {
+    "2024": 272,
+    "2025": 271,
+    "2026": 190
+  },
+  "holdout": {
+    "season": 2026,
+    "through_week": 13,
+    "games": 190
+  },
+  "ml_model": {
+    "train_n": 543,
+    "test_n": 190,
+    "baseline": {
+      "log_loss": 0.6148,
+      "brier": 0.21292
+    },
+    "with_gap": {
+      "log_loss": 0.60986,
+      "brier": 0.21043
+    },
+    "delta_log_loss": -0.00493,
+    "delta_brier": -0.00249,
+    "delta_log_loss_ci95": [
+      -0.01326,
+      0.00376
+    ],
+    "coef_standardized": {
+      "market_logit": 0.995,
+      "gap_pp": 0.0664
+    }
+  },
+  "secondary_pooled_oos": {
+    "seasons": [
+      {
+        "season": 2025,
+        "n": 271,
+        "baseline_log_loss": 0.60832,
+        "gap_log_loss": 0.62392,
+        "delta_log_loss": 0.0156
+      },
+      {
+        "season": 2026,
+        "n": 190,
+        "baseline_log_loss": 0.6148,
+        "gap_log_loss": 0.60986,
+        "delta_log_loss": -0.00493
+      }
+    ],
+    "n": 461,
+    "baseline_log_loss": 0.61099,
+    "gap_log_loss": 0.61813,
+    "delta_log_loss": 0.00713,
+    "ci80": [
+      0.00031,
+      0.01416
+    ],
+    "ci90": [
+      -0.00162,
+      0.01623
+    ],
+    "ci95": [
+      -0.00335,
+      0.0182
+    ],
+    "bucket_10pp": {
+      "n": 155,
+      "wins": 55,
+      "losses": 100,
+      "pushes": 0,
+      "win_rate": 0.3548,
+      "profit": -19.843,
+      "roi": -0.128,
+      "roi_ci95": [
+        -0.3277,
+        0.0717
+      ]
+    },
+    "note": "Secondary robustness check, not the pre-registered gate. Two seasons is a power check: a sign that flips here means the 2026 result was noise."
+  },
+  "buckets": {
+    "ml": {
+      "5": {
+        "n": 97,
+        "wins": 42,
+        "losses": 55,
+        "pushes": 0,
+        "win_rate": 0.433,
+        "profit": -0.955,
+        "roi": -0.0099,
+        "roi_ci95": [
+          -0.2579,
+          0.2382
+        ]
+      },
+      "10": {
+        "n": 49,
+        "wins": 23,
+        "losses": 26,
+        "pushes": 0,
+        "win_rate": 0.4694,
+        "profit": 6.298,
+        "roi": 0.1285,
+        "roi_ci95": [
+          -0.2411,
+          0.4982
+        ]
+      },
+      "15": {
+        "n": 37,
+        "wins": 19,
+        "losses": 18,
+        "pushes": 0,
+        "win_rate": 0.5135,
+        "profit": 10.904,
+        "roi": 0.2947,
+        "roi_ci95": [
+          -0.1539,
+          0.7434
+        ]
+      },
+      "20": {
+        "n": 28,
+        "wins": 15,
+        "losses": 13,
+        "pushes": 0,
+        "win_rate": 0.5357,
+        "profit": 11.284,
+        "roi": 0.403,
+        "roi_ci95": [
+          -0.1391,
+          0.9452
+        ]
+      }
+    },
+    "spread": {
+      "5": {
+        "n": 105,
+        "wins": 45,
+        "losses": 57,
+        "pushes": 3,
+        "win_rate": 0.4412,
+        "profit": -15.392,
+        "roi": -0.1466,
+        "roi_ci95": [
+          -0.3277,
+          0.0345
+        ]
+      },
+      "10": {
+        "n": 55,
+        "wins": 21,
+        "losses": 32,
+        "pushes": 2,
+        "win_rate": 0.3962,
+        "profit": -12.541,
+        "roi": -0.228,
+        "roi_ci95": [
+          -0.4751,
+          0.0191
+        ]
+      },
+      "15": {
+        "n": 27,
+        "wins": 12,
+        "losses": 14,
+        "pushes": 1,
+        "win_rate": 0.4615,
+        "profit": -2.915,
+        "roi": -0.108,
+        "roi_ci95": [
+          -0.4699,
+          0.254
+        ]
+      },
+      "20": {
+        "n": 16,
+        "wins": 9,
+        "losses": 6,
+        "pushes": 1,
+        "win_rate": 0.6,
+        "profit": 2.325,
+        "roi": 0.1453,
+        "roi_ci95": [
+          -0.3173,
+          0.6079
+        ]
+      }
+    },
+    "total": {
+      "5": {
+        "n": 112,
+        "wins": 63,
+        "losses": 49,
+        "pushes": 0,
+        "win_rate": 0.5625,
+        "profit": 8.545,
+        "roi": 0.0763,
+        "roi_ci95": [
+          -0.1003,
+          0.2529
+        ]
+      },
+      "10": {
+        "n": 59,
+        "wins": 34,
+        "losses": 25,
+        "pushes": 0,
+        "win_rate": 0.5763,
+        "profit": 5.97,
+        "roi": 0.1012,
+        "roi_ci95": [
+          -0.1419,
+          0.3442
+        ]
+      },
+      "15": {
+        "n": 29,
+        "wins": 16,
+        "losses": 13,
+        "pushes": 0,
+        "win_rate": 0.5517,
+        "profit": 1.579,
+        "roi": 0.0544,
+        "roi_ci95": [
+          -0.2977,
+          0.4066
+        ]
+      },
+      "20": {
+        "n": 18,
+        "wins": 12,
+        "losses": 6,
+        "pushes": 0,
+        "win_rate": 0.6667,
+        "profit": 4.917,
+        "roi": 0.2732,
+        "roi_ci95": [
+          -0.1549,
+          0.7013
+        ]
+      }
+    }
+  },
+  "fade_public": {
+    "ml": {
+      "n": 170,
+      "wins": 55,
+      "losses": 115,
+      "pushes": 0,
+      "win_rate": 0.3235,
+      "profit": -7.293,
+      "roi": -0.0429,
+      "roi_ci95": [
+        -0.269,
+        0.1833
+      ]
+    },
+    "spread": {
+      "n": 83,
+      "wins": 39,
+      "losses": 41,
+      "pushes": 3,
+      "win_rate": 0.4875,
+      "profit": -5.161,
+      "roi": -0.0622,
+      "roi_ci95": [
+        -0.2661,
+        0.1417
+      ]
+    },
+    "total": {
+      "n": 123,
+      "wins": 62,
+      "losses": 61,
+      "pushes": 0,
+      "win_rate": 0.5041,
+      "profit": -4.089,
+      "roi": -0.0332,
+      "roi_ci95": [
+        -0.2034,
+        0.1369
+      ]
+    }
+  },
+  "verdict": {
+    "pass": false,
+    "feature_pass": false,
+    "bucket_pass": false,
+    "criteria": "holdout ML log loss improves by >=0.003 with CI excluding 0, or 10pp ML gap bucket has n>=100 and ROI CI excluding 0"
+  },
+  "caveats": [
+    "Unofficial endpoint; robots.txt on the API host disallows crawlers.",
+    "Consensus splits, not per-book; the site does not document the mix.",
+    "A money-tickets gap is not a guarantee of sharp action (whales exist).",
+    "Closing splits are the only history; live gaps may be smaller or larger."
+  ]
+}

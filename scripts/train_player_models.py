@@ -778,6 +778,17 @@ def _adaptive_conformity_offset(
     return float(np.quantile(scores, pct))
 
 
+def interval_offset(pooled_offset: float) -> float:
+    """Signed CQR offset, floored so one bad fold cannot collapse a range.
+
+    The offset is estimated walk-forward from prior seasons only, so it is out
+    of fold for the season being calibrated. It may be negative: positions
+    whose raw 80% range already over-covers (TE, occasionally WR) need a
+    narrower interval, not another widening.
+    """
+    return max(float(pooled_offset), -2.0)
+
+
 def train_group(df: pl.DataFrame, group: str, positions: list[str]):
     data = df.filter(
         pl.col("position").is_in(positions)
@@ -836,17 +847,17 @@ def train_group(df: pl.DataFrame, group: str, positions: list[str]):
         else:
             q90_pred = forecast
     coverage = float(np.mean((y_test >= q10_pred) & (y_test <= q90_pred)))
-    # Conformal-style interval calibration: widen each group's interval by the
-    # 80th percentile of its out-of-fold conformity scores so the nominal 80%
-    # interval stops under-covering (worst for K and TE).
+    # Conformal-style interval calibration. The offset is pooled from prior
+    # seasons' out-of-fold conformity at the nominal 80% level and applied
+    # signed: widening stops under-coverage (QB/K) while shrinking trims
+    # over-wide ranges (WR/RB). The old max() with the in-sample current-season
+    # quantile forced the offset positive and over-widened QB/K to 84-86%.
     conformity = np.maximum(q10_pred - y_test, y_test - q90_pred)
     if audit_fixes_enabled():
-        # Pooled walk-forward offset: prior seasons' out-of-fold conformity plus
-        # the current test season, at the 82nd percentile. A single test-season
-        # constant under-covered QB/K (see reports/model_audit.md).
         prior_seasons = [s for s in seasons if s < test_season][-2:]
-        pooled_offset = _adaptive_conformity_offset(data, cols, prior_seasons, 0.82)
-        offset = max(pooled_offset, float(np.quantile(conformity, 0.80)))
+        offset = interval_offset(
+            _adaptive_conformity_offset(data, cols, prior_seasons, 0.80)
+        )
     else:
         offset = float(np.quantile(conformity, 0.8))
     adjusted_coverage = float(
