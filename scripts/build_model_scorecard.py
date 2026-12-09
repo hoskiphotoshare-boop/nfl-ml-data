@@ -231,7 +231,7 @@ def main() -> None:
 
     if per_position:
         coverage = [
-            f"{g} {num(per_position[g].get('coverage_80')) * 100:.0f}→{num(per_position[g].get('coverage_80_adj')) * 100:.0f}%"
+            f"{g} {num(per_position[g].get('coverage_80')) * 100:.1f}→{num(per_position[g].get('coverage_80_adj')) * 100:.1f}%"
             for g in ("QB", "RB", "WR", "TE", "K")
             if g in per_position
         ]

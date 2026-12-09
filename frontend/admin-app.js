@@ -449,7 +449,7 @@
             const raw = value.coverage_80;
             const adj = value.coverage_80_adj ?? raw;
             const pct = (number) =>
-              number == null ? "—" : `${(number * 100).toFixed(0)}%`;
+              number == null ? "—" : `${(number * 100).toFixed(1)}%`;
             return `${key} ${pct(raw)}→${pct(adj)}`;
           })
           .join(" · ");
