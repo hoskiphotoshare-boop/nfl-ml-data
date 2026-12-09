@@ -444,13 +444,20 @@
           `${futures.teams_matched ?? 0} teams`,
         ]));
         const intervals = h.player_intervals || {};
+        const intervalLine = Object.entries(intervals)
+          .map(([key, value]) => {
+            const raw = value.coverage_80;
+            const adj = value.coverage_80_adj ?? raw;
+            const pct = (number) =>
+              number == null ? "—" : `${(number * 100).toFixed(0)}%`;
+            return `${key} ${pct(raw)}→${pct(adj)}`;
+          })
+          .join(" · ");
         elm.appendChild(card("Player ranges", [
-          `80% coverage (adj.) ${Object.entries(intervals).map(([k, v]) => {
-            const cov = v.coverage_80_adj ?? v.coverage_80;
-            return `${k} ${cov != null ? (cov * 100).toFixed(0) + "%" : "—"}`;
-          }).join(" · ") || "—"}`,
+          `80% coverage ${intervalLine || "—"}`,
           `${h.players?.with_ranges ?? 0} of ${h.players?.count ?? 0} projections`,
           `${h.players?.active ?? 0} active-roster players`,
+          "signed pooled 0.80 offsets · TE structural at 88%",
         ]));
         const mom = h.momentum;
         const fmtMom = (value) =>
