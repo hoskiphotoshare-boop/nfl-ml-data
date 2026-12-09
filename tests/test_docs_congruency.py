@@ -123,6 +123,17 @@ def test_frontend_javascript_parses():
         assert result.returncode == 0, f"{path.name} failed node --check:\n{result.stderr}"
 
 
+def test_admin_player_ranges_shows_raw_and_adjusted_coverage():
+    admin = (ROOT / "frontend" / "admin-app.js").read_text(encoding="utf-8")
+    health = (ROOT / "scripts" / "build_health_report.py").read_text(encoding="utf-8")
+    # The card must read both numbers from the health payload and explain the
+    # signed offset, otherwise the admin drifts from reports/player_backtest.json.
+    assert "coverage_80" in admin and "coverage_80_adj" in admin
+    assert "signed pooled 0.80 offsets" in admin
+    assert 'metrics.get("coverage_80")' in health
+    assert 'metrics.get("coverage_80_adj")' in health
+
+
 def test_generated_reports_committed_are_valid_json():
     for path in (ROOT / "reports").glob("*.json"):
         try:
