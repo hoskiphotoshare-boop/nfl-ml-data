@@ -198,7 +198,13 @@ def main() -> None:
             ),
         },
         "momentum": momentum,
-        "momentum_monitor": load("reports/momentum_live_monitor.json", {}).get("all", {}),
+        "momentum_monitor": {
+            **load("reports/momentum_live_monitor.json", {}).get("all", {}),
+            "tracked": load("reports/momentum_live_monitor.json", {}).get(
+                "ledger_entries"
+            ),
+            "added": load("reports/momentum_live_monitor.json", {}).get("added"),
+        },
         "player_weather": {
             "enabled": any(
                 (player.get("weather_adjustment") or {}).get("applied")

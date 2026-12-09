@@ -214,6 +214,13 @@ def build(
         else:
             entry["first_captured_at"] = captured_at
         entries[key] = apply_score(entry, scores)
+    # A game drops off the upcoming board as soon as it kicks off, so the
+    # comparison loop above never sees it again. Re-score every stored entry
+    # once results exist, otherwise finished games stay ungraded forever.
+    for key, prior_entry in list(entries.items()):
+        if not isinstance(prior_entry, dict) or prior_entry.get("graded"):
+            continue
+        entries[key] = apply_score(prior_entry, scores)
     existing["updated_at"] = captured_at
     return existing
 

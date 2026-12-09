@@ -221,6 +221,11 @@ def main() -> None:
             )
             entry["actual"] = lookup.get(key)
 
+    # Persist the ledger itself. Without this the monitor started from an empty
+    # ledger on every run, so past projections were never kept and nothing could
+    # ever be graded.
+    write_json(LEDGER, ledger)
+
     report = {
         "generated_at": now,
         "added": added,

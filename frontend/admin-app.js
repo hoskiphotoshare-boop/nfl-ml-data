@@ -472,13 +472,15 @@
         ]));
         const momMon = h.momentum_monitor || {};
         elm.appendChild(card("Momentum live monitor", [
-          `${momMon.status ?? "waiting"} · ${momMon.graded ?? 0} graded player-weeks`,
+          `${momMon.status ?? "waiting"} · ${momMon.graded ?? 0} graded of ${momMon.tracked ?? 0} tracked player-weeks`,
           `pooled MAE ${fmtMom(momMon.pooled?.mae_base)} → ${fmtMom(momMon.pooled?.mae_momentum)}`,
-          `${(momMon.flags || []).length} drift flag(s)${
-            (momMon.flags || []).length
-              ? ` · ${(momMon.flags || []).map((f) => f.position).join(", ")}`
-              : ""
-          }`,
+          momMon.graded
+            ? `${(momMon.flags || []).length} drift flag(s)${
+                (momMon.flags || []).length
+                  ? ` · ${(momMon.flags || []).map((f) => f.position).join(", ")}`
+                  : ""
+              }`
+            : "first grading after the tracked week's games and stats land",
         ]));
         elm.appendChild(card("Weather", [
           `${h.weather?.games_with_forecast ?? 0} of ${h.weather?.games ?? 0} games`,

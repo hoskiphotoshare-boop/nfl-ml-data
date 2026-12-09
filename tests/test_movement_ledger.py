@@ -72,6 +72,26 @@ def test_build_keeps_first_capture_and_grades_once():
     assert existing["entries"]["2026_13_BUF_KC"]["actual_home_win"] == 1
 
 
+def test_finished_game_grades_after_leaving_upcoming_board():
+    """A played game leaves market_comparison.json; its score must still land."""
+    existing = {"entries": {}}
+    build(existing, [_comparison()], {}, "2026-12-05T12:00:00+00:00")
+    assert existing["entries"]["2026_13_BUF_KC"]["graded"] is False
+
+    build(
+        existing,
+        [],  # game has kicked off and is no longer on the upcoming board
+        {"2026_13_BUF_KC": {"home_score": 24, "away_score": 20}},
+        "2026-12-07T00:00:00+00:00",
+    )
+    entry = existing["entries"]["2026_13_BUF_KC"]
+    assert entry["graded"] is True
+    assert entry["actual_total"] == 44
+    assert entry["actual_margin"] == 4
+    # Grading must not overwrite the pre-kickoff capture.
+    assert entry["captured_at"] == "2026-12-05T12:00:00+00:00"
+
+
 def test_summary_and_evaluation_metrics():
     existing = {"entries": {}}
     build(
