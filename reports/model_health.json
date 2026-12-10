@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-09T22:35:23.678125+00:00",
+  "generated_at": "2026-12-10T08:11:51.944958+00:00",
   "match_backtest": {
     "accuracy": 0.6701807228915663,
     "log_loss": 0.6265602096873908,
@@ -16,22 +16,24 @@
   },
   "market": {
     "games": 31,
-    "outliers": 6,
+    "outliers": 8,
     "outlier_games": [
+      "2026_14_MIN_NE",
       "2026_14_DEN_NYJ",
-      "2026_14_BUF_GB",
+      "2026_14_KC_CIN",
+      "2026_14_NYG_SEA",
+      "2026_14_PIT_JAX",
       "2026_15_SF_LAC",
-      "2026_15_SEA_PHI",
       "2026_15_CHI_BUF",
       "2026_15_IND_TEN"
     ],
-    "mean_abs_edge": 0.0822,
+    "mean_abs_edge": 0.0899,
     "max_abs_edge": 0.2497,
     "blend_conflicts": 1
   },
   "futures": {
-    "mean_abs_edge": 0.0072,
-    "max_abs_edge": 0.0369,
+    "mean_abs_edge": 0.0068,
+    "max_abs_edge": 0.032,
     "teams_matched": 29
   },
   "calls": {
@@ -154,7 +156,7 @@
     "pooled_mae_momentum": 3.933,
     "te_2026_base": 3.251,
     "te_2026_momentum": 3.218,
-    "players_with_delta": 215,
+    "players_with_delta": 214,
     "players": 250
   },
   "momentum_monitor": {
@@ -170,8 +172,8 @@
       "drift_mae": 0.15,
       "drift_bias": 0.5
     },
-    "tracked": 267,
-    "added": 0
+    "tracked": 273,
+    "added": 6
   },
   "player_weather": {
     "enabled": true,
@@ -196,8 +198,8 @@
     }
   },
   "weather": {
-    "games_with_forecast": 25,
-    "games_missing": 40,
+    "games_with_forecast": 28,
+    "games_missing": 37,
     "games": 79
   },
   "injuries": {
@@ -210,7 +212,7 @@
     ],
     "latest_season": 2026,
     "latest_week": 14,
-    "rows": 27766
+    "rows": 27967
   },
   "odds": {
     "fetched_at": "2026-12-09T22:34:28.686923+00:00",
@@ -283,7 +285,103 @@
     },
     "status": "monitor_only",
     "min_graded": 100,
-    "note": "Promotion requires a pre-registered improvement in log loss/Brier with a confidence interval, not a point estimate on a small sample."
+    "gate": {
+      "min_graded": 100,
+      "graded": 13,
+      "ready": false,
+      "level": 80,
+      "draws": 2000,
+      "seed": 20260601,
+      "total_mae_tolerance": 0.25,
+      "primary": {
+        "n": 13,
+        "log_loss": {
+          "delta": 0.0234,
+          "n": 13,
+          "ci80": [
+            0.01072,
+            0.03657
+          ],
+          "ci95": [
+            0.00512,
+            0.04434
+          ]
+        },
+        "brier": {
+          "delta": 0.00891,
+          "n": 13,
+          "ci80": [
+            0.00419,
+            0.0139
+          ],
+          "ci95": [
+            0.00212,
+            0.01654
+          ]
+        },
+        "total_mae": {
+          "delta": 0.08462,
+          "n": 13,
+          "ci80": [
+            -0.16923,
+            0.33077
+          ],
+          "ci95": [
+            -0.29231,
+            0.48462
+          ]
+        }
+      },
+      "diagnostics": {
+        "applied_only": {
+          "n": 9,
+          "log_loss": {
+            "delta": 0.0338,
+            "n": 9,
+            "ci80": [
+              0.01613,
+              0.05199
+            ],
+            "ci95": [
+              0.00848,
+              0.06197
+            ]
+          },
+          "brier": {
+            "delta": 0.01287,
+            "n": 9,
+            "ci80": [
+              0.00637,
+              0.01925
+            ],
+            "ci95": [
+              0.00351,
+              0.02336
+            ]
+          },
+          "total_mae": {
+            "delta": 0.12222,
+            "n": 9,
+            "ci80": [
+              -0.24444,
+              0.48889
+            ],
+            "ci95": [
+              -0.41111,
+              0.7
+            ]
+          }
+        }
+      },
+      "criteria": {
+        "sample_floor": false,
+        "log_loss_ci_excludes_zero": true,
+        "brier_ci_excludes_zero": true,
+        "totals_not_materially_worse": true
+      },
+      "verdict": "insufficient_sample"
+    },
+    "note": "Pre-registered gate: at 100 graded games the blend must improve both moneyline log loss and Brier with an 80% paired bootstrap CI excluding zero, and totals MAE may not regress by more than 0.25 points. Games the blend did not change stay in the sample as zero deltas."
   },
   "movement_ledger": {
     "games": 44,
