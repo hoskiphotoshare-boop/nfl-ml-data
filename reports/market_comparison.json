@@ -10,10 +10,10 @@
     "blend_conflicts": 1,
     "movement_flags": 9,
     "weather_flags": 3,
-    "edge_suppressed_total_disagreement": 4,
+    "edge_suppressed_total_disagreement": 3,
     "edge_suppressed_severe_weather": 3,
-    "edge_capped": 10,
-    "suppressed_edges": 15,
+    "edge_capped": 11,
+    "suppressed_edges": 16,
     "best_market_counts": {
       "ml": 8,
       "spread": 17,
@@ -24,7 +24,7 @@
     "n": 31,
     "over": 18,
     "under": 13,
-    "mean_edge": 0.1186,
+    "mean_edge": 0.1187,
     "mean_total_minus_market": 0.15
   },
   "odds_fetched_at": "2026-12-09T22:34:28.686923+00:00",
@@ -162,9 +162,9 @@
           "side": "over",
           "team": "Over",
           "line": 39.5,
-          "model_prob": 0.5255,
+          "model_prob": 0.5284,
           "market_prob": 0.5,
-          "edge": 0.0255,
+          "edge": 0.0284,
           "price": 1.95,
           "bookmaker": "fanduel",
           "movement": {
@@ -208,10 +208,10 @@
             "indoor": false
           },
           "weather_risk": false,
-          "actionable_edge": 0.0255,
+          "actionable_edge": 0.0284,
           "edge_capped": false,
           "edge_suppressed": null,
-          "ev": 2.47
+          "ev": 3.04
         }
       },
       "best_market": "ml",
@@ -261,11 +261,11 @@
       "model_spread": 2.4,
       "market_spread": 4.5,
       "spread_edge": 6.9,
-      "model_total": 40.4,
+      "model_total": 40.5,
       "market_total": 39.5,
       "model_home_win_prob_pure": 0.544,
       "model_spread_pure": 1.5,
-      "model_total_pure": 40.4,
+      "model_total_pure": 40.5,
       "market_adjustment": {
         "applied": true,
         "mode": "coherent",
@@ -286,10 +286,10 @@
         "total_move": 0.0,
         "spread_move": -2.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
-      "total_edge": 0.9,
+      "total_edge": 1.0,
       "best_home_ml": {
         "price": 3.1,
         "bookmaker": "bovada"
@@ -574,7 +574,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 1.5,
@@ -864,7 +864,7 @@
         "total_move": 0.5,
         "spread_move": 1.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 0.3,
@@ -912,7 +912,7 @@
       "ev_away_ml": 23.76,
       "best_ev": 23.76,
       "best_ev_side": "away",
-      "best_market_ev": 23.76,
+      "best_market_ev": 24.59,
       "markets": {
         "ml": {
           "side": "away",
@@ -959,10 +959,8 @@
             "reason": "away price drifted 10.1 pp"
           },
           "weather_severity": {
-            "severe": true,
-            "reasons": [
-              "56% precipitation"
-            ],
+            "severe": false,
+            "reasons": [],
             "indoor": false
           },
           "weather_risk": false,
@@ -1016,10 +1014,8 @@
             "reason": "away line moved -1.5"
           },
           "weather_severity": {
-            "severe": true,
-            "reasons": [
-              "56% precipitation"
-            ],
+            "severe": false,
+            "reasons": [],
             "indoor": false
           },
           "weather_risk": false,
@@ -1073,16 +1069,14 @@
             "reason": "total fell 4.5"
           },
           "weather_severity": {
-            "severe": true,
-            "reasons": [
-              "56% precipitation"
-            ],
+            "severe": false,
+            "reasons": [],
             "indoor": false
           },
-          "weather_risk": true,
-          "actionable_edge": 0.0,
-          "edge_suppressed": "severe_weather",
-          "edge_capped": false,
+          "weather_risk": false,
+          "actionable_edge": 0.1,
+          "edge_capped": true,
+          "edge_suppressed": null,
           "ev": 24.59
         }
       },
@@ -1122,7 +1116,7 @@
         "first_home_ml": 1.85
       },
       "movement_against_any": true,
-      "weather_risk": true,
+      "weather_risk": false,
       "suppressed_edges": [
         "ml",
         "spread",
@@ -1162,7 +1156,7 @@
         "total_move": -4.5,
         "spread_move": -1.5,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 5.4,
@@ -1452,7 +1446,7 @@
         "total_move": -0.5,
         "spread_move": 3.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -5.1,
@@ -1742,7 +1736,7 @@
         "total_move": -3.0,
         "spread_move": -0.75,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 1.5,
@@ -2032,7 +2026,7 @@
         "total_move": 0.5,
         "spread_move": -0.5,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 10.8,
@@ -2320,7 +2314,7 @@
         "total_move": -1.0,
         "spread_move": 1.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 1.1,
@@ -2608,7 +2602,7 @@
         "total_move": -0.5,
         "spread_move": 0.5,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 2.3,
@@ -2896,7 +2890,7 @@
         "total_move": 0.5,
         "spread_move": 1.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 2.3,
@@ -2993,7 +2987,7 @@
           "weather_severity": {
             "severe": true,
             "reasons": [
-              "76% precipitation"
+              "65% precipitation"
             ],
             "indoor": false
           },
@@ -3050,7 +3044,7 @@
           "weather_severity": {
             "severe": true,
             "reasons": [
-              "76% precipitation"
+              "65% precipitation"
             ],
             "indoor": false
           },
@@ -3107,7 +3101,7 @@
           "weather_severity": {
             "severe": true,
             "reasons": [
-              "76% precipitation"
+              "65% precipitation"
             ],
             "indoor": false
           },
@@ -3194,7 +3188,7 @@
         "total_move": -2.5,
         "spread_move": 2.5,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 7.5,
@@ -3289,8 +3283,10 @@
             "reason": null
           },
           "weather_severity": {
-            "severe": false,
-            "reasons": [],
+            "severe": true,
+            "reasons": [
+              "64% precipitation"
+            ],
             "indoor": false
           },
           "weather_risk": false,
@@ -3344,8 +3340,10 @@
             "reason": null
           },
           "weather_severity": {
-            "severe": false,
-            "reasons": [],
+            "severe": true,
+            "reasons": [
+              "64% precipitation"
+            ],
             "indoor": false
           },
           "weather_risk": false,
@@ -3399,13 +3397,15 @@
             "reason": null
           },
           "weather_severity": {
-            "severe": false,
-            "reasons": [],
+            "severe": true,
+            "reasons": [
+              "64% precipitation"
+            ],
             "indoor": false
           },
-          "weather_risk": false,
+          "weather_risk": true,
           "actionable_edge": 0.0,
-          "edge_suppressed": "total_disagreement",
+          "edge_suppressed": "severe_weather",
           "edge_capped": false,
           "ev": 36.2
         }
@@ -3446,8 +3446,10 @@
         "first_home_ml": 1.3050000000000002
       },
       "movement_against_any": false,
-      "weather_risk": false,
-      "suppressed_edges": [],
+      "weather_risk": true,
+      "suppressed_edges": [
+        "total"
+      ],
       "outlier": true,
       "outlier_edge": 0.2057,
       "outlier_market": "total",
@@ -3482,7 +3484,7 @@
         "total_move": -0.5,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 7.1,
@@ -3773,7 +3775,7 @@
         "total_move": -0.5,
         "spread_move": -2.5,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 4.8,
@@ -4063,7 +4065,7 @@
         "total_move": 4.0,
         "spread_move": -0.5,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -5.5,
@@ -4353,7 +4355,7 @@
         "total_move": -3.5,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 6.9,
@@ -4641,7 +4643,7 @@
         "total_move": 0.5,
         "spread_move": -0.25,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -9.3,
@@ -4929,7 +4931,7 @@
         "total_move": 0.25,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -6.55,
@@ -5223,7 +5225,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -5.8,
@@ -5511,7 +5513,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -4.9,
@@ -5799,7 +5801,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -0.2,
@@ -6087,7 +6089,7 @@
         "total_move": -0.5,
         "spread_move": -0.25,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -3.3,
@@ -6375,7 +6377,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 1.4,
@@ -6671,7 +6673,7 @@
         "total_move": -0.5,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 6.0,
@@ -6959,7 +6961,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -0.8,
@@ -7247,7 +7249,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -11.5,
@@ -7535,7 +7537,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 0.3,
@@ -7823,7 +7825,7 @@
         "total_move": 0.0,
         "spread_move": 0.25,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -2.8,
@@ -8111,7 +8113,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": -4.6,
@@ -8399,7 +8401,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 3.1,
@@ -8687,7 +8689,7 @@
         "total_move": 0.0,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 0.6,
@@ -8975,7 +8977,7 @@
         "total_move": -0.5,
         "spread_move": 0.0,
         "source_timestamp": "2026-12-09T22:34:28.686923+00:00",
-        "odds_age_hours": 9.61,
+        "odds_age_hours": 12.49,
         "movement_source": "market/history"
       },
       "total_edge": 1.2,
