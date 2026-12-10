@@ -39,5 +39,101 @@
   },
   "status": "monitor_only",
   "min_graded": 100,
-  "note": "Promotion requires a pre-registered improvement in log loss/Brier with a confidence interval, not a point estimate on a small sample."
+  "gate": {
+    "min_graded": 100,
+    "graded": 13,
+    "ready": false,
+    "level": 80,
+    "draws": 2000,
+    "seed": 20260601,
+    "total_mae_tolerance": 0.25,
+    "primary": {
+      "n": 13,
+      "log_loss": {
+        "delta": 0.0234,
+        "n": 13,
+        "ci80": [
+          0.01072,
+          0.03657
+        ],
+        "ci95": [
+          0.00512,
+          0.04434
+        ]
+      },
+      "brier": {
+        "delta": 0.00891,
+        "n": 13,
+        "ci80": [
+          0.00419,
+          0.0139
+        ],
+        "ci95": [
+          0.00212,
+          0.01654
+        ]
+      },
+      "total_mae": {
+        "delta": 0.08462,
+        "n": 13,
+        "ci80": [
+          -0.16923,
+          0.33077
+        ],
+        "ci95": [
+          -0.29231,
+          0.48462
+        ]
+      }
+    },
+    "diagnostics": {
+      "applied_only": {
+        "n": 9,
+        "log_loss": {
+          "delta": 0.0338,
+          "n": 9,
+          "ci80": [
+            0.01613,
+            0.05199
+          ],
+          "ci95": [
+            0.00848,
+            0.06197
+          ]
+        },
+        "brier": {
+          "delta": 0.01287,
+          "n": 9,
+          "ci80": [
+            0.00637,
+            0.01925
+          ],
+          "ci95": [
+            0.00351,
+            0.02336
+          ]
+        },
+        "total_mae": {
+          "delta": 0.12222,
+          "n": 9,
+          "ci80": [
+            -0.24444,
+            0.48889
+          ],
+          "ci95": [
+            -0.41111,
+            0.7
+          ]
+        }
+      }
+    },
+    "criteria": {
+      "sample_floor": false,
+      "log_loss_ci_excludes_zero": true,
+      "brier_ci_excludes_zero": true,
+      "totals_not_materially_worse": true
+    },
+    "verdict": "insufficient_sample"
+  },
+  "note": "Pre-registered gate: at 100 graded games the blend must improve both moneyline log loss and Brier with an 80% paired bootstrap CI excluding zero, and totals MAE may not regress by more than 0.25 points. Games the blend did not change stay in the sample as zero deltas."
 }

@@ -551,10 +551,24 @@
           `promotion floor ${h.movement_evaluation?.min_graded ?? 100} graded`,
         ]));
         const movementEval = h.movement_evaluation || {};
+        const gate = movementEval.gate || {};
+        const gateLabel =
+          gate.verdict === "promote" ? "promote"
+          : gate.verdict === "hold" ? "hold"
+          : gate.verdict ? "waiting" : "—";
+        const gateDelta = (block) =>
+          block?.delta == null
+            ? "—"
+            : `${block.delta >= 0 ? "+" : ""}${block.delta.toFixed(3)}`;
+        const gateCi = (block) =>
+          block?.ci80
+            ? `[${block.ci80[0].toFixed(3)}, ${block.ci80[1].toFixed(3)}]`
+            : "—";
         elm.appendChild(card("Movement evaluation", [
-          `${movementEval.status ?? "waiting"} · ${movementEval.graded ?? 0} graded`,
+          `${movementEval.status ?? "waiting"} · ${gate.graded ?? movementEval.graded ?? 0}/${gate.min_graded ?? 100} graded · gate ${gateLabel}`,
           `ML log loss ${movementEval.ml?.log_loss_pure ?? "—"} → ${movementEval.ml?.log_loss_final ?? "—"}`,
-          `total MAE ${movementEval.total?.mae_pure ?? "—"} → ${movementEval.total?.mae_final ?? "—"}`,
+          `Δ log loss ${gateDelta(gate.primary?.log_loss)} CI80 ${gateCi(gate.primary?.log_loss)} · Brier ${gateDelta(gate.primary?.brier)}`,
+          `total MAE ${movementEval.total?.mae_pure ?? "—"} → ${movementEval.total?.mae_final ?? "—"} · veto ${gate.total_mae_tolerance ?? 0.25}`,
           `CLV ${movementEval.clv?.mean_prob ?? "—"} · ${movementEval.clv?.n ?? 0} graded`,
         ]));
         const integrity = h.integrity || {};

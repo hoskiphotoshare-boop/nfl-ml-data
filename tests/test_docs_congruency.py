@@ -75,6 +75,21 @@ def test_public_frontend_does_not_reference_github():
     assert not offenders, f"public frontend references GitHub: {offenders}"
 
 
+def test_admin_surfaces_movement_gate():
+    admin = (ROOT / "frontend" / "admin-app.js").read_text(encoding="utf-8")
+    gate = (ROOT / "scripts" / "evaluate_movement_ledger.py").read_text(encoding="utf-8")
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    # The admin must read the mechanical verdict and its CI, not just the point
+    # estimates, otherwise the card can look promising on a tiny sample.
+    assert "movementEval.gate" in admin
+    assert "ci80" in admin
+    for verdict in ("promote", "hold", "insufficient_sample"):
+        assert verdict in gate
+    for rule in ("MIN_GRADED", "TOTAL_MAE_TOLERANCE", "paired bootstrap"):
+        assert rule in gate, f"gate lost its pre-registered rule: {rule}"
+    assert "insufficient_sample" in readme and "0.25" in readme
+
+
 def test_health_report_and_admin_share_new_cards():
     health = (ROOT / "scripts" / "build_health_report.py").read_text(encoding="utf-8")
     admin = (ROOT / "frontend" / "admin-app.js").read_text(encoding="utf-8")
