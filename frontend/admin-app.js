@@ -494,6 +494,7 @@
           h.weather?.games_missing
             ? `${h.weather.games_missing} missing forecast(s) — flagged`
             : "No missing forecasts",
+          `${h.weather?.games_severe ?? 0} severe · ${h.weather?.games_wet_only ?? 0} wet watch`,
           "Open-Meteo at kickoff · forecast-trained total; live forecast for the card",
         ]));
         const wtg = h.weather_total_gate || {};

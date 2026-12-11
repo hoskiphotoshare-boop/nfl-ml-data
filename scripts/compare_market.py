@@ -496,11 +496,19 @@ def main() -> None:
             )
             if (markets[best_market].get("actionable_edge") or 0) <= 0:
                 best_market = None
+            # A line that moved against the model side is not a clean entry:
+            # the edge is still shown, but it cannot become the game's call.
+            # Stake already taken before the move is untouched (see
+            # update_calls.py), which keeps the graded record honest.
+            if best_market and (markets[best_market].get("movement") or {}).get("against"):
+                best_market = None
         best_edge = markets[best_market]["actionable_edge"] if best_market else None
         market_evs = [
             m["ev"]
             for m in markets.values()
-            if m.get("ev") is not None and (m.get("actionable_edge") or 0) > 0
+            if m.get("ev") is not None
+            and (m.get("actionable_edge") or 0) > 0
+            and not (m.get("movement") or {}).get("against")
         ]
         best_market_ev = max(market_evs) if market_evs else None
 
@@ -548,8 +556,15 @@ def main() -> None:
                     key
                     for key, entry in markets.items()
                     if (entry.get("movement") or {}).get("against")
-                    or entry.get("weather_risk")
+                    or entry.get("weather_severity", {}).get("severe")
+                    and entry.get("side") == "over"
                 ],
+                "moved_not_callable": sorted(
+                    key
+                    for key, entry in markets.items()
+                    if (entry.get("movement") or {}).get("against")
+                    and (entry.get("actionable_edge") or 0) > 0
+                ),
                 "outlier": outlier,
                 "outlier_edge": round(outlier_edge, 4),
                 "outlier_market": outlier_market,
@@ -611,6 +626,9 @@ def main() -> None:
             if m.get("edge_capped")
         ),
         "suppressed_edges": sum(len(c.get("suppressed_edges", [])) for c in comparisons),
+        "moved_not_callable": sum(
+            len(c.get("moved_not_callable", [])) for c in comparisons
+        ),
         "best_market_counts": {
             key: sum(1 for c in comparisons if c.get("best_market") == key)
             for key in ("ml", "spread", "total")

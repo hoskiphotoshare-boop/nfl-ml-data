@@ -108,6 +108,35 @@ def test_weather_policy_is_mirrored_in_frontend():
     assert "scripts/weather_policy.py" in app
     # The frontend cannot import Python; the comment is the contract.
     assert "Keep these thresholds in sync" in app
+    for key in ("wind", "gust", "temp", "precip"):
+        assert f"  {key}: " in app, f"frontend weather mirror is missing {key}"
+    # Precipitation must stay a watch: treating it as severe zeroed a real edge.
+    assert "wetReasons" in app and "severeReasons" in app
+    severe_body = app.split("function severeReasons", 1)[1].split("function wetReasons", 1)[0]
+    assert "precip" not in severe_body, "precipitation must not be a severe reason"
+
+
+def test_severe_weather_alerts_are_clickable_explainers():
+    """Every amber card badge must explain what it changes, per game."""
+    app = (ROOT / "frontend" / "app.js").read_text(encoding="utf-8")
+    for explainer in (
+        "explainSevereWeather",
+        "explainWetWeather",
+        "explainMarketMoved",
+        "explainMarketAdjusted",
+    ):
+        assert f"function {explainer}" in app, f"missing {explainer}"
+    assert "explainBadge(card, 'severe'" in app
+    assert "'moved'," in app and "explainBadge(" in app
+    assert "explainMarketMoved(game, market)" in app
+    assert "explainBadge(card, 'adjusted'" in app
+    # The explainer for each badge must say what it does to the call.
+    for claim in (
+        "cannot become this game",
+        "blocks an Over total",
+        "Any market without a warning badge is still eligible",
+    ):
+        assert claim in app, f"badge explainer lost its call-impact claim: {claim}"
 
 
 def test_admin_health_payload_stays_in_scope():

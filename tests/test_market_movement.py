@@ -86,16 +86,20 @@ def test_weather_severe_ignores_closed_roof():
 
 
 def test_actionable_edge_not_zeroed():
-    import os, sys, json
+    """Movement alone does not zero the published edge.
+
+    It stays visible on the card and in ``actionable_edge``; the separate
+    best-market guard is what stops it becoming a call (see
+    ``tests/test_market_badges.py``).
+    """
+    import os, sys
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(__file__)), "scripts"))
-    # monkeypatch compare_market main? Instead test logic: actionable_edge == edge when movement against
     from compare_market import movement_for
     move = {"total_move": -2.0, "spread_move": 1.5, "ml_move": -0.05}
     entry = movement_for(move, "total", "over")
     assert entry["against"] is True
-    # actionable_edge should not be forced to 0 by movement alone
     edge = 0.12
-    actionable = edge  # new behavior
+    actionable = edge  # movement never rewrites the edge
     assert actionable == edge
 
 

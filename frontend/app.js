@@ -388,6 +388,290 @@ function spreadLine(game) {
 const MARKET_LABEL = { ml: 'Moneyline', spread: 'Spread', total: 'Total' };
 const MARKET_SHORT = { ml: 'ML', spread: 'SPR', total: 'TOT' };
 
+// Mirrors scripts/weather_policy.py (the frontend cannot import Python).
+// Keep these thresholds in sync with the Python THRESHOLDS dict: severe
+// wind/gust/snow/cold block an Over total; a chance of precipitation is only a
+// watch, never a suppression.
+const WEATHER_POLICY = {
+  wind: 20,
+  gust: 30,
+  temp: 20,
+  precip: 50,
+};
+
+function severeReasons(wx) {
+  if (!wx) return [];
+  if (['dome', 'closed', 'indoor'].includes(String(wx.roof || '').toLowerCase())) return [];
+  const reasons = [];
+  if (wx.gust !== null && wx.gust !== undefined && wx.gust >= WEATHER_POLICY.gust) {
+    reasons.push(`gusts ${wx.gust} mph`);
+  }
+  if (wx.wind !== null && wx.wind !== undefined && wx.wind >= WEATHER_POLICY.wind) {
+    reasons.push(`wind ${wx.wind} mph`);
+  }
+  if (wx.snow !== null && wx.snow !== undefined && wx.snow > 0) {
+    reasons.push(`snow ${wx.snow}`);
+  }
+  if (wx.temp !== null && wx.temp !== undefined && wx.temp <= WEATHER_POLICY.temp) {
+    reasons.push(`${wx.temp}°F`);
+  }
+  return reasons;
+}
+
+function wetReasons(wx) {
+  if (!wx) return [];
+  if (['dome', 'closed', 'indoor'].includes(String(wx.roof || '').toLowerCase())) return [];
+  if (wx.precip !== null && wx.precip !== undefined && wx.precip >= WEATHER_POLICY.precip) {
+    return [`${wx.precip}% chance of precipitation`];
+  }
+  return [];
+}
+
+/* ---------------- badge explainer ---------------- */
+
+function toggleBadgePanel(card, id, build) {
+  const existing = card.querySelector(`[data-badge-panel="${id}"]`);
+  if (existing) {
+    existing.remove();
+    card.querySelectorAll(`[data-badge-toggle="${id}"]`).forEach((btn) => {
+      btn.setAttribute('aria-expanded', 'false');
+    });
+    return;
+  }
+  card.querySelectorAll('[data-badge-panel]').forEach((node) => node.remove());
+  card.querySelectorAll('[data-badge-toggle]').forEach((btn) => {
+    btn.setAttribute('aria-expanded', 'false');
+  });
+  const panel = el('div', 'badge-panel');
+  panel.dataset.badgePanel = id;
+  panel.setAttribute('role', 'region');
+  const close = el('button', 'badge-panel-close', '✕');
+  close.type = 'button';
+  close.setAttribute('aria-label', 'Close explanation');
+  close.addEventListener('click', (event) => {
+    event.stopPropagation();
+    toggleBadgePanel(card, id, build);
+  });
+  const heading = el('div', 'badge-panel-head');
+  heading.appendChild(close);
+  panel.appendChild(heading);
+  build(panel);
+  card.querySelectorAll(`[data-badge-toggle="${id}"]`).forEach((btn) => {
+    btn.setAttribute('aria-expanded', 'true');
+  });
+  // Insert right below the badge row so it reads with the card, not the bottom.
+  const anchor = card.querySelector('.game-top');
+  if (anchor && anchor.nextSibling) {
+    card.insertBefore(panel, anchor.nextSibling);
+  } else {
+    card.appendChild(panel);
+  }
+  panel.scrollIntoView({ block: 'nearest' });
+}
+
+function explainBadge(card, id, label, build) {
+  const btn = el('button', `tag amber badge-button`, label);
+  btn.type = 'button';
+  btn.dataset.badgeToggle = id;
+  btn.setAttribute('aria-expanded', 'false');
+  btn.setAttribute('aria-label', `${label} — show explanation`);
+  btn.addEventListener('click', (event) => {
+    event.stopPropagation();
+    toggleBadgePanel(card, id, build);
+  });
+  return btn;
+}
+
+function panelSection(panel, title, lines) {
+  const body = lines.filter((line) => line);
+  if (!body.length) return;
+  const block = el('div', 'badge-panel-section');
+  block.appendChild(el('div', 'k', title));
+  body.forEach((line) => block.appendChild(el('p', 'badge-panel-line', line)));
+  panel.appendChild(block);
+}
+
+function pts(value, sign = true) {
+  if (value === undefined || value === null || Number.isNaN(value)) return '—';
+  const n = Number(value).toFixed(1);
+  return sign && value >= 0 ? `+${n}` : n;
+}
+
+function marketName(key) {
+  return MARKET_LABEL[key] || key;
+}
+
+function adjustedValue(game, key) {
+  if (key === 'ml') return game.home_win_prob;
+  if (key === 'spread') return game.spread;
+  return game.total;
+}
+
+function pureValue(game, key) {
+  if (key === 'ml') {
+    const v = game.model_home_win_prob ?? game.raw_home_win_prob;
+    return v === undefined ? null : v;
+  }
+  if (key === 'spread') return game.model_spread ?? null;
+  return game.model_total ?? null;
+}
+
+function maxWeight(game) {
+  const ma = game.market_adjustment || {};
+  return Math.max(ma.w_ml || 0, ma.w_spread || 0, ma.w_total || 0, ma.w_prob || 0);
+}
+
+function heldOrAddable(game) {
+  if (completedScore(game.game_id) || game.final) {
+    return 'This game is final, so nothing here can be added or removed.';
+  }
+  const side = state.picks[game.game_id];
+  if (side === 'home' || side === 'away') {
+    const team = side === 'home' ? game.home_team : game.away_team;
+    return `You already picked ${gameTeamAbbr(team)} to win. That local pick is unaffected: explainers never change a pick you already made.`;
+  }
+  return 'No pick stored for this game yet. Any market without a warning badge is still eligible to be the model call.';
+}
+
+function explainMarketAdjusted(game) {
+  return (panel) => {
+    const ma = game.market_adjustment || {};
+    const moved = [];
+    ['ml', 'spread', 'total'].forEach((key) => {
+      const peace = key === 'ml' ? 'ml_move' : `${key}_move`;
+      const weight = ma[`w_${key === 'ml' ? 'ml' : key}`] ?? 0;
+      if (!weight) return;
+      const pure = pureValue(game, key);
+      const final = adjustedValue(game, key);
+      moved.push(
+        `${marketName(key)}: blending ${Math.round(weight * 100)}% toward the market moved the published number from ${
+          key === 'ml' ? pct(pure, 1) : pts(pure)
+        } to ${key === 'ml' ? pct(final, 1) : pts(final)} (${peace} ${pts(ma[peace])}).`
+      );
+    });
+    const untouched = ['ml', 'spread', 'total'].filter(
+      (key) => !(ma[`w_${key === 'ml' ? 'ml' : key}`] ?? 0)
+    );
+    panelSection(panel, 'What the model did', [
+      ...moved,
+      untouched.length
+        ? `${untouched.map(marketName).join(', ')} had no market move large enough to blend, so those numbers are pure model output.`
+        : null,
+    ]);
+    if (game.home_win_prob !== undefined && pureValue(game, 'ml') !== null) {
+      const delta = (game.home_win_prob - pureValue(game, 'ml')) * 100;
+      if (Math.abs(delta) >= 0.05) {
+        panelSection(panel, 'Win probability', [
+          `Pure model ${pct(pureValue(game, 'ml'), 1)} for ${gameTeamAbbr(game.home_team)} → published ${pct(game.home_win_prob, 1)} (${delta >= 0 ? '+' : ''}${delta.toFixed(1)} pp toward the market).`,
+        ]);
+      }
+    }
+    panelSection(panel, 'What it means for this card', [
+      'The blend is bounded at 30% and only fires when a tracked line moved past the guard threshold, so a market can nudge the output but never replace it.',
+      'Edges, the best pick and any new call are computed from the adjusted numbers shown above.',
+      heldOrAddable(game),
+    ]);
+  };
+}
+
+function explainSevereWeather(game, wx) {
+  return (panel) => {
+    const marked = game.weather_severity || {};
+    const reasons = marked.severe
+      ? marked.reasons || severeReasons(wx)
+      : severeReasons(wx);
+    const wet = marked.wet ? marked.wet_reasons || wetReasons(wx) : wetReasons(wx);
+    panelSection(panel, 'Kickoff forecast', [
+      reasons.length
+        ? `Severe: ${reasons.join(', ')}.`
+        : 'Severe thresholds were crossed when this badge was published.',
+      wet.length ? `Watch only: ${wet.join(', ')}.` : null,
+    ]);
+    const total = adjustedValue(game, 'total');
+    panelSection(panel, 'What the model does with it', [
+      total !== null
+        ? `Forecast conditions are already an input to the total model on outdoor games, and it projects ${pts(total, false)} points here. The badge does not adjust the number a second time.`
+        : 'Forecast conditions feed the total model on outdoor games.',
+      'Win probability and spread do not use the weather badge at all.',
+    ]);
+    // Name the market this card is actually blocked (or not) on, so nobody has
+    // to guess whether their pick is affected.
+    const market = marketFor(game);
+    const totalEntry = market && market.markets ? market.markets.total : null;
+    const overBlocked = Boolean(
+      totalEntry && totalEntry.side === 'over' && totalEntry.edge_suppressed === 'severe_weather'
+    );
+    panelSection(panel, 'What it means for this card', [
+      overBlocked
+        ? `This card's total pick is ${sideLabel(totalEntry)}, and a severe-weather Over is not callable: its edge is shown greyed out and it cannot be the recommended pick.`
+        : totalEntry && totalEntry.side === 'under'
+        ? `This card's total pick is ${sideLabel(totalEntry)}, and severe weather only blocks Overs, so the Under stays callable.`
+        : 'Severe wind, gust, snow or cold blocks an Over total from being the recommended pick or starting a new call.',
+      'Moneyline and spread picks are unaffected by this badge.',
+      heldOrAddable(game),
+    ]);
+  };
+}
+
+function explainWetWeather(game, wx) {
+  return (panel) => {
+    const wet = (game.weather_severity || {}).wet_reasons || wetReasons(wx);
+    panelSection(panel, 'Kickoff forecast', [
+      wet.length ? wet.join(', ').replace(/^./, (c) => c.toUpperCase()) + '.' : null,
+      'A chance of rain is a watch, not a reason to distrust a total. Actual accumulation appears in the forecast line above.',
+    ]);
+    panelSection(panel, 'What it means for this card', [
+      'Nothing is blocked by this badge: no edge is zeroed and no pick is held back. It is flagged so a wet game is never silently ignored.',
+      heldOrAddable(game),
+    ]);
+  };
+}
+
+function explainMarketMoved(game, market) {
+  return (panel) => {
+    const entries = Object.entries(market.markets || {});
+    const against = entries.filter(([, entry]) => (entry.movement || {}).against);
+    const clean = entries.filter(([, entry]) => !(entry.movement || {}).against);
+    panelSection(
+      panel,
+      'What moved',
+      against.map(([key, entry]) => {
+        const mv = entry.movement;
+        return `${marketName(key)} · ${sideLabel(entry)}: ${mv.reason || 'line moved against the pick'} since the first tracked snapshot (${mv.snapshots || '?'} snapshots).`;
+      })
+    );
+    panelSection(
+      panel,
+      'What the model did',
+      clean.length
+        ? [
+            `${clean.map(([key]) => marketName(key)).join(', ')} did not move against the pick, so ${
+              clean.length === 1 ? 'it keeps its' : 'they keep their'
+            } full edge.`,
+          ]
+        : []
+    );
+    panelSection(panel, 'What it means for this card', [
+      'A moved market still shows its edge so you can see it, but it cannot become this game\u2019s recommended pick or start a new call. Moving lines are the market learning something; the model has no validated edge against them.',
+      'A pick already stored before the move is not changed or voided.',
+      heldOrAddable(game),
+    ]);
+  };
+}
+
+function sideLabel(entry) {
+  if (!entry) return '—';
+  if (entry.side === 'over' || entry.side === 'under') {
+    return `${entry.side === 'over' ? 'Over' : 'Under'} ${entry.line}`;
+  }
+  const team = gameTeamAbbr(entry.team);
+  return `${team}${entry.line !== null && entry.line !== undefined ? ` ${entry.line > 0 ? '+' : ''}${entry.line}` : ''}`;
+}
+
+function gameTeamAbbr(team) {
+  return typeof teamAbbr === 'function' ? teamAbbr(team) : team;
+}
+
 const FEATURE_HELP = {
   avg_points: 'Average points scored per game before this week.',
   avg_allowed: 'Average points allowed per game before this week.',
@@ -618,11 +902,12 @@ function bestMarket(market) {
   let best = null;
   Object.entries(market.markets).forEach(([key, entry]) => {
     if (!entry || entry.edge === undefined || entry.edge === null) return;
+    if (entry.movement && entry.movement.against) return; // moved: not a call
     const edge =
       entry.actionable_edge !== undefined && entry.actionable_edge !== null
         ? entry.actionable_edge
         : entry.edge;
-    if (edge <= 0) return; // market moved against the pick; not actionable
+    if (edge <= 0) return; // suppressed (weather / disagreement); not callable
     if (!best) {
       best = { key, market: entry };
       return;
@@ -677,19 +962,33 @@ function edgeGrid(market, best, game) {
     }
     const isBest = !finalScore && best && best.key === key;
     const moved = Boolean(entry.movement && entry.movement.against);
+    // The displayed edge can survive even when it is not callable: a moved
+    // line, or an Over total blocked by severe weather. Those stay visible but
+    // must never read like a recommendation.
+    const notCallable =
+      !finalScore &&
+      ((entry.actionable_edge === 0 && entry.edge_suppressed) || moved);
     const cell = el(
       'div',
       `edge-cell${isBest ? ' best' : ''}${grade === 'win' ? ' call-win' : ''}${
         moved ? ' moved' : ''
-      }`
+      }${notCallable && !moved ? ' suppressed' : ''}`
     );
     const label = el('div', 'k', MARKET_LABEL[key]);
     if (moved) {
       const movedBadge = el('span', 'moved-badge', 'Moved');
-      movedBadge.title = `Market moved against this pick since the first tracked snapshot: ${
+      movedBadge.title = `Line moved against this pick since the first tracked snapshot: ${
         entry.movement.reason || 'line moved'
-      }. The movement is already incorporated into the model output.`;
+      }. The edge is shown for transparency but this market cannot be the recommended pick.`;
       label.appendChild(movedBadge);
+    }
+    if (notCallable && !moved) {
+      const held = el('span', 'moved-badge', 'Not callable');
+      held.title =
+        entry.edge_suppressed === 'severe_weather'
+          ? 'An Over total in severe conditions is not actionable, so this edge cannot become the pick.'
+          : 'The model total disagrees with the market by more than 7 points, so this edge cannot become the pick.';
+      label.appendChild(held);
     }
     if (grade) {
       label.appendChild(
@@ -706,7 +1005,9 @@ function edgeGrid(market, best, game) {
     valueRow.appendChild(
       el(
         'span',
-        `edge-val ${entry.edge >= 0.02 ? 'pos' : entry.edge > 0 ? 'thin' : 'muted'}`,
+        `edge-val ${
+          notCallable ? 'muted' : entry.edge >= 0.02 ? 'pos' : entry.edge > 0 ? 'thin' : 'muted'
+        }`,
         edgePoints(entry.edge)
       )
     );
@@ -729,7 +1030,11 @@ function edgeGrid(market, best, game) {
         : ''
     }${
       moved
-        ? `\nMarket moved against this pick since the first tracked snapshot (${entry.movement.reason || 'line moved'}); the movement is already incorporated into the model output.`
+        ? `\nLine moved against this pick since the first tracked snapshot (${entry.movement.reason || 'line moved'}); the edge is shown but this market cannot be the recommended pick.`
+        : ''
+    }${
+      notCallable && !moved
+        ? `\n${entry.edge_suppressed === 'severe_weather' ? 'Severe weather blocks an Over total here' : 'Model/market total disagreement above 7 points'}; the edge is shown for transparency but is not callable.`
         : ''
     }`;
     grid.appendChild(cell);
@@ -1127,22 +1432,24 @@ function gameCard(game, rank) {
       .join(' · ');
     top.appendChild(w);
   }
-  const indoor = ['dome', 'closed', 'indoor'].includes(
-    String(wx.roof || '').toLowerCase()
-  );
-  // Keep these thresholds in sync with scripts/weather_policy.py.
-  const severeWeather =
-    !indoor &&
-    ((wx.gust !== null && wx.gust !== undefined && wx.gust >= 30) ||
-      (wx.wind !== null && wx.wind !== undefined && wx.wind >= 20) ||
-      (wx.snow !== null && wx.snow !== undefined && wx.snow > 0) ||
-      (wx.temp !== null && wx.temp !== undefined && wx.temp <= 20) ||
-      (wx.precip !== null && wx.precip !== undefined && wx.precip >= 50));
+  // One verdict from the pipeline when available (scripts/weather_policy.py);
+  // the local mirror only covers stale archives and live-context fallbacks.
+  const markedSeverity = game.weather_severity || {};
+  const severeWeather = markedSeverity.severe === true || severeReasons(wx).length > 0;
+  const wetWeather =
+    !severeWeather && (markedSeverity.wet === true || wetReasons(wx).length > 0);
   if (severeWeather) {
-    const severe = el('span', 'tag amber', 'Severe weather');
+    const severe = explainBadge(card, 'severe', 'Severe weather', explainSevereWeather(game, wx));
     severe.title =
-      'Forecast at kickoff is outside normal playing conditions. The total model already prices the forecast, and a severe forecast makes an over total non-actionable; treat weather-sensitive edges with caution.';
+      'Forecast at kickoff crosses the severe thresholds. Click for what it changes on this card: the Over total is blocked from being the pick; win probability and spread are untouched.';
     top.appendChild(severe);
+  } else if (wetWeather) {
+    const wet = explainBadge(card, 'wet', 'Wet weather', explainWetWeather(game, wx));
+    wet.classList.remove('amber');
+    wet.classList.add('neutral');
+    wet.title =
+      'A chance of rain at kickoff. Click for what it changes: nothing is blocked, it is a watch so a wet game is never silently ignored.';
+    top.appendChild(wet);
   }
   if (wx.weather_missing === true) {
     const missing = el('span', 'tag amber', 'Weather unavailable');
@@ -1183,19 +1490,25 @@ function gameCard(game, rank) {
     top.appendChild(conflict);
   }
   if (market && market.movement_against_any) {
-    const moved = el('span', 'tag amber', 'Market moved');
+    const movedKeys = Object.entries(market.markets || {})
+      .filter(([, entry]) => (entry.movement || {}).against)
+      .map(([key]) => MARKET_SHORT[key]);
+    const moved = explainBadge(
+      card,
+      'moved',
+      movedKeys.length ? `Market moved · ${movedKeys.join('/')}` : 'Market moved',
+      explainMarketMoved(game, market)
+    );
     moved.title =
-      'At least one market moved against the model pick after the first tracked snapshot. The movement is already incorporated into the model output.';
+      'A tracked line moved against the model pick. Click for which markets moved and what it changes: a moved market can still show its edge but cannot be the recommended pick.';
     top.appendChild(moved);
   }
-  if (game.market_adjustment && game.market_adjustment.applied) {
-    const ma = game.market_adjustment;
-    const badge = el('span', 'tag amber', 'Market-adjusted');
-    const parts = [];
-    if (ma.ml_move !== null && ma.ml_move !== undefined) parts.push(`ML move ${ma.ml_move} (w ${Math.round((ma.w_ml || 0) * 100)}%)`);
-    if (ma.spread_move !== null && ma.spread_move !== undefined) parts.push(`spread move ${ma.spread_move} (w ${Math.round((ma.w_spread || 0) * 100)}%)`);
-    if (ma.total_move !== null && ma.total_move !== undefined) parts.push(`total move ${ma.total_move} (w ${Math.round((ma.w_total || 0) * 100)}%)`);
-    badge.title = `Market-adjusted output. ${parts.join('; ')}.`;
+  const ma = game.market_adjustment;
+  if (ma && ma.applied && maxWeight(game) > 0) {
+    const badge = explainBadge(card, 'adjusted', 'Market-adjusted', explainMarketAdjusted(game));
+    badge.title = `The published numbers were blended toward the market (max weight ${Math.round(
+      maxWeight(game) * 100
+    )}%). Click for the pure value, the adjusted value and what it changes.`;
     top.appendChild(badge);
   }
 
@@ -1474,11 +1787,14 @@ function gameCard(game, rank) {
     );
     const openPlayers = () => openGamePlayers(game.game_id);
     card.addEventListener('click', (event) => {
+      // Reading a badge explanation must not navigate away from the card.
+      if (event.target.closest('.badge-panel, .badge-button')) return;
       if (event.target.closest('button, a, select, input, label, details, summary')) return;
       openPlayers();
     });
     card.addEventListener('keydown', (event) => {
       if (event.key !== 'Enter' && event.key !== ' ') return;
+      if (event.target.closest('.badge-panel, .badge-button')) return;
       if (event.target.closest('button, a, select, input, label')) return;
       event.preventDefault();
       openPlayers();
@@ -3442,4 +3758,14 @@ async function loadAll() {
   }
 }
 
-document.addEventListener('DOMContentLoaded', loadAll);
+document.addEventListener('DOMContentLoaded', () => {
+  // Escape closes any open badge explainer, like a dialog would.
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return;
+    const panel = document.querySelector('[data-badge-panel]');
+    if (!panel) return;
+    const card = panel.closest('.game-card');
+    if (card) toggleBadgePanel(card, panel.dataset.badgePanel, () => {});
+  });
+  loadAll();
+});

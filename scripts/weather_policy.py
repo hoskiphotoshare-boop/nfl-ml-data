@@ -13,10 +13,17 @@ from typing import Any
 # Thresholds are deliberately conservative: they describe conditions where a
 # model total edge should not be presented as clean.  They are not a claim that
 # football cannot be played.
+#
+# Two tiers, because they mean different things:
+#   severe  wind / gust / snow / cold change how the ball behaves and how the
+#           game is called, so a model over total is not actionable.
+#   wet     a rain or snow *chance* alone.  A 56% chance with 0.2 mm forecast
+#           is a normal autumn afternoon in Jacksonville, not a reason to
+#           suppress a total.  Surfaced as a watch, never as a suppression.
 THRESHOLDS = {
     "wind_mph": 20.0,
     "gust_mph": 30.0,
-    "snow": 0.0,  # any snow
+    "snow": 0.0,  # any snow, measured accumulation
     "temp_f": 20.0,
     "precip_prob": 50.0,
 }
@@ -48,10 +55,15 @@ def severity(
     precip: Any = None,
     **kwargs: Any,
 ) -> dict:
-    """Return ``{"severe": bool, "reasons": [...], "indoor": bool}``.
+    """Return the weather severity verdict for a game.
 
-    ``game`` may be supplied instead of individual values.  Missing roof is
-    treated as outdoor, matching the historical behaviour.
+    ``{"severe": bool, "reasons": [...], "indoor": bool, "wet": bool,
+    "wet_reasons": [...]}``
+
+    ``severe`` is the only field that gates an over total.  ``wet`` is a
+    watch: precipitation or snow *probability* with no accumulation or wind
+    behind it.  ``game`` may be supplied instead of individual values.  Missing
+    roof is treated as outdoor, matching the historical behaviour.
     """
     source = game or {}
     roof = roof if roof is not None else source.get("roof")
@@ -63,9 +75,10 @@ def severity(
 
     indoor = is_indoor(roof)
     if indoor:
-        return {"severe": False, "reasons": [], "indoor": True}
+        return {"severe": False, "reasons": [], "indoor": True, "wet": False, "wet_reasons": []}
 
     reasons: list[str] = []
+    wet_reasons: list[str] = []
     wind_v = _num(wind)
     gust_v = _num(gust)
     snow_v = _num(snow)
@@ -81,9 +94,20 @@ def severity(
     if temp_v is not None and temp_v <= THRESHOLDS["temp_f"]:
         reasons.append(f"{temp_v:g}°F")
     if precip_v is not None and precip_v >= THRESHOLDS["precip_prob"]:
-        reasons.append(f"{precip_v:g}% precipitation")
+        # A chance of rain, not rain: watch it, do not suppress the total.
+        wet_reasons.append(f"{precip_v:g}% precipitation")
 
-    return {"severe": bool(reasons), "reasons": reasons, "indoor": False}
+    return {
+        "severe": bool(reasons),
+        "reasons": reasons,
+        "indoor": False,
+        "wet": bool(wet_reasons),
+        "wet_reasons": wet_reasons,
+    }
+
+
+def is_wet(game: dict | None = None, **kwargs: Any) -> bool:
+    return bool(severity(game, **kwargs)["wet"])
 
 
 def is_severe(game: dict | None = None, **kwargs: Any) -> bool:

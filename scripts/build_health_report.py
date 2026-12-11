@@ -231,6 +231,17 @@ def main() -> None:
             "games_missing": sum(
                 1 for game in upcoming if game.get("weather_missing") is True
             ),
+            "games_severe": sum(
+                1
+                for game in upcoming
+                if (game.get("weather_severity") or {}).get("severe")
+            ),
+            "games_wet_only": sum(
+                1
+                for game in upcoming
+                if (game.get("weather_severity") or {}).get("wet")
+                and not (game.get("weather_severity") or {}).get("severe")
+            ),
             "games": len(upcoming),
         },
         "injuries": injuries,

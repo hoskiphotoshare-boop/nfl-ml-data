@@ -29,6 +29,10 @@ try:
 except Exception:
     _wf = None
 try:
+    import weather_policy as _policy
+except Exception:
+    _policy = None
+try:
     import market_adjust as _ma
 except Exception:
     _ma = None
@@ -1027,6 +1031,28 @@ def main() -> None:
         weather = merge_weather(
             row, previous_by_id.get(game_id), game_weather_card.get(str(game_id))
         )
+        # One shared verdict for the card, the market comparison and admin, so
+        # the badge and the suppression rule cannot disagree.
+        try:
+            verdict = _policy.severity(
+                roof=weather.get("roof") if weather.get("roof") is not None else row.get("roof"),
+                wind=weather.get("wind"),
+                gust=weather.get("gust"),
+                snow=weather.get("snow"),
+                temp=weather.get("temp"),
+                precip=weather.get("precip"),
+            )
+        except Exception:
+            verdict = {
+                "severe": False,
+                "reasons": [],
+                "indoor": False,
+                "wet": False,
+                "wet_reasons": [],
+            }
+        if weather.get("weather_missing") or weather.get("weather_stale"):
+            # A fallback or missing forecast cannot support a weather claim.
+            verdict = {**verdict, "missing": True}
         prediction_rows.append(
             {
                 "game_id": row.get("game_id"),
@@ -1052,6 +1078,7 @@ def main() -> None:
                 "roof": row.get("roof"),
                 "surface": row.get("surface"),
                 "div_game": row.get("div_game"),
+                "weather_severity": verdict,
                 **weather,
             }
         )
