@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T00:44:49.910532+00:00",
+  "generated_at": "2026-12-11T07:09:29.534787+00:00",
   "match_backtest": {
     "accuracy": 0.6701807228915663,
     "log_loss": 0.6265602096873908,
@@ -15,20 +15,17 @@
     "n": 1328
   },
   "market": {
-    "games": 31,
-    "outliers": 8,
+    "games": 30,
+    "outliers": 5,
     "outlier_games": [
-      "2026_14_MIN_NE",
-      "2026_14_CHI_MIA",
       "2026_14_DEN_NYJ",
-      "2026_14_NYG_SEA",
       "2026_14_PIT_JAX",
       "2026_15_SF_LAC",
       "2026_15_CHI_BUF",
       "2026_15_IND_TEN"
     ],
-    "mean_abs_edge": 0.0903,
-    "max_abs_edge": 0.2521,
+    "mean_abs_edge": 0.0783,
+    "max_abs_edge": 0.2451,
     "blend_conflicts": 1
   },
   "futures": {
@@ -37,16 +34,16 @@
     "teams_matched": 28
   },
   "calls": {
-    "graded": 28,
-    "open": 31,
+    "graded": 29,
+    "open": 30,
     "void": 1,
     "wins": 15,
-    "losses": 13,
+    "losses": 14,
     "pushes": 0,
-    "win_rate": 0.5357,
-    "roi": 0.1421,
-    "profit": 3.98,
-    "mean_edge_delta": -0.0489,
+    "win_rate": 0.5172,
+    "roi": 0.1028,
+    "profit": 2.98,
+    "mean_edge_delta": -0.0472,
     "by_market": {
       "spread": {
         "n": 6,
@@ -67,24 +64,24 @@
         "win_rate": 0.75
       },
       "ml": {
-        "n": 10,
+        "n": 11,
         "wins": 4,
-        "losses": 6,
+        "losses": 7,
         "pushes": 0,
-        "profit": 0.97,
-        "roi": 0.097,
-        "win_rate": 0.4
+        "profit": -0.03,
+        "roi": -0.0027,
+        "win_rate": 0.3636
       }
     },
     "by_edge": {
       "10%+": {
-        "n": 22,
+        "n": 23,
         "wins": 12,
-        "losses": 10,
+        "losses": 11,
         "pushes": 0,
-        "profit": 3.68,
-        "roi": 0.1673,
-        "win_rate": 0.5455
+        "profit": 2.68,
+        "roi": 0.1165,
+        "win_rate": 0.5217
       },
       "5\u201310%": {
         "n": 6,
@@ -198,8 +195,8 @@
     }
   },
   "weather": {
-    "games_with_forecast": 29,
-    "games_missing": 36,
+    "games_with_forecast": 24,
+    "games_missing": 41,
     "games": 79
   },
   "injuries": {
@@ -211,8 +208,8 @@
       2026
     ],
     "latest_season": 2026,
-    "latest_week": 14,
-    "rows": 27967
+    "latest_week": 13,
+    "rows": 27677
   },
   "odds": {
     "fetched_at": "2026-12-11T00:43:52.980854+00:00",
@@ -260,7 +257,7 @@
     },
     "spread": {
       "mae_pure": 11.1,
-      "mae_final": 10.7
+      "mae_final": 10.7077
     },
     "clv": {
       "n": 13,

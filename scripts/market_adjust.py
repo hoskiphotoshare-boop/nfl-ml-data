@@ -90,6 +90,21 @@ def blend_toward(model_value, market_value, weight):
     return (1.0 - weight) * float(model_value) + weight * float(market_value)
 
 
+def book_spread_to_home_margin(book_home_spread):
+    """Convert the book's home handicap into the model's home-margin sign.
+
+    ``market/odds_latest.json`` stores each team's handicap point as the book
+    quotes it: negative means the home team is favoured.  ``model_spread`` is a
+    home margin: positive means the home team is favoured.  Blending the two
+    without flipping the sign pulls the spread toward the wrong side of zero
+    (a 52% home team showing up as a 1.1-point underdog), so every book spread
+    crosses this boundary first.
+    """
+    if book_home_spread is None:
+        return None
+    return -float(book_home_spread)
+
+
 def derive_spread_from_prob(prob, sigma=SIGMA_MARGIN):
     try:
         p = min(max(float(prob), 0.01), 0.99)
@@ -223,7 +238,11 @@ def apply_market_adjustment(predictions, now):
                 applied = True
             if COHERENT:
                 if market_spread is not None and w_spread > 0:
-                    new_spread = blend_toward(pure_spread, market_spread, w_spread)
+                    new_spread = blend_toward(
+                        pure_spread,
+                        book_spread_to_home_margin(market_spread),
+                        w_spread,
+                    )
                     applied = True
                 elif (
                     new_prob is not None
