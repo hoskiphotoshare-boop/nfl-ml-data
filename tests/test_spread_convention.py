@@ -124,3 +124,31 @@ def test_disagreeing_signals_land_on_the_market_side_of_the_model(market):
             # The blend sits strictly between the two inputs and is closer to
             # the market than the pure model was.
             assert abs(game["spread"] - market_margin) < abs(pure - market_margin)
+
+
+def test_committed_ledger_has_no_inverted_final_spreads():
+    """The stored ledger must satisfy the blend identity on every entry.
+
+    The ledger keeps its first capture, so a row written before the sign fix
+    would keep the inverted spread forever and quietly pollute the spread MAE.
+    """
+    path = os.path.join(os.path.dirname(os.path.dirname(__file__)), "reports", "movement_ledger.json")
+    if not os.path.exists(path):
+        return
+    with open(path, encoding="utf-8") as handle:
+        ledger = json.load(handle)
+    offenders = []
+    for entry in (ledger.get("entries") or {}).values():
+        adjustment = entry.get("adjustment") or {}
+        weight = adjustment.get("w_spread")
+        pure = entry.get("model_spread_pure")
+        book = entry.get("market_spread")
+        final = entry.get("model_spread_final")
+        if not adjustment.get("applied") or not weight:
+            continue
+        if pure is None or book is None or final is None:
+            continue
+        expected = (1.0 - float(weight)) * float(pure) + float(weight) * (-float(book))
+        if abs(float(final) - expected) > 0.06:
+            offenders.append(entry.get("game_id"))
+    assert not offenders, f"inverted final spread in ledger: {offenders}"

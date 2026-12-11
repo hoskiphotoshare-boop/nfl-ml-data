@@ -43,9 +43,12 @@ def main() -> None:
     checked = 0
     stamp = datetime.now(timezone.utc).isoformat()
     for entry in (ledger.get("entries") or {}).values():
-        if not entry.get("graded"):
-            continue
+        # Not only graded rows: the ledger keeps its first capture, so an
+        # ungraded row captured before the fix would carry the wrong final
+        # spread into the evaluation once the game finishes.
         if not (entry.get("adjustment") or {}).get("applied"):
+            continue
+        if not (entry.get("adjustment") or {}).get("w_spread"):
             continue
         checked += 1
         fixed = repaired_spread(entry)
@@ -60,7 +63,7 @@ def main() -> None:
         changed += 1
     with open(LEDGER, "w", encoding="utf-8") as handle:
         json.dump(ledger, handle, indent=2)
-    print(f"Movement ledger spread repair: {changed} of {checked} graded entries rewritten")
+    print(f"Movement ledger spread repair: {changed} of {checked} blended entries rewritten")
 
 
 if __name__ == "__main__":
