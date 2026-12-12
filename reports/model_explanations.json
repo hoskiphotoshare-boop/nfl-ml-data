@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-12T11:03:39.477884+00:00",
+  "generated_at": "2026-12-12T12:03:26.217186+00:00",
   "method": "Linear SHAP (match) and permutation SHAP (players)",
   "match": {
     "model": "logistic",
@@ -4859,7 +4859,7 @@
         {
           "feature": "away_blend_win",
           "label": "Blended win pct (away)",
-          "mean_abs_shap": 0.6913,
+          "mean_abs_shap": 0.6914,
           "mean_shap": -0.075,
           "share": 0.0389
         },
@@ -4966,8 +4966,8 @@
         {
           "feature": "blend_win_diff",
           "label": "Blended win pct (home \u2212 away)",
-          "mean_abs_shap": 0.9937,
-          "mean_shap": -0.0125,
+          "mean_abs_shap": 0.9933,
+          "mean_shap": -0.0121,
           "share": 0.0585
         },
         {
@@ -4980,8 +4980,8 @@
         {
           "feature": "home_off_epa",
           "label": "Home \u00b7 Off EPA",
-          "mean_abs_shap": 0.8509,
-          "mean_shap": -0.1511,
+          "mean_abs_shap": 0.85,
+          "mean_shap": -0.1502,
           "share": 0.0501
         },
         {
@@ -4994,8 +4994,8 @@
         {
           "feature": "wx_wind",
           "label": "Wx Wind",
-          "mean_abs_shap": 0.8304,
-          "mean_shap": 0.107,
+          "mean_abs_shap": 0.8297,
+          "mean_shap": 0.1076,
           "share": 0.0489
         },
         {
@@ -5023,7 +5023,7 @@
           "feature": "home_qb_changed",
           "label": "Home \u00b7 QB Changed",
           "mean_abs_shap": 0.6351,
-          "mean_shap": 0.0415,
+          "mean_shap": 0.0414,
           "share": 0.0374
         },
         {
@@ -5038,7 +5038,7 @@
           "label": "Home \u00b7 Avg Points",
           "mean_abs_shap": 0.5224,
           "mean_shap": 0.0374,
-          "share": 0.0307
+          "share": 0.0308
         },
         {
           "feature": "home_diff_pg",
@@ -5048,13 +5048,6 @@
           "share": 0.029
         },
         {
-          "feature": "away_qb_prior_epa",
-          "label": "Away \u00b7 QB Prior EPA",
-          "mean_abs_shap": 0.4571,
-          "mean_shap": 0.0359,
-          "share": 0.0269
-        },
-        {
           "feature": "home_def_epa",
           "label": "Home \u00b7 Def EPA",
           "mean_abs_shap": 0.457,
@@ -5062,9 +5055,16 @@
           "share": 0.0269
         },
         {
+          "feature": "away_qb_prior_epa",
+          "label": "Away \u00b7 QB Prior EPA",
+          "mean_abs_shap": 0.457,
+          "mean_shap": 0.0359,
+          "share": 0.0269
+        },
+        {
           "feature": "away_avg_points",
           "label": "Away \u00b7 Avg Points",
-          "mean_abs_shap": 0.4393,
+          "mean_abs_shap": 0.4392,
           "mean_shap": -0.0859,
           "share": 0.0259
         },
@@ -5078,9 +5078,9 @@
         {
           "feature": "win_pct_diff",
           "label": "Win pct (home \u2212 away)",
-          "mean_abs_shap": 0.3883,
-          "mean_shap": -0.1446,
-          "share": 0.0229
+          "mean_abs_shap": 0.387,
+          "mean_shap": -0.1433,
+          "share": 0.0228
         },
         {
           "feature": "home_pass_epa",
@@ -5092,9 +5092,9 @@
         {
           "feature": "home_inj_impact",
           "label": "Home \u00b7 Injury Impact",
-          "mean_abs_shap": 0.3714,
-          "mean_shap": 0.0001,
-          "share": 0.0219
+          "mean_abs_shap": 0.3709,
+          "mean_shap": -0.0004,
+          "share": 0.0218
         },
         {
           "feature": "home_qb_starts",
@@ -13932,142 +13932,142 @@
         {
           "feature": "missed_prior_4",
           "label": "Missed Prior 4",
-          "mean_abs_shap": 1.9164,
-          "mean_shap": 0.3951,
-          "share": 0.2254
+          "mean_abs_shap": 1.9139,
+          "mean_shap": 0.3902,
+          "share": 0.2255
         },
         {
           "feature": "roll_fantasy_points",
           "label": "Rolling fantasy points",
-          "mean_abs_shap": 1.603,
-          "mean_shap": 0.6607,
-          "share": 0.1885
+          "mean_abs_shap": 1.6025,
+          "mean_shap": 0.6595,
+          "share": 0.1888
         },
         {
           "feature": "team_qb_starts_prior4",
           "label": "Team QB Starts Prior4",
-          "mean_abs_shap": 0.5493,
-          "mean_shap": -0.0527,
-          "share": 0.0646
+          "mean_abs_shap": 0.5517,
+          "mean_shap": -0.05,
+          "share": 0.065
         },
         {
           "feature": "team_points_roll4",
           "label": "Team Points Roll4",
-          "mean_abs_shap": 0.4821,
-          "mean_shap": 0.0809,
-          "share": 0.0567
+          "mean_abs_shap": 0.4838,
+          "mean_shap": 0.0845,
+          "share": 0.057
         },
         {
           "feature": "trend_offense_pct",
           "label": "Trend Offense Pct",
-          "mean_abs_shap": 0.3924,
-          "mean_shap": 0.0965,
-          "share": 0.0461
+          "mean_abs_shap": 0.3884,
+          "mean_shap": 0.099,
+          "share": 0.0458
         },
         {
           "feature": "missed_team_games_prev",
           "label": "Missed Team Games Prev",
-          "mean_abs_shap": 0.3497,
-          "mean_shap": 0.0917,
-          "share": 0.0411
+          "mean_abs_shap": 0.3495,
+          "mean_shap": 0.0888,
+          "share": 0.0412
         },
         {
           "feature": "is_home",
           "label": "Home game",
-          "mean_abs_shap": 0.3259,
-          "mean_shap": 0.0065,
-          "share": 0.0383
+          "mean_abs_shap": 0.3218,
+          "mean_shap": 0.0032,
+          "share": 0.0379
         },
         {
           "feature": "roll_carries",
           "label": "Rolling carries",
-          "mean_abs_shap": 0.2975,
-          "mean_shap": 0.1095,
+          "mean_abs_shap": 0.2969,
+          "mean_shap": 0.1085,
           "share": 0.035
         },
         {
           "feature": "roll_rushing_yards",
           "label": "Rolling rushing yards",
-          "mean_abs_shap": 0.2877,
-          "mean_shap": 0.107,
-          "share": 0.0338
+          "mean_abs_shap": 0.2907,
+          "mean_shap": 0.109,
+          "share": 0.0343
         },
         {
           "feature": "roll_offense_pct",
           "label": "Rolling offense pct",
-          "mean_abs_shap": 0.2678,
-          "mean_shap": 0.0306,
-          "share": 0.0315
+          "mean_abs_shap": 0.2689,
+          "mean_shap": 0.0289,
+          "share": 0.0317
         },
         {
           "feature": "trend_fantasy_points",
           "label": "Trend Fantasy Points",
-          "mean_abs_shap": 0.2568,
-          "mean_shap": 0.0104,
-          "share": 0.0302
+          "mean_abs_shap": 0.2551,
+          "mean_shap": 0.0146,
+          "share": 0.0301
         },
         {
           "feature": "opp_def_rating",
           "label": "Opponent defense rating",
-          "mean_abs_shap": 0.238,
-          "mean_shap": 0.0276,
-          "share": 0.028
+          "mean_abs_shap": 0.2387,
+          "mean_shap": 0.0261,
+          "share": 0.0281
         },
         {
           "feature": "roll_completions",
           "label": "Rolling completions",
-          "mean_abs_shap": 0.1662,
-          "mean_shap": 0.0557,
+          "mean_abs_shap": 0.1651,
+          "mean_shap": 0.0539,
           "share": 0.0195
         },
         {
           "feature": "weeks_since_last_game",
           "label": "Weeks Since Last Game",
-          "mean_abs_shap": 0.1597,
-          "mean_shap": 0.0257,
-          "share": 0.0188
+          "mean_abs_shap": 0.1581,
+          "mean_shap": 0.0265,
+          "share": 0.0186
         },
         {
           "feature": "trend_carries",
           "label": "Trend Carries",
-          "mean_abs_shap": 0.1421,
-          "mean_shap": 0.0192,
-          "share": 0.0167
+          "mean_abs_shap": 0.1407,
+          "mean_shap": 0.0209,
+          "share": 0.0166
         },
         {
           "feature": "roll_offense_snaps",
           "label": "Rolling offense snaps",
-          "mean_abs_shap": 0.1291,
-          "mean_shap": 0.0087,
-          "share": 0.0152
+          "mean_abs_shap": 0.1302,
+          "mean_shap": 0.0093,
+          "share": 0.0153
         },
         {
           "feature": "team_off_epa_roll4",
           "label": "Team Off EPA Roll4",
-          "mean_abs_shap": 0.1276,
-          "mean_shap": 0.0174,
-          "share": 0.015
+          "mean_abs_shap": 0.1277,
+          "mean_shap": 0.0204,
+          "share": 0.0151
         },
         {
           "feature": "team_plays_roll4",
           "label": "Team Plays Roll4",
-          "mean_abs_shap": 0.1187,
-          "mean_shap": -0.0017,
-          "share": 0.014
+          "mean_abs_shap": 0.12,
+          "mean_shap": -0.0005,
+          "share": 0.0141
         },
         {
           "feature": "roll_passing_yards",
           "label": "Rolling passing yards",
-          "mean_abs_shap": 0.1087,
-          "mean_shap": 0.0226,
-          "share": 0.0128
+          "mean_abs_shap": 0.1096,
+          "mean_shap": 0.0231,
+          "share": 0.0129
         },
         {
           "feature": "team_carries_roll4",
           "label": "Team Carries Roll4",
-          "mean_abs_shap": 0.1029,
-          "mean_shap": -0.0156,
-          "share": 0.0121
+          "mean_abs_shap": 0.1033,
+          "mean_shap": -0.0171,
+          "share": 0.0122
         }
       ],
       "players": [
@@ -14083,49 +14083,49 @@
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 22.97,
-              "shap": 3.0732
+              "shap": 3.1105
             },
             {
               "feature": "missed_prior_4",
               "label": "Missed Prior 4",
               "value": 0.0,
-              "shap": 2.139
+              "shap": 2.1643
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 0.0,
-              "shap": -0.5544
+              "shap": -0.5489
             },
             {
               "feature": "team_off_epa_roll4",
               "label": "Team Off EPA Roll4",
               "value": 1.7726,
-              "shap": 0.5225
+              "shap": 0.5393
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 23.0,
-              "shap": 0.4588
-            },
-            {
-              "feature": "roll_carries",
-              "label": "Rolling carries",
-              "value": 4.5,
-              "shap": 0.4078
+              "shap": 0.4441
             },
             {
               "feature": "team_points_roll4",
               "label": "Team Points Roll4",
               "value": 25.0,
-              "shap": 0.4019
+              "shap": 0.3842
             },
             {
               "feature": "team_qb_starts_prior4",
               "label": "Team QB Starts Prior4",
               "value": 1.0,
-              "shap": -0.3832
+              "shap": -0.377
+            },
+            {
+              "feature": "roll_carries",
+              "label": "Rolling carries",
+              "value": 4.5,
+              "shap": 0.3471
             }
           ]
         },
@@ -14141,49 +14141,49 @@
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 20.61,
-              "shap": 2.529
+              "shap": 2.4462
             },
             {
               "feature": "missed_prior_4",
               "label": "Missed Prior 4",
               "value": 0.0,
-              "shap": 2.0606
+              "shap": 2.1199
             },
             {
               "feature": "team_points_roll4",
               "label": "Team Points Roll4",
               "value": 21.75,
-              "shap": 1.0818
+              "shap": 1.0685
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 1.0,
-              "shap": 0.5469
+              "shap": 0.5599
             },
             {
               "feature": "team_qb_starts_prior4",
               "label": "Team QB Starts Prior4",
               "value": 1.0,
-              "shap": -0.4625
+              "shap": -0.4322
             },
             {
               "feature": "roll_completions",
               "label": "Rolling completions",
               "value": 24.5,
-              "shap": 0.3707
+              "shap": 0.377
             },
             {
               "feature": "roll_carries",
               "label": "Rolling carries",
               "value": 3.0,
-              "shap": -0.3313
+              "shap": -0.3335
             },
             {
               "feature": "roll_passing_yards",
               "label": "Rolling passing yards",
               "value": 289.0,
-              "shap": 0.3112
+              "shap": 0.3025
             }
           ]
         },
@@ -14199,49 +14199,49 @@
               "feature": "missed_prior_4",
               "label": "Missed Prior 4",
               "value": 0.0,
-              "shap": 2.171
+              "shap": 2.0712
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 14.77,
-              "shap": 1.2481
+              "shap": 1.3038
             },
             {
               "feature": "team_points_roll4",
               "label": "Team Points Roll4",
               "value": 21.25,
-              "shap": 0.6963
+              "shap": 0.6896
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 0.0,
-              "shap": -0.4636
+              "shap": -0.4751
             },
             {
               "feature": "team_qb_starts_prior4",
               "label": "Team QB Starts Prior4",
               "value": 1.0,
-              "shap": -0.3786
+              "shap": -0.3574
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 19.0,
-              "shap": 0.3278
+              "shap": 0.3457
             },
             {
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 17.585,
-              "shap": 0.2618
+              "shap": 0.251
             },
             {
-              "feature": "missed_team_games_prev",
-              "label": "Missed Team Games Prev",
-              "value": 0.0,
-              "shap": 0.2465
+              "feature": "roll_passing_yards",
+              "label": "Rolling passing yards",
+              "value": 246.75,
+              "shap": 0.2493
             }
           ]
         },
@@ -14257,49 +14257,49 @@
               "feature": "missed_prior_4",
               "label": "Missed Prior 4",
               "value": 0.0,
-              "shap": 2.1096
+              "shap": 2.1417
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 16.625,
-              "shap": 1.3987
+              "shap": 1.3218
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 1.0,
-              "shap": 0.5988
+              "shap": 0.5956
             },
             {
               "feature": "team_points_roll4",
               "label": "Team Points Roll4",
               "value": 26.0,
-              "shap": 0.5167
-            },
-            {
-              "feature": "team_qb_starts_prior4",
-              "label": "Team QB Starts Prior4",
-              "value": 1.0,
-              "shap": -0.4382
+              "shap": 0.5037
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 67.5,
-              "shap": 0.4251
+              "shap": 0.4074
+            },
+            {
+              "feature": "team_qb_starts_prior4",
+              "label": "Team QB Starts Prior4",
+              "value": 1.0,
+              "shap": -0.3949
             },
             {
               "feature": "roll_passing_yards",
               "label": "Rolling passing yards",
               "value": 265.0,
-              "shap": 0.3172
+              "shap": 0.3313
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 20.25,
-              "shap": 0.2901
+              "shap": 0.3139
             }
           ]
         },
@@ -14315,49 +14315,49 @@
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 17.98,
-              "shap": 2.2608
+              "shap": 2.2162
             },
             {
               "feature": "missed_prior_4",
               "label": "Missed Prior 4",
               "value": 0.0,
-              "shap": 2.1016
+              "shap": 2.0983
             },
             {
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 22.2625,
-              "shap": 0.6096
-            },
-            {
-              "feature": "team_qb_starts_prior4",
-              "label": "Team QB Starts Prior4",
-              "value": 1.0,
-              "shap": -0.5152
+              "shap": 0.575
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 1.0,
-              "shap": 0.4873
+              "shap": 0.4802
             },
             {
               "feature": "roll_passing_yards",
               "label": "Rolling passing yards",
               "value": 288.25,
-              "shap": 0.4439
+              "shap": 0.4404
+            },
+            {
+              "feature": "team_qb_starts_prior4",
+              "label": "Team QB Starts Prior4",
+              "value": 1.0,
+              "shap": -0.4128
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.965,
-              "shap": 0.3582
+              "shap": 0.3565
             },
             {
               "feature": "roll_carries",
               "label": "Rolling carries",
               "value": 3.75,
-              "shap": -0.3468
+              "shap": -0.3418
             }
           ]
         },
@@ -14373,49 +14373,49 @@
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 26.615,
-              "shap": 3.5836
+              "shap": 3.6309
             },
             {
               "feature": "missed_prior_4",
               "label": "Missed Prior 4",
               "value": 1.0,
-              "shap": -1.6888
+              "shap": -1.7236
             },
             {
               "feature": "team_qb_starts_prior4",
               "label": "Team QB Starts Prior4",
               "value": 2.0,
-              "shap": 1.1963
+              "shap": 1.2096
             },
             {
               "feature": "roll_passing_tds",
               "label": "Rolling passing tds",
               "value": 3.0,
-              "shap": 0.5196
+              "shap": 0.5405
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.9525,
-              "shap": 0.4776
+              "shap": 0.4806
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 17.75,
-              "shap": 0.4644
+              "shap": 0.4465
             },
             {
               "feature": "trend_offense_pct",
               "label": "Trend Offense Pct",
               "value": 0.0475,
-              "shap": 0.3565
+              "shap": 0.3698
             },
             {
               "feature": "team_plays_roll4",
               "label": "Team Plays Roll4",
               "value": 58.0,
-              "shap": 0.3317
+              "shap": 0.3273
             }
           ]
         }
@@ -14430,121 +14430,128 @@
         {
           "feature": "roll_carries",
           "label": "Rolling carries",
-          "mean_abs_shap": 0.8861,
-          "mean_shap": -0.5205,
-          "share": 0.1877
+          "mean_abs_shap": 0.8775,
+          "mean_shap": -0.5108,
+          "share": 0.1859
         },
         {
           "feature": "roll_offense_pct",
           "label": "Rolling offense pct",
-          "mean_abs_shap": 0.6153,
-          "mean_shap": -0.2954,
-          "share": 0.1303
+          "mean_abs_shap": 0.6211,
+          "mean_shap": -0.3058,
+          "share": 0.1316
         },
         {
           "feature": "roll_rushing_yards",
           "label": "Rolling rushing yards",
-          "mean_abs_shap": 0.5978,
-          "mean_shap": -0.3167,
-          "share": 0.1266
+          "mean_abs_shap": 0.5982,
+          "mean_shap": -0.3144,
+          "share": 0.1268
         },
         {
           "feature": "roll_fantasy_points",
           "label": "Rolling fantasy points",
-          "mean_abs_shap": 0.5605,
-          "mean_shap": -0.2692,
-          "share": 0.1187
+          "mean_abs_shap": 0.5585,
+          "mean_shap": -0.2724,
+          "share": 0.1183
         },
         {
           "feature": "trend_offense_pct",
           "label": "Trend Offense Pct",
-          "mean_abs_shap": 0.2761,
-          "mean_shap": -0.0275,
-          "share": 0.0585
+          "mean_abs_shap": 0.2765,
+          "mean_shap": -0.0289,
+          "share": 0.0586
         },
         {
           "feature": "roll_st_pct",
           "label": "Rolling st pct",
-          "mean_abs_shap": 0.2686,
-          "mean_shap": -0.1442,
-          "share": 0.0569
+          "mean_abs_shap": 0.2692,
+          "mean_shap": -0.1423,
+          "share": 0.057
         },
         {
           "feature": "missed_prior_4",
           "label": "Missed Prior 4",
-          "mean_abs_shap": 0.2548,
-          "mean_shap": -0.1062,
-          "share": 0.054
+          "mean_abs_shap": 0.2551,
+          "mean_shap": -0.1044,
+          "share": 0.0541
         },
         {
           "feature": "roll_st_snaps",
           "label": "Rolling st snaps",
-          "mean_abs_shap": 0.2102,
-          "mean_shap": -0.1117,
-          "share": 0.0445
+          "mean_abs_shap": 0.212,
+          "mean_shap": -0.1147,
+          "share": 0.0449
         },
         {
           "feature": "opp_def_rating",
           "label": "Opponent defense rating",
-          "mean_abs_shap": 0.1622,
-          "mean_shap": -0.0154,
-          "share": 0.0344
+          "mean_abs_shap": 0.1615,
+          "mean_shap": -0.0153,
+          "share": 0.0342
         },
         {
           "feature": "trend_fantasy_points",
           "label": "Trend Fantasy Points",
-          "mean_abs_shap": 0.1177,
-          "mean_shap": -0.0134,
-          "share": 0.0249
+          "mean_abs_shap": 0.1194,
+          "mean_shap": -0.0121,
+          "share": 0.0253
         },
         {
           "feature": "roll_receptions",
           "label": "Rolling receptions",
-          "mean_abs_shap": 0.1157,
-          "mean_shap": -0.0446,
-          "share": 0.0245
+          "mean_abs_shap": 0.1168,
+          "mean_shap": -0.0448,
+          "share": 0.0247
         },
         {
           "feature": "team_carries_roll4",
           "label": "Team Carries Roll4",
           "mean_abs_shap": 0.1042,
-          "mean_shap": -0.0014,
+          "mean_shap": -0.0001,
           "share": 0.0221
         },
         {
           "feature": "team_plays_roll4",
           "label": "Team Plays Roll4",
-          "mean_abs_shap": 0.087,
-          "mean_shap": -0.0207,
+          "mean_abs_shap": 0.0867,
+          "mean_shap": -0.0209,
           "share": 0.0184
         },
         {
           "feature": "roll_targets",
           "label": "Rolling targets",
-          "mean_abs_shap": 0.076,
-          "mean_shap": -0.0282,
-          "share": 0.0161
+          "mean_abs_shap": 0.0771,
+          "mean_shap": -0.0284,
+          "share": 0.0163
         },
         {
           "feature": "trend_carries",
           "label": "Trend Carries",
-          "mean_abs_shap": 0.0758,
-          "mean_shap": 0.014,
-          "share": 0.0161
+          "mean_abs_shap": 0.0755,
+          "mean_shap": 0.015,
+          "share": 0.016
         },
         {
           "feature": "roll_rushing_tds",
           "label": "Rolling rushing tds",
-          "mean_abs_shap": 0.058,
+          "mean_abs_shap": 0.0582,
           "mean_shap": 0.014,
           "share": 0.0123
         },
         {
           "feature": "roll_yards",
           "label": "Rolling yards",
-          "mean_abs_shap": 0.0541,
+          "mean_abs_shap": 0.0524,
           "mean_shap": 0.0178,
-          "share": 0.0115
+          "share": 0.0111
+        },
+        {
+          "feature": "team_pass_attempts_roll4",
+          "label": "Team Pass Attempts Roll4",
+          "mean_abs_shap": 0.0389,
+          "mean_shap": -0.0142,
+          "share": 0.0082
         },
         {
           "feature": "team_off_epa_roll4",
@@ -14554,18 +14561,11 @@
           "share": 0.0082
         },
         {
-          "feature": "team_pass_attempts_roll4",
-          "label": "Team Pass Attempts Roll4",
-          "mean_abs_shap": 0.0386,
-          "mean_shap": -0.014,
-          "share": 0.0082
-        },
-        {
-          "feature": "is_home",
-          "label": "Home game",
-          "mean_abs_shap": 0.033,
-          "mean_shap": -0.0019,
-          "share": 0.007
+          "feature": "roll_offense_snaps",
+          "label": "Rolling offense snaps",
+          "mean_abs_shap": 0.0326,
+          "mean_shap": 0.0043,
+          "share": 0.0069
         }
       ],
       "players": [
@@ -14581,49 +14581,49 @@
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 23.6,
-              "shap": 3.6974
+              "shap": 3.5231
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.725,
-              "shap": 2.2224
+              "shap": 2.2507
             },
             {
               "feature": "roll_carries",
               "label": "Rolling carries",
               "value": 13.25,
-              "shap": 1.8962
+              "shap": 1.9171
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 65.25,
-              "shap": 1.4714
+              "shap": 1.5315
             },
             {
               "feature": "team_off_epa_roll4",
               "label": "Team Off EPA Roll4",
               "value": 14.8556,
-              "shap": 0.8907
+              "shap": 0.8889
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0075,
-              "shap": 0.6434
+              "shap": 0.6962
             },
             {
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 5.3167,
-              "shap": -0.5575
+              "shap": -0.5526
             },
             {
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 5.25,
-              "shap": 0.472
+              "shap": 0.4786
             }
           ]
         },
@@ -14639,49 +14639,49 @@
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.85,
-              "shap": 3.2295
+              "shap": 3.1933
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 115.25,
-              "shap": 2.6313
+              "shap": 2.5496
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 27.225,
-              "shap": 2.576
+              "shap": 2.5483
             },
             {
               "feature": "trend_fantasy_points",
               "label": "Trend Fantasy Points",
               "value": -16.025,
-              "shap": 1.6112
+              "shap": 1.6307
             },
             {
               "feature": "roll_carries",
               "label": "Rolling carries",
               "value": 22.5,
-              "shap": 1.4483
+              "shap": 1.3394
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.6828
+              "shap": 0.7739
             },
             {
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 6.175,
-              "shap": -0.5089
+              "shap": -0.5042
             },
             {
               "feature": "trend_carries",
               "label": "Trend Carries",
               "value": -11.5,
-              "shap": -0.4485
+              "shap": -0.5041
             }
           ]
         },
@@ -14697,49 +14697,49 @@
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 112.25,
-              "shap": 3.2595
+              "shap": 3.3376
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 17.675,
-              "shap": 2.3782
+              "shap": 2.271
             },
             {
               "feature": "roll_carries",
               "label": "Rolling carries",
               "value": 19.75,
-              "shap": 1.7706
-            },
-            {
-              "feature": "trend_offense_pct",
-              "label": "Trend Offense Pct",
-              "value": 0.22,
-              "shap": 1.5947
+              "shap": 1.7798
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.61,
-              "shap": 1.5285
+              "shap": 1.6714
+            },
+            {
+              "feature": "trend_offense_pct",
+              "label": "Trend Offense Pct",
+              "value": 0.22,
+              "shap": 1.5954
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.6528
+              "shap": 0.6209
             },
             {
               "feature": "roll_st_snaps",
               "label": "Rolling st snaps",
               "value": 0.0,
-              "shap": 0.4244
+              "shap": 0.4172
             },
             {
-              "feature": "team_carries_roll4",
-              "label": "Team Carries Roll4",
-              "value": 37.25,
-              "shap": 0.2422
+              "feature": "roll_rushing_tds",
+              "label": "Rolling rushing tds",
+              "value": 0.75,
+              "shap": -0.2574
             }
           ]
         },
@@ -14755,49 +14755,49 @@
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 19.175,
-              "shap": 3.1512
-            },
-            {
-              "feature": "roll_carries",
-              "label": "Rolling carries",
-              "value": 18.5,
-              "shap": 2.2796
+              "shap": 3.2706
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.7075,
-              "shap": 2.2792
+              "shap": 2.1296
+            },
+            {
+              "feature": "roll_carries",
+              "label": "Rolling carries",
+              "value": 18.5,
+              "shap": 2.0629
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 71.0,
-              "shap": 1.3661
+              "shap": 1.4451
             },
             {
               "feature": "trend_targets",
               "label": "Trend Targets",
               "value": -4.0,
-              "shap": 0.8735
+              "shap": 0.9038
             },
             {
               "feature": "trend_offense_pct",
               "label": "Trend Offense Pct",
               "value": -0.1575,
-              "shap": -0.8507
+              "shap": -0.6837
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.6697
+              "shap": 0.6495
             },
             {
               "feature": "roll_rushing_tds",
               "label": "Rolling rushing tds",
               "value": 1.25,
-              "shap": -0.3733
+              "shap": -0.3727
             }
           ]
         },
@@ -14813,49 +14813,49 @@
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 23.0,
-              "shap": 3.6092
+              "shap": 3.5407
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 98.5,
-              "shap": 2.4241
+              "shap": 2.4325
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.7225,
-              "shap": 2.001
+              "shap": 2.06
             },
             {
               "feature": "roll_carries",
               "label": "Rolling carries",
               "value": 20.75,
-              "shap": 1.6234
+              "shap": 1.6662
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.6576
+              "shap": 0.595
             },
             {
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 6.4312,
-              "shap": -0.4667
+              "shap": -0.4765
             },
             {
               "feature": "roll_st_snaps",
               "label": "Rolling st snaps",
               "value": 0.0,
-              "shap": 0.3738
+              "shap": 0.3849
             },
             {
               "feature": "trend_offense_pct",
               "label": "Trend Offense Pct",
               "value": 0.0775,
-              "shap": 0.3621
+              "shap": 0.3518
             }
           ]
         },
@@ -14868,52 +14868,52 @@
           "prediction": 14.46,
           "drivers": [
             {
-              "feature": "roll_offense_pct",
-              "label": "Rolling offense pct",
-              "value": 0.7025,
-              "shap": 2.3688
-            },
-            {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 16.925,
-              "shap": 2.2911
+              "shap": 2.3693
             },
             {
               "feature": "roll_carries",
               "label": "Rolling carries",
               "value": 19.25,
-              "shap": 2.2737
+              "shap": 2.3607
+            },
+            {
+              "feature": "roll_offense_pct",
+              "label": "Rolling offense pct",
+              "value": 0.7025,
+              "shap": 2.1716
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 65.75,
-              "shap": 1.1421
+              "shap": 1.1386
             },
             {
               "feature": "trend_fantasy_points",
               "label": "Trend Fantasy Points",
               "value": -10.825,
-              "shap": 0.7486
+              "shap": 0.7849
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.5948
+              "shap": 0.6438
             },
             {
               "feature": "trend_carries",
               "label": "Trend Carries",
               "value": -5.25,
-              "shap": -0.4268
+              "shap": -0.4223
             },
             {
               "feature": "roll_st_snaps",
               "label": "Rolling st snaps",
               "value": 0.0,
-              "shap": 0.336
+              "shap": 0.3476
             }
           ]
         }
@@ -14928,142 +14928,142 @@
         {
           "feature": "roll_targets",
           "label": "Rolling targets",
-          "mean_abs_shap": 0.8055,
-          "mean_shap": 0.5469,
-          "share": 0.1741
+          "mean_abs_shap": 0.8005,
+          "mean_shap": 0.5415,
+          "share": 0.1732
         },
         {
           "feature": "roll_offense_pct",
           "label": "Rolling offense pct",
-          "mean_abs_shap": 0.5718,
-          "mean_shap": 0.4508,
-          "share": 0.1236
+          "mean_abs_shap": 0.5647,
+          "mean_shap": 0.4471,
+          "share": 0.1222
         },
         {
           "feature": "roll_receptions",
           "label": "Rolling receptions",
-          "mean_abs_shap": 0.5278,
-          "mean_shap": 0.3007,
-          "share": 0.1141
+          "mean_abs_shap": 0.5284,
+          "mean_shap": 0.3024,
+          "share": 0.1143
         },
         {
           "feature": "roll_yards",
           "label": "Rolling yards",
-          "mean_abs_shap": 0.4696,
-          "mean_shap": 0.2344,
-          "share": 0.1015
+          "mean_abs_shap": 0.4765,
+          "mean_shap": 0.2401,
+          "share": 0.1031
         },
         {
           "feature": "roll_fantasy_points",
           "label": "Rolling fantasy points",
-          "mean_abs_shap": 0.3469,
-          "mean_shap": 0.2179,
-          "share": 0.075
+          "mean_abs_shap": 0.3489,
+          "mean_shap": 0.2202,
+          "share": 0.0755
         },
         {
           "feature": "roll_offense_snaps",
           "label": "Rolling offense snaps",
-          "mean_abs_shap": 0.3003,
-          "mean_shap": 0.2794,
+          "mean_abs_shap": 0.3,
+          "mean_shap": 0.2793,
           "share": 0.0649
         },
         {
           "feature": "roll_st_pct",
           "label": "Rolling st pct",
           "mean_abs_shap": 0.2287,
-          "mean_shap": 0.1639,
-          "share": 0.0494
+          "mean_shap": 0.1636,
+          "share": 0.0495
         },
         {
           "feature": "trend_offense_pct",
           "label": "Trend Offense Pct",
-          "mean_abs_shap": 0.2152,
-          "mean_shap": 0.0003,
-          "share": 0.0465
+          "mean_abs_shap": 0.2145,
+          "mean_shap": -0.0014,
+          "share": 0.0464
         },
         {
           "feature": "missed_team_games_prev",
           "label": "Missed Team Games Prev",
-          "mean_abs_shap": 0.135,
-          "mean_shap": 0.0234,
-          "share": 0.0292
+          "mean_abs_shap": 0.1353,
+          "mean_shap": 0.0238,
+          "share": 0.0293
         },
         {
           "feature": "team_points_roll4",
           "label": "Team Points Roll4",
-          "mean_abs_shap": 0.1082,
-          "mean_shap": -0.012,
-          "share": 0.0234
+          "mean_abs_shap": 0.1086,
+          "mean_shap": -0.0127,
+          "share": 0.0235
         },
         {
           "feature": "team_off_epa_roll4",
           "label": "Team Off EPA Roll4",
-          "mean_abs_shap": 0.1055,
-          "mean_shap": -0.0071,
-          "share": 0.0228
+          "mean_abs_shap": 0.1036,
+          "mean_shap": -0.007,
+          "share": 0.0224
         },
         {
           "feature": "roll_st_snaps",
           "label": "Rolling st snaps",
-          "mean_abs_shap": 0.089,
-          "mean_shap": 0.0541,
-          "share": 0.0192
+          "mean_abs_shap": 0.0903,
+          "mean_shap": 0.0558,
+          "share": 0.0196
         },
         {
           "feature": "roll_carries",
           "label": "Rolling carries",
-          "mean_abs_shap": 0.0816,
-          "mean_shap": 0.013,
+          "mean_abs_shap": 0.0813,
+          "mean_shap": 0.0131,
           "share": 0.0176
         },
         {
           "feature": "is_home",
           "label": "Home game",
-          "mean_abs_shap": 0.0777,
-          "mean_shap": 0.0014,
+          "mean_abs_shap": 0.0776,
+          "mean_shap": 0.0012,
           "share": 0.0168
-        },
-        {
-          "feature": "trend_fantasy_points",
-          "label": "Trend Fantasy Points",
-          "mean_abs_shap": 0.0758,
-          "mean_shap": 0.0144,
-          "share": 0.0164
         },
         {
           "feature": "roll_rushing_yards",
           "label": "Rolling rushing yards",
-          "mean_abs_shap": 0.0753,
-          "mean_shap": 0.0092,
-          "share": 0.0163
+          "mean_abs_shap": 0.0758,
+          "mean_shap": 0.0106,
+          "share": 0.0164
+        },
+        {
+          "feature": "trend_fantasy_points",
+          "label": "Trend Fantasy Points",
+          "mean_abs_shap": 0.0747,
+          "mean_shap": 0.0135,
+          "share": 0.0162
         },
         {
           "feature": "team_plays_roll4",
           "label": "Team Plays Roll4",
-          "mean_abs_shap": 0.068,
-          "mean_shap": 0.0231,
-          "share": 0.0147
+          "mean_abs_shap": 0.0693,
+          "mean_shap": 0.0229,
+          "share": 0.015
         },
         {
           "feature": "opp_def_rating",
           "label": "Opponent defense rating",
-          "mean_abs_shap": 0.0638,
-          "mean_shap": -0.0092,
-          "share": 0.0138
+          "mean_abs_shap": 0.0645,
+          "mean_shap": -0.0086,
+          "share": 0.0139
         },
         {
           "feature": "trend_targets",
           "label": "Trend Targets",
-          "mean_abs_shap": 0.0565,
-          "mean_shap": -0.0096,
+          "mean_abs_shap": 0.0563,
+          "mean_shap": -0.0094,
           "share": 0.0122
         },
         {
           "feature": "team_pass_attempts_roll4",
           "label": "Team Pass Attempts Roll4",
-          "mean_abs_shap": 0.0553,
-          "mean_shap": 0.0108,
-          "share": 0.012
+          "mean_abs_shap": 0.0552,
+          "mean_shap": 0.0115,
+          "share": 0.0119
         }
       ],
       "players": [
@@ -15079,49 +15079,49 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 11.0,
-              "shap": 3.6226
+              "shap": 3.5104
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 19.175,
-              "shap": 2.4301
+              "shap": 2.4753
             },
             {
               "feature": "roll_yards",
               "label": "Rolling yards",
               "value": 109.25,
-              "shap": 1.7132
+              "shap": 1.7562
             },
             {
               "feature": "roll_receptions",
               "label": "Rolling receptions",
               "value": 7.5,
-              "shap": 1.5829
+              "shap": 1.5134
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.845,
-              "shap": 0.6513
+              "shap": 0.6096
             },
             {
               "feature": "team_points_roll4",
               "label": "Team Points Roll4",
               "value": 34.75,
-              "shap": 0.5503
-            },
-            {
-              "feature": "roll_st_pct",
-              "label": "Rolling st pct",
-              "value": 0.0,
-              "shap": 0.4235
+              "shap": 0.5144
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 59.75,
-              "shap": 0.3804
+              "shap": 0.4247
+            },
+            {
+              "feature": "roll_st_pct",
+              "label": "Rolling st pct",
+              "value": 0.0,
+              "shap": 0.4055
             }
           ]
         },
@@ -15137,37 +15137,37 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 12.75,
-              "shap": 4.3791
+              "shap": 4.308
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 14.85,
-              "shap": 1.7036
+              "shap": 1.6023
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.8875,
-              "shap": 1.3901
+              "shap": 1.3728
             },
             {
               "feature": "roll_receptions",
               "label": "Rolling receptions",
               "value": 7.25,
-              "shap": 1.3477
-            },
-            {
-              "feature": "trend_targets",
-              "label": "Trend Targets",
-              "value": 10.25,
-              "shap": 0.8945
+              "shap": 1.3553
             },
             {
               "feature": "roll_yards",
               "label": "Rolling yards",
               "value": 112.25,
-              "shap": 0.8688
+              "shap": 1.0114
+            },
+            {
+              "feature": "trend_targets",
+              "label": "Trend Targets",
+              "value": 10.25,
+              "shap": 0.9028
             },
             {
               "feature": "team_carries_roll4",
@@ -15179,7 +15179,7 @@
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.3975
+              "shap": 0.38
             }
           ]
         },
@@ -15195,49 +15195,49 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 12.0,
-              "shap": 3.9367
+              "shap": 3.8469
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 18.775,
-              "shap": 2.0025
+              "shap": 1.9993
             },
             {
               "feature": "roll_yards",
               "label": "Rolling yards",
               "value": 94.0,
-              "shap": 1.5878
+              "shap": 1.5848
             },
             {
               "feature": "roll_receptions",
               "label": "Rolling receptions",
               "value": 6.75,
-              "shap": 1.4351
-            },
-            {
-              "feature": "roll_rushing_yards",
-              "label": "Rolling rushing yards",
-              "value": 0.0,
-              "shap": -0.4632
-            },
-            {
-              "feature": "roll_st_pct",
-              "label": "Rolling st pct",
-              "value": 0.0,
-              "shap": 0.4309
+              "shap": 1.4802
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 43.75,
-              "shap": 0.4099
+              "shap": 0.4218
+            },
+            {
+              "feature": "roll_st_pct",
+              "label": "Rolling st pct",
+              "value": 0.0,
+              "shap": 0.4189
+            },
+            {
+              "feature": "roll_rushing_yards",
+              "label": "Rolling rushing yards",
+              "value": 0.0,
+              "shap": -0.409
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.7675,
-              "shap": 0.263
+              "shap": 0.2536
             }
           ]
         },
@@ -15253,49 +15253,49 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 7.75,
-              "shap": 2.5382
+              "shap": 2.5351
             },
             {
               "feature": "roll_yards",
               "label": "Rolling yards",
               "value": 98.0,
-              "shap": 1.7964
+              "shap": 1.9282
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 15.8,
-              "shap": 1.0549
+              "shap": 0.9365
             },
             {
               "feature": "roll_receptions",
               "label": "Rolling receptions",
               "value": 6.0,
-              "shap": 0.8179
-            },
-            {
-              "feature": "team_pass_attempts_roll4",
-              "label": "Team Pass Attempts Roll4",
-              "value": 21.75,
-              "shap": 0.4856
+              "shap": 0.7937
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.78,
-              "shap": 0.4828
+              "shap": 0.537
+            },
+            {
+              "feature": "team_pass_attempts_roll4",
+              "label": "Team Pass Attempts Roll4",
+              "value": 21.75,
+              "shap": 0.4865
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 49.75,
-              "shap": 0.4518
+              "shap": 0.4795
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.4206
+              "shap": 0.4219
             }
           ]
         },
@@ -15311,49 +15311,49 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 13.75,
-              "shap": 3.5394
-            },
-            {
-              "feature": "roll_receptions",
-              "label": "Rolling receptions",
-              "value": 8.75,
-              "shap": 1.4179
-            },
-            {
-              "feature": "roll_offense_pct",
-              "label": "Rolling offense pct",
-              "value": 0.8775,
-              "shap": 1.3886
-            },
-            {
-              "feature": "roll_fantasy_points",
-              "label": "Rolling fantasy points",
-              "value": 16.95,
-              "shap": 1.3669
+              "shap": 3.5021
             },
             {
               "feature": "roll_yards",
               "label": "Rolling yards",
               "value": 115.5,
-              "shap": 1.2739
+              "shap": 1.3909
+            },
+            {
+              "feature": "roll_receptions",
+              "label": "Rolling receptions",
+              "value": 8.75,
+              "shap": 1.3603
+            },
+            {
+              "feature": "roll_fantasy_points",
+              "label": "Rolling fantasy points",
+              "value": 16.95,
+              "shap": 1.3175
+            },
+            {
+              "feature": "roll_offense_pct",
+              "label": "Rolling offense pct",
+              "value": 0.8775,
+              "shap": 1.2717
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 0.25,
-              "shap": -0.3576
+              "shap": -0.3557
             },
             {
               "feature": "team_points_roll4",
               "label": "Team Points Roll4",
               "value": 19.5,
-              "shap": -0.3194
+              "shap": -0.3245
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.01,
-              "shap": 0.3108
+              "shap": 0.2997
             }
           ]
         },
@@ -15369,49 +15369,49 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 7.75,
-              "shap": 2.4927
+              "shap": 2.5178
             },
             {
               "feature": "roll_receptions",
               "label": "Rolling receptions",
               "value": 5.5,
-              "shap": 1.0261
+              "shap": 1.0407
             },
             {
               "feature": "roll_yards",
               "label": "Rolling yards",
               "value": 71.75,
-              "shap": 0.9546
+              "shap": 0.9625
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 11.025,
-              "shap": 0.8043
+              "shap": 0.8441
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.815,
-              "shap": 0.7836
+              "shap": 0.68
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 51.75,
-              "shap": 0.438
+              "shap": 0.4449
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.2982
+              "shap": 0.3031
             },
             {
               "feature": "roll_rushing_yards",
               "label": "Rolling rushing yards",
               "value": 1.0,
-              "shap": 0.2886
+              "shap": 0.2891
             }
           ]
         }
@@ -15426,121 +15426,121 @@
         {
           "feature": "roll_targets",
           "label": "Rolling targets",
-          "mean_abs_shap": 0.4058,
-          "mean_shap": -0.0959,
-          "share": 0.1977
+          "mean_abs_shap": 0.4056,
+          "mean_shap": -0.0956,
+          "share": 0.1978
         },
         {
           "feature": "roll_offense_pct",
           "label": "Rolling offense pct",
-          "mean_abs_shap": 0.2427,
-          "mean_shap": -0.0099,
-          "share": 0.1182
+          "mean_abs_shap": 0.2422,
+          "mean_shap": -0.0103,
+          "share": 0.1181
         },
         {
           "feature": "roll_st_pct",
           "label": "Rolling st pct",
-          "mean_abs_shap": 0.2354,
+          "mean_abs_shap": 0.2366,
           "mean_shap": -0.0847,
-          "share": 0.1147
+          "share": 0.1154
         },
         {
           "feature": "missed_prior_4",
           "label": "Missed Prior 4",
           "mean_abs_shap": 0.1377,
-          "mean_shap": -0.0093,
-          "share": 0.0671
+          "mean_shap": -0.0097,
+          "share": 0.0672
         },
         {
           "feature": "roll_fantasy_points",
           "label": "Rolling fantasy points",
-          "mean_abs_shap": 0.1202,
-          "mean_shap": -0.023,
-          "share": 0.0585
+          "mean_abs_shap": 0.1194,
+          "mean_shap": -0.0222,
+          "share": 0.0583
         },
         {
           "feature": "trend_offense_pct",
           "label": "Trend Offense Pct",
-          "mean_abs_shap": 0.1143,
-          "mean_shap": 0.0101,
-          "share": 0.0557
+          "mean_abs_shap": 0.1134,
+          "mean_shap": 0.0097,
+          "share": 0.0553
         },
         {
           "feature": "roll_yards",
           "label": "Rolling yards",
-          "mean_abs_shap": 0.1021,
-          "mean_shap": -0.0158,
-          "share": 0.0497
+          "mean_abs_shap": 0.1034,
+          "mean_shap": -0.0161,
+          "share": 0.0504
         },
         {
           "feature": "trend_targets",
           "label": "Trend Targets",
-          "mean_abs_shap": 0.0853,
+          "mean_abs_shap": 0.0854,
           "mean_shap": -0.011,
           "share": 0.0416
         },
         {
           "feature": "roll_st_snaps",
           "label": "Rolling st snaps",
-          "mean_abs_shap": 0.0811,
-          "mean_shap": -0.0228,
-          "share": 0.0395
+          "mean_abs_shap": 0.0798,
+          "mean_shap": -0.0222,
+          "share": 0.0389
         },
         {
           "feature": "team_carries_roll4",
           "label": "Team Carries Roll4",
-          "mean_abs_shap": 0.0615,
-          "mean_shap": -0.0119,
-          "share": 0.0299
+          "mean_abs_shap": 0.0616,
+          "mean_shap": -0.0118,
+          "share": 0.03
         },
         {
           "feature": "team_pass_attempts_roll4",
           "label": "Team Pass Attempts Roll4",
-          "mean_abs_shap": 0.0611,
+          "mean_abs_shap": 0.061,
           "mean_shap": -0.008,
           "share": 0.0298
         },
         {
           "feature": "team_qb_starts_prior4",
           "label": "Team QB Starts Prior4",
-          "mean_abs_shap": 0.059,
-          "mean_shap": 0.0031,
-          "share": 0.0287
+          "mean_abs_shap": 0.0579,
+          "mean_shap": 0.0045,
+          "share": 0.0282
         },
         {
           "feature": "rest_days",
           "label": "Rest days",
           "mean_abs_shap": 0.0393,
-          "mean_shap": -0.0054,
+          "mean_shap": -0.0053,
           "share": 0.0192
         },
         {
           "feature": "team_off_epa_roll4",
           "label": "Team Off EPA Roll4",
-          "mean_abs_shap": 0.039,
-          "mean_shap": 0.0036,
+          "mean_abs_shap": 0.0389,
+          "mean_shap": 0.0033,
           "share": 0.019
         },
         {
           "feature": "trend_fantasy_points",
           "label": "Trend Fantasy Points",
-          "mean_abs_shap": 0.0373,
-          "mean_shap": -0.0195,
-          "share": 0.0182
+          "mean_abs_shap": 0.0369,
+          "mean_shap": -0.0192,
+          "share": 0.018
         },
         {
           "feature": "weeks_since_last_game",
           "label": "Weeks Since Last Game",
-          "mean_abs_shap": 0.0362,
+          "mean_abs_shap": 0.0361,
           "mean_shap": -0.0049,
           "share": 0.0176
         },
         {
           "feature": "roll_receptions",
           "label": "Rolling receptions",
-          "mean_abs_shap": 0.0361,
-          "mean_shap": -0.0014,
-          "share": 0.0176
+          "mean_abs_shap": 0.0358,
+          "mean_shap": -0.0019,
+          "share": 0.0175
         },
         {
           "feature": "team_points_roll4",
@@ -15552,16 +15552,16 @@
         {
           "feature": "opp_def_rating",
           "label": "Opponent defense rating",
-          "mean_abs_shap": 0.0288,
+          "mean_abs_shap": 0.0275,
           "mean_shap": 0.0042,
-          "share": 0.014
+          "share": 0.0134
         },
         {
           "feature": "roll_offense_snaps",
           "label": "Rolling offense snaps",
-          "mean_abs_shap": 0.0214,
-          "mean_shap": -0.006,
-          "share": 0.0104
+          "mean_abs_shap": 0.0227,
+          "mean_shap": -0.0069,
+          "share": 0.0111
         }
       ],
       "players": [
@@ -15577,49 +15577,49 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 8.0,
-              "shap": 1.9831
+              "shap": 2.0077
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.86,
-              "shap": 1.4879
+              "shap": 1.5535
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 11.025,
-              "shap": 1.2047
+              "shap": 1.1716
             },
             {
               "feature": "roll_yards",
               "label": "Rolling yards",
               "value": 55.5,
-              "shap": 0.7811
+              "shap": 0.8099
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.5684
+              "shap": 0.5458
             },
             {
               "feature": "team_qb_starts_prior4",
               "label": "Team QB Starts Prior4",
               "value": 3.0,
-              "shap": 0.4961
+              "shap": 0.5181
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 48.5,
-              "shap": 0.4957
+              "shap": 0.5009
             },
             {
               "feature": "roll_receptions",
               "label": "Rolling receptions",
               "value": 5.75,
-              "shap": 0.2361
+              "shap": 0.2826
             }
           ]
         },
@@ -15635,49 +15635,49 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 6.75,
-              "shap": 2.0529
+              "shap": 2.0384
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.805,
-              "shap": 1.6039
+              "shap": 1.6884
             },
             {
               "feature": "roll_yards",
               "label": "Rolling yards",
               "value": 62.25,
-              "shap": 0.6568
-            },
-            {
-              "feature": "roll_st_pct",
-              "label": "Rolling st pct",
-              "value": 0.0,
-              "shap": 0.6315
+              "shap": 0.6562
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 51.0,
-              "shap": 0.6282
+              "shap": 0.6099
+            },
+            {
+              "feature": "roll_st_pct",
+              "label": "Rolling st pct",
+              "value": 0.0,
+              "shap": 0.5423
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 11.475,
-              "shap": 0.4192
+              "shap": 0.421
             },
             {
               "feature": "trend_targets",
               "label": "Trend Targets",
               "value": 4.25,
-              "shap": 0.4109
+              "shap": 0.3896
             },
             {
               "feature": "roll_receptions",
               "label": "Rolling receptions",
               "value": 4.5,
-              "shap": 0.2479
+              "shap": 0.2563
             }
           ]
         },
@@ -15693,49 +15693,49 @@
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.865,
-              "shap": 1.823
+              "shap": 1.7222
             },
             {
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 3.75,
-              "shap": 1.4884
+              "shap": 1.457
             },
             {
               "feature": "roll_rushing_tds",
               "label": "Rolling rushing tds",
               "value": 0.75,
-              "shap": 0.865
+              "shap": 0.8754
             },
             {
               "feature": "roll_carries",
               "label": "Rolling carries",
               "value": 1.5,
-              "shap": 0.8142
+              "shap": 0.7809
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 9.275,
-              "shap": 0.6743
+              "shap": 0.7732
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 55.0,
-              "shap": 0.4902
+              "shap": 0.4855
             },
             {
               "feature": "trend_fantasy_points",
               "label": "Trend Fantasy Points",
               "value": 6.825,
-              "shap": 0.3947
+              "shap": 0.3967
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.3868
+              "shap": 0.3334
             }
           ]
         },
@@ -15751,49 +15751,49 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 6.75,
-              "shap": 1.9821
+              "shap": 2.0319
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.845,
-              "shap": 1.5275
-            },
-            {
-              "feature": "roll_offense_snaps",
-              "label": "Rolling offense snaps",
-              "value": 56.0,
-              "shap": 0.6201
+              "shap": 1.5127
             },
             {
               "feature": "roll_yards",
               "label": "Rolling yards",
               "value": 61.5,
-              "shap": 0.6113
+              "shap": 0.6197
+            },
+            {
+              "feature": "roll_offense_snaps",
+              "label": "Rolling offense snaps",
+              "value": 56.0,
+              "shap": 0.6035
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 10.075,
-              "shap": 0.5853
+              "shap": 0.5855
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.01,
-              "shap": 0.5279
+              "shap": 0.5215
             },
             {
               "feature": "roll_receptions",
               "label": "Rolling receptions",
               "value": 5.0,
-              "shap": 0.2479
+              "shap": 0.251
             },
             {
               "feature": "trend_targets",
               "label": "Trend Targets",
               "value": 2.25,
-              "shap": 0.2365
+              "shap": 0.2063
             }
           ]
         },
@@ -15809,49 +15809,49 @@
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.89,
-              "shap": 2.1169
+              "shap": 2.0694
             },
             {
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 5.5,
-              "shap": 1.8339
+              "shap": 1.8311
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0175,
-              "shap": 0.6702
+              "shap": 0.6923
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 6.5,
-              "shap": 0.583
+              "shap": 0.623
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 58.75,
-              "shap": 0.5162
+              "shap": 0.5173
             },
             {
               "feature": "trend_offense_pct",
               "label": "Trend Offense Pct",
               "value": 0.03,
-              "shap": 0.317
+              "shap": 0.2958
             },
             {
               "feature": "roll_st_snaps",
               "label": "Rolling st snaps",
               "value": 0.5,
-              "shap": 0.2557
+              "shap": 0.2597
             },
             {
-              "feature": "roll_yards",
-              "label": "Rolling yards",
-              "value": 36.25,
-              "shap": 0.1666
+              "feature": "trend_targets",
+              "label": "Trend Targets",
+              "value": 1.5,
+              "shap": 0.159
             }
           ]
         },
@@ -15867,49 +15867,49 @@
               "feature": "roll_targets",
               "label": "Rolling targets",
               "value": 6.25,
-              "shap": 2.0629
+              "shap": 2.0842
             },
             {
               "feature": "roll_offense_pct",
               "label": "Rolling offense pct",
               "value": 0.87,
-              "shap": 1.6456
-            },
-            {
-              "feature": "roll_yards",
-              "label": "Rolling yards",
-              "value": 55.25,
-              "shap": 0.629
+              "shap": 1.6269
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.0,
-              "shap": 0.5849
+              "shap": 0.6382
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 13.275,
-              "shap": 0.5686
+              "shap": 0.6192
+            },
+            {
+              "feature": "roll_yards",
+              "label": "Rolling yards",
+              "value": 55.25,
+              "shap": 0.6044
             },
             {
               "feature": "roll_offense_snaps",
               "label": "Rolling offense snaps",
               "value": 55.0,
-              "shap": 0.4805
+              "shap": 0.4674
             },
             {
               "feature": "roll_st_snaps",
               "label": "Rolling st snaps",
               "value": 0.0,
-              "shap": 0.3226
+              "shap": 0.3195
             },
             {
               "feature": "roll_receptions",
               "label": "Rolling receptions",
               "value": 3.5,
-              "shap": 0.1941
+              "shap": 0.1875
             }
           ]
         }
@@ -15924,86 +15924,107 @@
         {
           "feature": "roll_st_pct",
           "label": "Rolling st pct",
-          "mean_abs_shap": 0.2238,
-          "mean_shap": -0.0406,
-          "share": 0.1793
+          "mean_abs_shap": 0.2247,
+          "mean_shap": -0.0412,
+          "share": 0.1796
         },
         {
           "feature": "is_home",
           "label": "Home game",
-          "mean_abs_shap": 0.2135,
-          "mean_shap": -0.0015,
-          "share": 0.171
+          "mean_abs_shap": 0.2149,
+          "mean_shap": -0.0023,
+          "share": 0.1717
         },
         {
           "feature": "trend_fantasy_points",
           "label": "Trend Fantasy Points",
-          "mean_abs_shap": 0.1434,
-          "mean_shap": -0.0233,
-          "share": 0.1149
+          "mean_abs_shap": 0.1445,
+          "mean_shap": -0.021,
+          "share": 0.1155
         },
         {
           "feature": "roll_pat_made",
           "label": "Rolling pat made",
-          "mean_abs_shap": 0.1369,
-          "mean_shap": -0.0573,
-          "share": 0.1097
+          "mean_abs_shap": 0.1371,
+          "mean_shap": -0.058,
+          "share": 0.1096
         },
         {
           "feature": "roll_fantasy_points",
           "label": "Rolling fantasy points",
-          "mean_abs_shap": 0.1245,
-          "mean_shap": 0.0062,
-          "share": 0.0997
+          "mean_abs_shap": 0.1239,
+          "mean_shap": 0.0055,
+          "share": 0.099
         },
         {
           "feature": "rest_days",
           "label": "Rest days",
-          "mean_abs_shap": 0.1013,
-          "mean_shap": -0.0105,
-          "share": 0.0811
+          "mean_abs_shap": 0.1016,
+          "mean_shap": -0.0104,
+          "share": 0.0812
         },
         {
           "feature": "opp_def_rating",
           "label": "Opponent defense rating",
-          "mean_abs_shap": 0.0993,
-          "mean_shap": -0.0166,
-          "share": 0.0796
+          "mean_abs_shap": 0.0986,
+          "mean_shap": -0.0163,
+          "share": 0.0788
         },
         {
           "feature": "roll_fg_att",
           "label": "Rolling fg att",
-          "mean_abs_shap": 0.0761,
-          "mean_shap": -0.0258,
-          "share": 0.061
+          "mean_abs_shap": 0.0756,
+          "mean_shap": -0.026,
+          "share": 0.0605
         },
         {
           "feature": "roll_pat_att",
           "label": "Rolling pat att",
-          "mean_abs_shap": 0.0594,
-          "mean_shap": -0.0143,
-          "share": 0.0476
+          "mean_abs_shap": 0.0592,
+          "mean_shap": -0.0142,
+          "share": 0.0473
         },
         {
           "feature": "roll_st_snaps",
           "label": "Rolling st snaps",
-          "mean_abs_shap": 0.0358,
-          "mean_shap": 0.012,
-          "share": 0.0286
+          "mean_abs_shap": 0.0364,
+          "mean_shap": 0.0119,
+          "share": 0.0291
         },
         {
           "feature": "roll_fg_made",
           "label": "Rolling fg made",
-          "mean_abs_shap": 0.028,
-          "mean_shap": 0.0038,
-          "share": 0.0224
+          "mean_abs_shap": 0.0281,
+          "mean_shap": 0.004,
+          "share": 0.0225
         },
         {
           "feature": "div_game",
           "label": "Div Game",
-          "mean_abs_shap": 0.0064,
-          "mean_shap": -0.0027,
-          "share": 0.0051
+          "mean_abs_shap": 0.0066,
+          "mean_shap": -0.0024,
+          "share": 0.0052
+        },
+        {
+          "feature": "team_carries_roll4",
+          "label": "Team Carries Roll4",
+          "mean_abs_shap": 0.0,
+          "mean_shap": -0.0,
+          "share": 0.0
+        },
+        {
+          "feature": "team_pass_attempts_roll4",
+          "label": "Team Pass Attempts Roll4",
+          "mean_abs_shap": 0.0,
+          "mean_shap": -0.0,
+          "share": 0.0
+        },
+        {
+          "feature": "team_plays_roll4",
+          "label": "Team Plays Roll4",
+          "mean_abs_shap": 0.0,
+          "mean_shap": -0.0,
+          "share": 0.0
         }
       ],
       "players": [
@@ -16019,49 +16040,49 @@
               "feature": "trend_fantasy_points",
               "label": "Trend Fantasy Points",
               "value": 5.75,
-              "shap": 0.8579
+              "shap": 0.8639
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 1.0,
-              "shap": 0.3149
+              "shap": 0.3239
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.375,
-              "shap": -0.2657
+              "shap": -0.287
             },
             {
               "feature": "roll_pat_made",
               "label": "Rolling pat made",
               "value": 2.5,
-              "shap": 0.2104
+              "shap": 0.2143
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 6.25,
-              "shap": -0.1149
+              "shap": -0.105
             },
             {
               "feature": "rest_days",
               "label": "Rest days",
               "value": 6.0,
-              "shap": -0.0916
-            },
-            {
-              "feature": "roll_fg_att",
-              "label": "Rolling fg att",
-              "value": 1.5,
-              "shap": 0.0385
+              "shap": -0.0923
             },
             {
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 9.75,
-              "shap": 0.0343
+              "shap": 0.0344
+            },
+            {
+              "feature": "roll_fg_att",
+              "label": "Rolling fg att",
+              "value": 1.5,
+              "shap": 0.0336
             }
           ]
         },
@@ -16077,49 +16098,49 @@
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.41,
-              "shap": 0.6134
+              "shap": 0.6119
             },
             {
               "feature": "trend_fantasy_points",
               "label": "Trend Fantasy Points",
               "value": 0.75,
-              "shap": -0.204
+              "shap": -0.2007
             },
             {
               "feature": "roll_pat_made",
               "label": "Rolling pat made",
               "value": 3.5,
-              "shap": 0.1765
+              "shap": 0.1696
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 1.0,
-              "shap": 0.134
+              "shap": 0.1397
             },
             {
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 11.5,
-              "shap": 0.0757
+              "shap": 0.0736
             },
             {
               "feature": "rest_days",
               "label": "Rest days",
               "value": 7.0,
-              "shap": -0.0559
+              "shap": -0.0562
             },
             {
               "feature": "roll_st_snaps",
               "label": "Rolling st snaps",
               "value": 11.75,
-              "shap": 0.0314
+              "shap": 0.0299
             },
             {
               "feature": "roll_fg_att",
               "label": "Rolling fg att",
               "value": 1.75,
-              "shap": -0.0173
+              "shap": -0.0167
             }
           ]
         },
@@ -16135,25 +16156,25 @@
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 11.5,
-              "shap": 0.4377
+              "shap": 0.4356
             },
             {
               "feature": "trend_fantasy_points",
               "label": "Trend Fantasy Points",
               "value": 4.0,
-              "shap": 0.394
+              "shap": 0.3895
             },
             {
               "feature": "rest_days",
               "label": "Rest days",
               "value": 14.0,
-              "shap": 0.2075
+              "shap": 0.2119
             },
             {
               "feature": "roll_pat_made",
               "label": "Rolling pat made",
               "value": 2.0,
-              "shap": -0.1645
+              "shap": -0.162
             },
             {
               "feature": "roll_fg_att",
@@ -16165,19 +16186,19 @@
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.3275,
-              "shap": -0.1106
+              "shap": -0.1072
             },
             {
               "feature": "roll_pat_att",
               "label": "Rolling pat att",
               "value": 2.0,
-              "shap": -0.0613
+              "shap": -0.0601
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 0.0,
-              "shap": 0.0564
+              "shap": 0.0542
             }
           ]
         },
@@ -16193,49 +16214,49 @@
               "feature": "is_home",
               "label": "Home game",
               "value": 1.0,
-              "shap": 0.3079
+              "shap": 0.2966
             },
             {
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 4.25,
-              "shap": 0.2003
+              "shap": 0.2013
             },
             {
               "feature": "roll_pat_made",
               "label": "Rolling pat made",
               "value": 2.25,
-              "shap": 0.1081
+              "shap": 0.1079
             },
             {
               "feature": "rest_days",
               "label": "Rest days",
               "value": 7.0,
-              "shap": -0.0887
+              "shap": -0.0812
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 6.75,
-              "shap": -0.0813
+              "shap": -0.0807
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.3775,
-              "shap": 0.0364
+              "shap": 0.0352
             },
             {
               "feature": "roll_st_snaps",
               "label": "Rolling st snaps",
               "value": 9.25,
-              "shap": 0.0264
+              "shap": 0.0274
             },
             {
               "feature": "roll_pat_att",
               "label": "Rolling pat att",
               "value": 2.5,
-              "shap": 0.0138
+              "shap": 0.0147
             }
           ]
         },
@@ -16251,49 +16272,49 @@
               "feature": "trend_fantasy_points",
               "label": "Trend Fantasy Points",
               "value": 5.25,
-              "shap": 0.8037
+              "shap": 0.8083
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 1.0,
-              "shap": 0.3431
+              "shap": 0.3432
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.36,
-              "shap": -0.2987
+              "shap": -0.2972
             },
             {
               "feature": "roll_pat_made",
               "label": "Rolling pat made",
               "value": 2.25,
-              "shap": 0.1891
+              "shap": 0.19
             },
             {
               "feature": "roll_st_snaps",
               "label": "Rolling st snaps",
               "value": 11.0,
-              "shap": -0.132
+              "shap": -0.1316
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 9.75,
-              "shap": -0.1257
+              "shap": -0.131
             },
             {
               "feature": "roll_fg_att",
               "label": "Rolling fg att",
               "value": 2.75,
-              "shap": -0.1115
+              "shap": -0.1089
             },
             {
               "feature": "rest_days",
               "label": "Rest days",
               "value": 7.0,
-              "shap": -0.093
+              "shap": -0.0925
             }
           ]
         },
@@ -16309,49 +16330,49 @@
               "feature": "roll_pat_made",
               "label": "Rolling pat made",
               "value": 3.75,
-              "shap": 0.2982
+              "shap": 0.2931
             },
             {
               "feature": "roll_st_pct",
               "label": "Rolling st pct",
               "value": 0.2,
-              "shap": -0.2163
+              "shap": -0.2167
             },
             {
               "feature": "is_home",
               "label": "Home game",
               "value": 1.0,
-              "shap": 0.2053
+              "shap": 0.2108
             },
             {
               "feature": "opp_def_rating",
               "label": "Opponent defense rating",
               "value": 7.25,
-              "shap": 0.0966
+              "shap": 0.0942
             },
             {
               "feature": "roll_st_snaps",
               "label": "Rolling st snaps",
               "value": 5.5,
-              "shap": 0.076
+              "shap": 0.0746
             },
             {
               "feature": "roll_pat_att",
               "label": "Rolling pat att",
               "value": 4.0,
-              "shap": 0.0698
+              "shap": 0.0691
             },
             {
               "feature": "roll_fantasy_points",
               "label": "Rolling fantasy points",
               "value": 7.5,
-              "shap": -0.0625
+              "shap": -0.0643
             },
             {
-              "feature": "rest_days",
-              "label": "Rest days",
-              "value": 7.0,
-              "shap": 0.0215
+              "feature": "roll_fg_att",
+              "label": "Rolling fg att",
+              "value": 1.5,
+              "shap": 0.0249
             }
           ]
         }
