@@ -952,6 +952,8 @@ function callLineNow(call, entry) {
     return entry.price ? `price ${Number(entry.price).toFixed(2)}` : null;
   }
   if (entry.line === null || entry.line === undefined) return null;
+  // A total is a number of points, never a signed handicap.
+  if (call.market === 'total') return `${call.team} ${entry.line}`;
   const line = `${entry.line > 0 ? '+' : ''}${entry.line}`;
   // Name the team here: TEN@DET shows DET -11.5 → DET -9.5, while a home
   // dog moving the other way shows SEA -7 → SEA +9.5 rather than a bare "+9.5".
