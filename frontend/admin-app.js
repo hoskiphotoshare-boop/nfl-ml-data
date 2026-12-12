@@ -437,6 +437,11 @@
               ? `${(calls.mean_edge_delta * 100).toFixed(2)} pp`
               : "—"
           } (closing − first sight)`,
+          calls.open_calls_moved_against
+            ? `${calls.open_calls_moved_against} open call${
+                calls.open_calls_moved_against === 1 ? "" : "s"
+              } moved against — kept open, not voided`
+            : "No open call has moved against it",
         ]));
         elm.appendChild(card("Futures board", [
           `mean |edge| ${((futures.mean_abs_edge ?? 0) * 100).toFixed(1)} pp`,

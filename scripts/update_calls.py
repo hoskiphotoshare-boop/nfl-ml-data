@@ -202,6 +202,33 @@ def update_closing(games: list[dict], existing: dict, now: datetime) -> int:
             call["edge_delta"] = round(
                 float(call["closing_edge"]) - float(call["edge_first"]), 4
             )
+        # A call already in the ledger is never voided by a later move, but the
+        # record should say so instead of looking silent. Only the move against
+        # the called side is stored; a line that recovers clears the note.
+        movement = entry.get("movement") or {}
+        if movement.get("against"):
+            note = {
+                "against": True,
+                "reason": movement.get("reason"),
+                "market": call.get("market"),
+                "side": call.get("side"),
+                "line_at_call": call.get("line"),
+                "line_now": entry.get("line"),
+                "price_at_call": call.get("price"),
+                "price_now": entry.get("price"),
+                "checked_at": now.isoformat(),
+            }
+            previous = call.get("movement_since_call") or {}
+            if (
+                previous.get("reason"),
+                previous.get("line_now"),
+                previous.get("price_now"),
+            ) != (note["reason"], note["line_now"], note["price_now"]):
+                call["movement_since_call"] = note
+                changed = True
+        elif call.get("movement_since_call"):
+            call.pop("movement_since_call", None)
+            changed = True
         if changed:
             call["closing_at"] = now.isoformat()
             updated += 1
@@ -379,12 +406,31 @@ def summarize(calls: list[dict]) -> dict:
     recent = sorted(
         graded, key=lambda call: call.get("graded_at") or "", reverse=True
     )[:12]
+    open_calls = [call for call in calls if call.get("status") == "open"]
+    moved_open = [
+        call
+        for call in open_calls
+        if (call.get("movement_since_call") or {}).get("against")
+    ]
     return {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "calls": len(calls),
         "graded": len(graded),
-        "open": sum(1 for call in calls if call.get("status") == "open"),
+        "open": len(open_calls),
         "void": len(voided),
+        "open_calls_moved_against": len(moved_open),
+        "open_calls_moved_against_detail": [
+            {
+                "call_id": call.get("call_id"),
+                "game_id": call.get("game_id"),
+                "market": call.get("market"),
+                "side": call.get("side"),
+                "team": call.get("team"),
+                "line": call.get("line"),
+                "reason": (call.get("movement_since_call") or {}).get("reason"),
+            }
+            for call in moved_open
+        ],
         "wins": wins,
         "losses": losses,
         "pushes": pushes,

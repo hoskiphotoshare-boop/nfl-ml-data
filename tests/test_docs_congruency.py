@@ -139,6 +139,18 @@ def test_severe_weather_alerts_are_clickable_explainers():
         assert claim in app, f"badge explainer lost its call-impact claim: {claim}"
 
 
+def test_open_call_movement_note_is_rendered():
+    """An open call whose line moved must say so on the card, and say it is not voided."""
+    app = (ROOT / "frontend" / "app.js").read_text(encoding="utf-8")
+    assert "calls_history.json" in app
+    assert "openCallNote" in app
+    assert "state.openCallByGame" in app
+    assert "Tracked call" in app
+    assert "Not voided" in app
+    assert "stays open and is graded at the final score" in app
+    assert "movement.against" in app
+
+
 def test_admin_health_payload_stays_in_scope():
     """The diagnostics section must not read the health payload's local ``h``.
 

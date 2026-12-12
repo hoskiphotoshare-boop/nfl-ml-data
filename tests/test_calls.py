@@ -262,6 +262,99 @@ def test_closing_updates_model_probability_and_edge(monkeypatch):
     assert call["edge_delta"] == -0.02
 
 
+def _open_call(market="spread", side="home", line=-11.5, price=1.83):
+    return {
+        "call_id": "x",
+        "game_id": "g",
+        "status": "open",
+        "kickoff": "2026-11-29T18:00:00+00:00",
+        "market": market,
+        "side": side,
+        "team": "DET",
+        "line": line,
+        "price": price,
+        "edge": 0.10,
+        "edge_first": 0.10,
+    }
+
+
+def _market_game(movement):
+    return [
+        {
+            "game_id": "g",
+            "markets": {
+                "spread": {
+                    "side": "home",
+                    "team": "DET",
+                    "line": -9.0,
+                    "price": 1.95,
+                    "model_prob": 0.58,
+                    "market_prob": 0.5,
+                    "edge": 0.08,
+                    "movement": movement,
+                }
+            },
+        }
+    ]
+
+
+def test_closing_records_line_moved_since_open_call(monkeypatch):
+    call = _open_call()
+    existing = {"x": call}
+    games = _market_game(
+        {"against": True, "reason": "home line moved +2.5", "spread_move": 2.5}
+    )
+    now = update_calls.datetime(2026, 11, 26, 12, 0, tzinfo=update_calls.timezone.utc)
+    monkeypatch.setattr(
+        update_calls,
+        "parse_time",
+        lambda value: update_calls.datetime(
+            2026, 11, 29, 18, 0, tzinfo=update_calls.timezone.utc
+        ),
+    )
+    update_calls.update_closing(games, existing, now)
+    note = call["movement_since_call"]
+    assert note["against"] is True
+    assert note["reason"] == "home line moved +2.5"
+    assert note["line_at_call"] == -11.5
+    assert note["line_now"] == -9.0
+    assert note["checked_at"] == now.isoformat()
+
+
+def test_closing_clears_note_when_line_recovers(monkeypatch):
+    call = _open_call()
+    call["movement_since_call"] = {
+        "against": True,
+        "reason": "home line moved +2.5",
+        "line_now": -9.0,
+    }
+    existing = {"x": call}
+    games = _market_game({"against": False, "reason": None, "spread_move": 0.0})
+    now = update_calls.datetime(2026, 11, 26, 12, 0, tzinfo=update_calls.timezone.utc)
+    monkeypatch.setattr(
+        update_calls,
+        "parse_time",
+        lambda value: update_calls.datetime(
+            2026, 11, 29, 18, 0, tzinfo=update_calls.timezone.utc
+        ),
+    )
+    update_calls.update_closing(games, existing, now)
+    assert "movement_since_call" not in call
+
+
+def test_summary_counts_open_calls_moved_against():
+    moved = _open_call()
+    moved["movement_since_call"] = {"against": True, "reason": "home line moved +2.5"}
+    still = _open_call()
+    still["call_id"] = "y"
+    still["game_id"] = "h"
+    summary = update_calls.summarize([moved, still])
+    assert summary["open"] == 2
+    assert summary["open_calls_moved_against"] == 1
+    assert summary["open_calls_moved_against_detail"][0]["call_id"] == "x"
+    assert summary["open_calls_moved_against_detail"][0]["reason"] == "home line moved +2.5"
+
+
 def test_grade_pick_archived_game_not_in_market():
     now = update_calls.datetime(2026, 11, 27, 5, 0, tzinfo=update_calls.timezone.utc)
     pick = {

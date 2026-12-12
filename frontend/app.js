@@ -66,6 +66,7 @@ const state = {
   scoresById: new Map(),
   resultGames: [],
   pickById: new Map(),
+  openCallByGame: new Map(),
   lastFinalIds: new Set(),
   finalsInitialized: false,
   weekFilterBeforeResults: null,
@@ -934,6 +935,61 @@ function marketPick(entry) {
   return `${teamAbbr(entry.team)}${line}`;
 }
 
+function callSelectionLabel(call) {
+  if (!call) return '—';
+  if (call.market === 'ml') return `${teamAbbr(call.team)} moneyline`;
+  if (call.market === 'total') return `${call.team} ${call.line}`;
+  const line =
+    call.line !== null && call.line !== undefined
+      ? ` ${call.line > 0 ? '+' : ''}${call.line}`
+      : '';
+  return `${teamAbbr(call.team)}${line}`;
+}
+
+function callLineNow(call, entry) {
+  if (!entry) return null;
+  if (call.market === 'ml') {
+    return entry.price ? `price ${Number(entry.price).toFixed(2)}` : null;
+  }
+  if (entry.line === null || entry.line === undefined) return null;
+  const line = `${entry.line > 0 ? '+' : ''}${entry.line}`;
+  // The selection label already names the team; the line change is the point.
+  return call.market === 'total' ? `${call.team} ${entry.line}` : line;
+}
+
+function openCallNote(game, market) {
+  if (!game || completedScore(game.game_id)) return null;
+  const call = state.openCallByGame?.get(game.game_id);
+  if (!call) return null;
+  const entry = market && market.markets ? market.markets[call.market] : null;
+  const movement = entry && entry.movement;
+  if (!movement || !movement.against) return null;
+
+  const note = el('div', 'call-note');
+  note.appendChild(el('span', 'call-note-k', 'Tracked call'));
+  const taken = call.snapshot_at ? new Date(call.snapshot_at) : null;
+  const takenLabel =
+    taken && !Number.isNaN(taken.getTime())
+      ? taken.toLocaleDateString(undefined, { month: 'short', day: 'numeric' })
+      : null;
+  note.appendChild(
+    document.createTextNode(
+      ` ${callSelectionLabel(call)} at ${call.price ? Number(call.price).toFixed(2) : '—'}${
+        takenLabel ? ` (${takenLabel})` : ''
+      }. ${(movement.reason || 'Line moved').replace(/^./, (c) => c.toUpperCase())} since.`
+    )
+  );
+  const nowLine = callLineNow(call, entry);
+  if (nowLine) note.appendChild(document.createTextNode(` Now ${nowLine}.`));
+  note.appendChild(el('span', 'call-note-k', 'Not voided'));
+  note.appendChild(
+    document.createTextNode(' — the call stays open and is graded at the final score.')
+  );
+  note.title =
+    'The model call was snapshotted before this line moved. Moved lines cannot start a new call, but an existing call is never silently changed or voided.';
+  return note;
+}
+
 function edgePoints(edge) {
   if (edge === undefined || edge === null || Number.isNaN(edge)) return '—';
   return `${edge >= 0 ? '+' : ''}${(edge * 100).toFixed(1)} pp`;
@@ -1659,6 +1715,9 @@ function gameCard(game, rank) {
   card.appendChild(meta);
 
   if (market && market.markets) card.appendChild(edgeGrid(market, best, game));
+
+  const callNote = openCallNote(game, market);
+  if (callNote) card.appendChild(callNote);
 
   const sp = game.stat_projection;
   if (sp) {
@@ -3654,6 +3713,7 @@ async function loadAll() {
       meta,
       gamePicks,
       gameContext,
+      callsHistory,
     ] = await Promise.all([
       loadGames(),
       fetchJSON('players_week.json'),
@@ -3664,6 +3724,7 @@ async function loadAll() {
       fetchJSON('meta.json').catch(() => null),
       fetchJSON('game_picks.json').catch(() => ({ games: [] })),
       fetchReport('game_context.json').catch(() => null),
+      fetchJSON('calls_history.json').catch(() => []),
     ]);
 
     state.games = games || [];
@@ -3683,6 +3744,11 @@ async function loadAll() {
     state.gamesById = new Map(state.games.map((g) => [g.game_id, g]));
     const archivedGames = gamePicks?.games || [];
     state.pickById = new Map(archivedGames.map((g) => [g.game_id, g]));
+    state.openCallByGame = new Map(
+      (Array.isArray(callsHistory) ? callsHistory : [])
+        .filter((call) => call && call.status === 'open' && call.game_id)
+        .map((call) => [call.game_id, call])
+    );
     state.resultGames = archivedGames.filter((g) => g && g.final && g.grades);
     // Extend gamesById with archived entries so drilldown/picks resolve.
     archivedGames.forEach((g) => {
