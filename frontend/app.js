@@ -953,8 +953,9 @@ function callLineNow(call, entry) {
   }
   if (entry.line === null || entry.line === undefined) return null;
   const line = `${entry.line > 0 ? '+' : ''}${entry.line}`;
-  // The selection label already names the team; the line change is the point.
-  return call.market === 'total' ? `${call.team} ${entry.line}` : line;
+  // Name the team here: TEN@DET shows DET -11.5 → DET -9.5, while a home
+  // dog moving the other way shows SEA -7 → SEA +9.5 rather than a bare "+9.5".
+  return `${teamAbbr(call.team)} ${line}`;
 }
 
 function openCallNote(game, market) {
