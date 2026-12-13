@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-13T13:05:13.618315+00:00",
+  "generated_at": "2026-12-13T16:34:47.198500+00:00",
   "match_backtest": {
     "accuracy": 0.6701807228915663,
     "log_loss": 0.6265602096873908,
@@ -16,22 +16,24 @@
   },
   "market": {
     "games": 30,
-    "outliers": 6,
+    "outliers": 8,
     "outlier_games": [
+      "2026_14_NO_CAR",
       "2026_14_DEN_NYJ",
       "2026_14_KC_CIN",
+      "2026_14_NYG_SEA",
       "2026_14_PIT_JAX",
       "2026_15_SF_LAC",
       "2026_15_CHI_BUF",
       "2026_15_IND_TEN"
     ],
-    "mean_abs_edge": 0.0822,
+    "mean_abs_edge": 0.0815,
     "max_abs_edge": 0.2508,
     "blend_conflicts": 1
   },
   "futures": {
-    "mean_abs_edge": 0.0072,
-    "max_abs_edge": 0.0312,
+    "mean_abs_edge": 0.008,
+    "max_abs_edge": 0.031,
     "teams_matched": 28
   },
   "calls": {
@@ -245,7 +247,7 @@
     "games_with_forecast": 36,
     "games_missing": 28,
     "games_severe": 4,
-    "games_wet_only": 4,
+    "games_wet_only": 2,
     "games": 78
   },
   "injuries": {
@@ -261,11 +263,11 @@
     "rows": 28075
   },
   "odds": {
-    "fetched_at": "2026-12-13T13:04:02.576488+00:00",
+    "fetched_at": "2026-12-13T16:33:49.880643+00:00",
     "events": 30,
     "credits": 3,
-    "requests_used": 128,
-    "requests_remaining": 372,
+    "requests_used": 131,
+    "requests_remaining": 369,
     "month": "2026-12",
     "monthly_budget": 400,
     "next_reset": "2027-01-01T00:00:00+00:00",
@@ -279,13 +281,13 @@
     "requests_remaining": 375
   },
   "line_movement": {
-    "snapshots": 53,
+    "snapshots": 54,
     "games": 63,
     "summary": {
       "games_with_movement": 63,
-      "mean_abs_spread_move": 0.972,
+      "mean_abs_spread_move": 0.96,
       "max_abs_spread_move": 5.0,
-      "mean_abs_total_move": 1.429,
+      "mean_abs_total_move": 1.44,
       "max_abs_total_move": 8.0,
       "closing_snapshots": 16
     }
