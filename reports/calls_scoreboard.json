@@ -1,20 +1,11 @@
 {
-  "generated_at": "2026-12-14T00:54:27.684579+00:00",
+  "generated_at": "2026-12-14T11:04:05.599146+00:00",
   "calls": 60,
-  "graded": 41,
-  "open": 18,
+  "graded": 42,
+  "open": 17,
   "void": 1,
-  "open_calls_moved_against": 4,
+  "open_calls_moved_against": 3,
   "open_calls_moved_against_detail": [
-    {
-      "call_id": "2026_14_BUF_GB_best",
-      "game_id": "2026_14_BUF_GB",
-      "market": "total",
-      "side": "under",
-      "team": "Under",
-      "line": 46.5,
-      "reason": "total rose 6.0"
-    },
     {
       "call_id": "2026_15_BAL_PIT_best",
       "game_id": "2026_15_BAL_PIT",
@@ -44,12 +35,12 @@
     }
   ],
   "wins": 23,
-  "losses": 18,
+  "losses": 19,
   "pushes": 0,
-  "win_rate": 0.561,
-  "roi": 0.1722,
-  "profit": 7.06,
-  "mean_edge_delta": -0.0346,
+  "win_rate": 0.5476,
+  "roi": 0.1443,
+  "profit": 6.06,
+  "mean_edge_delta": -0.0317,
   "by_market": {
     "spread": {
       "n": 11,
@@ -61,13 +52,13 @@
       "win_rate": 0.3636
     },
     "total": {
-      "n": 17,
+      "n": 18,
       "wins": 14,
-      "losses": 3,
+      "losses": 4,
       "pushes": 0,
-      "profit": 9.69,
-      "roi": 0.57,
-      "win_rate": 0.8235
+      "profit": 8.69,
+      "roi": 0.4828,
+      "win_rate": 0.7778
     },
     "ml": {
       "n": 13,
@@ -81,13 +72,13 @@
   },
   "by_edge": {
     "10%+": {
-      "n": 29,
+      "n": 30,
       "wins": 16,
-      "losses": 13,
+      "losses": 14,
       "pushes": 0,
-      "profit": 5.05,
-      "roi": 0.1741,
-      "win_rate": 0.5517
+      "profit": 4.05,
+      "roi": 0.135,
+      "win_rate": 0.5333
     },
     "5\u201310%": {
       "n": 11,
@@ -109,6 +100,51 @@
     }
   },
   "recent": [
+    {
+      "call_id": "2026_14_BUF_GB_best",
+      "game_id": "2026_14_BUF_GB",
+      "season": 2026,
+      "week": 14,
+      "away_team": "BUF",
+      "home_team": "GB",
+      "market": "total",
+      "side": "under",
+      "team": "Under",
+      "line": 46.5,
+      "price": 1.95,
+      "bookmaker": "fanduel",
+      "model_prob": 0.6222,
+      "market_prob": 0.5,
+      "edge": 0.1,
+      "kickoff": "2026-12-14T01:20:00Z",
+      "snapshot_at": "2026-12-01T22:35:40.133130+00:00",
+      "closing_line": 52.0,
+      "closing_price": 1.91,
+      "closing_at": "2026-12-14T00:54:27.268021+00:00",
+      "edge_first": 0.1,
+      "closing_model_prob": 0.6782,
+      "closing_market_prob": 0.5,
+      "closing_edge": 0.1782,
+      "edge_delta": 0.0782,
+      "status": "graded",
+      "result": "loss",
+      "profit": -1.0,
+      "graded_at": "2026-12-14T11:04:05.385462+00:00",
+      "movement_since_call": {
+        "against": true,
+        "reason": "total rose 6.0",
+        "market": "total",
+        "side": "under",
+        "line_at_call": 46.5,
+        "line_now": 52.0,
+        "price_at_call": 1.95,
+        "price_now": 1.91,
+        "checked_at": "2026-12-14T00:54:27.268021+00:00"
+      },
+      "final_home_score": 37,
+      "final_away_score": 40,
+      "final_source": "schedules"
+    },
     {
       "call_id": "2026_14_ATL_CLE_best",
       "game_id": "2026_14_ATL_CLE",
@@ -492,40 +528,6 @@
       "graded_at": "2026-12-14T00:54:27.268021+00:00",
       "final_home_score": 27,
       "final_away_score": 12,
-      "final_source": "schedules"
-    },
-    {
-      "call_id": "2026_14_NYG_SEA_best",
-      "game_id": "2026_14_NYG_SEA",
-      "season": 2026,
-      "week": 14,
-      "away_team": "NYG",
-      "home_team": "SEA",
-      "market": "spread",
-      "side": "home",
-      "team": "SEA",
-      "line": -7.0,
-      "price": 1.96,
-      "bookmaker": "fanduel",
-      "model_prob": 0.5418,
-      "market_prob": 0.5,
-      "edge": 0.0418,
-      "kickoff": "2026-12-13T21:25:00Z",
-      "snapshot_at": "2026-12-01T22:35:40.133130+00:00",
-      "closing_line": -7.5,
-      "closing_price": 1.91,
-      "closing_at": "2026-12-11T00:44:45.874172+00:00",
-      "edge_first": 0.0418,
-      "closing_model_prob": 0.5594,
-      "closing_market_prob": 0.5,
-      "closing_edge": 0.0594,
-      "edge_delta": 0.0176,
-      "status": "graded",
-      "result": "win",
-      "profit": 0.96,
-      "graded_at": "2026-12-14T00:54:27.268021+00:00",
-      "final_home_score": 38,
-      "final_away_score": 10,
       "final_source": "schedules"
     }
   ]
