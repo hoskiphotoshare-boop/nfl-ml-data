@@ -1,80 +1,69 @@
 {
-  "generated_at": "2026-12-15T12:06:24.006296+00:00",
-  "added": 1,
-  "ledger_entries": 524,
+  "generated_at": "2026-12-15T20:25:05.776638+00:00",
+  "added": 19,
+  "ledger_entries": 543,
   "all": {
     "status": "evaluated",
     "graded": 222,
+    "evaluated": 191,
     "by_position": {
-      "K": {
-        "n": 31,
-        "mae_base": 7.1968,
-        "mae_momentum": 7.1968,
-        "bias_base": -7.1968,
-        "bias_momentum": -7.1968,
-        "delta_mae": 0.0
-      },
       "QB": {
         "n": 34,
-        "mae_base": 7.6088,
-        "mae_momentum": 7.4891,
-        "bias_base": 1.9524,
-        "bias_momentum": 1.7785,
-        "delta_mae": -0.1197
+        "mae_base": 7.5876,
+        "mae_momentum": 7.5297,
+        "bias_base": 1.8935,
+        "bias_momentum": 1.7197,
+        "delta_mae": -0.0579
       },
       "RB": {
         "n": 52,
-        "mae_base": 5.0808,
-        "mae_momentum": 5.0858,
-        "bias_base": -1.2692,
-        "bias_momentum": -1.2162,
-        "delta_mae": 0.005
+        "mae_base": 5.2115,
+        "mae_momentum": 5.2162,
+        "bias_base": -0.3077,
+        "bias_momentum": -0.2546,
+        "delta_mae": 0.0046
       },
       "TE": {
         "n": 39,
-        "mae_base": 3.5846,
-        "mae_momentum": 3.5144,
-        "bias_base": -1.6718,
-        "bias_momentum": -1.6821,
-        "delta_mae": -0.0703
+        "mae_base": 3.4897,
+        "mae_momentum": 3.4503,
+        "bias_base": -0.0436,
+        "bias_momentum": -0.0538,
+        "delta_mae": -0.0395
       },
       "WR": {
         "n": 66,
-        "mae_base": 5.0697,
-        "mae_momentum": 5.0997,
-        "bias_base": -0.3909,
-        "bias_momentum": -0.4233,
-        "delta_mae": 0.03
+        "mae_base": 5.5242,
+        "mae_momentum": 5.5336,
+        "bias_base": 1.7152,
+        "bias_momentum": 1.6827,
+        "delta_mae": 0.0094
+      }
+    },
+    "not_evaluated": {
+      "K": {
+        "n": 31,
+        "reason": "momentum_not_applied"
       }
     },
     "pooled": {
-      "n": 222,
-      "mae_base": 5.4973,
-      "mae_momentum": 5.4767,
-      "bias_base": -1.4132,
-      "bias_momentum": -1.4388,
-      "delta_mae": -0.0206
+      "n": 191,
+      "mae_base": 5.391,
+      "mae_momentum": 5.3771,
+      "bias_base": 0.8371,
+      "bias_momentum": 0.8073,
+      "delta_mae": -0.0139
     },
     "flags": [
       {
-        "position": "K",
-        "reason": "bias",
-        "bias_momentum": -7.1968
-      },
-      {
         "position": "QB",
         "reason": "bias",
-        "bias_momentum": 1.7785
+        "bias_momentum": 1.7197
       },
       {
-        "position": "RB",
+        "position": "WR",
         "reason": "bias",
-        "bias_momentum": -1.2162
-      },
-      {
-        "position": "TE",
-        "reason": "bias",
-        "bias_momentum": -1.6821
+        "bias_momentum": 1.6827
       }
     ],
     "thresholds": {
@@ -89,76 +78,65 @@
     ],
     "status": "evaluated",
     "graded": 222,
+    "evaluated": 191,
     "by_position": {
-      "K": {
-        "n": 31,
-        "mae_base": 7.1968,
-        "mae_momentum": 7.1968,
-        "bias_base": -7.1968,
-        "bias_momentum": -7.1968,
-        "delta_mae": 0.0
-      },
       "QB": {
         "n": 34,
-        "mae_base": 7.6088,
-        "mae_momentum": 7.4891,
-        "bias_base": 1.9524,
-        "bias_momentum": 1.7785,
-        "delta_mae": -0.1197
+        "mae_base": 7.5876,
+        "mae_momentum": 7.5297,
+        "bias_base": 1.8935,
+        "bias_momentum": 1.7197,
+        "delta_mae": -0.0579
       },
       "RB": {
         "n": 52,
-        "mae_base": 5.0808,
-        "mae_momentum": 5.0858,
-        "bias_base": -1.2692,
-        "bias_momentum": -1.2162,
-        "delta_mae": 0.005
+        "mae_base": 5.2115,
+        "mae_momentum": 5.2162,
+        "bias_base": -0.3077,
+        "bias_momentum": -0.2546,
+        "delta_mae": 0.0046
       },
       "TE": {
         "n": 39,
-        "mae_base": 3.5846,
-        "mae_momentum": 3.5144,
-        "bias_base": -1.6718,
-        "bias_momentum": -1.6821,
-        "delta_mae": -0.0703
+        "mae_base": 3.4897,
+        "mae_momentum": 3.4503,
+        "bias_base": -0.0436,
+        "bias_momentum": -0.0538,
+        "delta_mae": -0.0395
       },
       "WR": {
         "n": 66,
-        "mae_base": 5.0697,
-        "mae_momentum": 5.0997,
-        "bias_base": -0.3909,
-        "bias_momentum": -0.4233,
-        "delta_mae": 0.03
+        "mae_base": 5.5242,
+        "mae_momentum": 5.5336,
+        "bias_base": 1.7152,
+        "bias_momentum": 1.6827,
+        "delta_mae": 0.0094
+      }
+    },
+    "not_evaluated": {
+      "K": {
+        "n": 31,
+        "reason": "momentum_not_applied"
       }
     },
     "pooled": {
-      "n": 222,
-      "mae_base": 5.4973,
-      "mae_momentum": 5.4767,
-      "bias_base": -1.4132,
-      "bias_momentum": -1.4388,
-      "delta_mae": -0.0206
+      "n": 191,
+      "mae_base": 5.391,
+      "mae_momentum": 5.3771,
+      "bias_base": 0.8371,
+      "bias_momentum": 0.8073,
+      "delta_mae": -0.0139
     },
     "flags": [
       {
-        "position": "K",
-        "reason": "bias",
-        "bias_momentum": -7.1968
-      },
-      {
         "position": "QB",
         "reason": "bias",
-        "bias_momentum": 1.7785
+        "bias_momentum": 1.7197
       },
       {
-        "position": "RB",
+        "position": "WR",
         "reason": "bias",
-        "bias_momentum": -1.2162
-      },
-      {
-        "position": "TE",
-        "reason": "bias",
-        "bias_momentum": -1.6821
+        "bias_momentum": 1.6827
       }
     ],
     "thresholds": {

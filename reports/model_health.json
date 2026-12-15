@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T12:06:25.249366+00:00",
+  "generated_at": "2026-12-15T20:25:11.446223+00:00",
   "match_backtest": {
     "accuracy": 0.6716306775874907,
     "log_loss": 0.6248106097492836,
@@ -16,17 +16,18 @@
   },
   "market": {
     "games": 16,
-    "outliers": 1,
-    "outlier_games": [
-      "2026_15_CHI_BUF"
-    ],
+    "outliers": 0,
+    "outlier_games": [],
     "mean_abs_edge": 0.0777,
     "max_abs_edge": 0.1734,
-    "blend_conflicts": 1
+    "blend_conflicts": 1,
+    "moved_not_callable": 21,
+    "moved_top_market": 7,
+    "moved_top_market_fell_back": 4
   },
   "futures": {
-    "mean_abs_edge": 0.0086,
-    "max_abs_edge": 0.0329,
+    "mean_abs_edge": 0.0095,
+    "max_abs_edge": 0.0393,
     "teams_matched": 26
   },
   "calls": {
@@ -40,6 +41,7 @@
     "roi": 0.163,
     "profit": 7.01,
     "mean_edge_delta": -0.0316,
+    "open_calls_moved_against": 6,
     "by_market": {
       "spread": {
         "n": 12,
@@ -158,82 +160,71 @@
     "pooled_mae_momentum": 3.933,
     "te_2026_base": 3.251,
     "te_2026_momentum": 3.218,
-    "players_with_delta": 211,
+    "players_with_delta": 209,
     "players": 250
   },
   "momentum_monitor": {
     "status": "evaluated",
     "graded": 222,
+    "evaluated": 191,
     "by_position": {
-      "K": {
-        "n": 31,
-        "mae_base": 7.1968,
-        "mae_momentum": 7.1968,
-        "bias_base": -7.1968,
-        "bias_momentum": -7.1968,
-        "delta_mae": 0.0
-      },
       "QB": {
         "n": 34,
-        "mae_base": 7.6088,
-        "mae_momentum": 7.4891,
-        "bias_base": 1.9524,
-        "bias_momentum": 1.7785,
-        "delta_mae": -0.1197
+        "mae_base": 7.5876,
+        "mae_momentum": 7.5297,
+        "bias_base": 1.8935,
+        "bias_momentum": 1.7197,
+        "delta_mae": -0.0579
       },
       "RB": {
         "n": 52,
-        "mae_base": 5.0808,
-        "mae_momentum": 5.0858,
-        "bias_base": -1.2692,
-        "bias_momentum": -1.2162,
-        "delta_mae": 0.005
+        "mae_base": 5.2115,
+        "mae_momentum": 5.2162,
+        "bias_base": -0.3077,
+        "bias_momentum": -0.2546,
+        "delta_mae": 0.0046
       },
       "TE": {
         "n": 39,
-        "mae_base": 3.5846,
-        "mae_momentum": 3.5144,
-        "bias_base": -1.6718,
-        "bias_momentum": -1.6821,
-        "delta_mae": -0.0703
+        "mae_base": 3.4897,
+        "mae_momentum": 3.4503,
+        "bias_base": -0.0436,
+        "bias_momentum": -0.0538,
+        "delta_mae": -0.0395
       },
       "WR": {
         "n": 66,
-        "mae_base": 5.0697,
-        "mae_momentum": 5.0997,
-        "bias_base": -0.3909,
-        "bias_momentum": -0.4233,
-        "delta_mae": 0.03
+        "mae_base": 5.5242,
+        "mae_momentum": 5.5336,
+        "bias_base": 1.7152,
+        "bias_momentum": 1.6827,
+        "delta_mae": 0.0094
+      }
+    },
+    "not_evaluated": {
+      "K": {
+        "n": 31,
+        "reason": "momentum_not_applied"
       }
     },
     "pooled": {
-      "n": 222,
-      "mae_base": 5.4973,
-      "mae_momentum": 5.4767,
-      "bias_base": -1.4132,
-      "bias_momentum": -1.4388,
-      "delta_mae": -0.0206
+      "n": 191,
+      "mae_base": 5.391,
+      "mae_momentum": 5.3771,
+      "bias_base": 0.8371,
+      "bias_momentum": 0.8073,
+      "delta_mae": -0.0139
     },
     "flags": [
       {
-        "position": "K",
-        "reason": "bias",
-        "bias_momentum": -7.1968
-      },
-      {
         "position": "QB",
         "reason": "bias",
-        "bias_momentum": 1.7785
+        "bias_momentum": 1.7197
       },
       {
-        "position": "RB",
+        "position": "WR",
         "reason": "bias",
-        "bias_momentum": -1.2162
-      },
-      {
-        "position": "TE",
-        "reason": "bias",
-        "bias_momentum": -1.6821
+        "bias_momentum": 1.6827
       }
     ],
     "thresholds": {
@@ -241,8 +232,8 @@
       "drift_mae": 0.15,
       "drift_bias": 0.5
     },
-    "tracked": 524,
-    "added": 1
+    "tracked": 543,
+    "added": 19
   },
   "player_weather": {
     "enabled": true,
@@ -269,7 +260,7 @@
   "weather": {
     "games_with_forecast": 24,
     "games_missing": 28,
-    "games_severe": 4,
+    "games_severe": 3,
     "games_wet_only": 0,
     "games": 64
   },
