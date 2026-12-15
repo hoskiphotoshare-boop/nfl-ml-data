@@ -13,9 +13,23 @@ from __future__ import annotations
 
 import json
 import os
+import sys
 from datetime import datetime, timezone
 
 import polars as pl
+
+# Running this file as a script puts ``scripts/`` on sys.path, not the repo
+# root, so ``from src.features import ...`` silently failed and the monitor
+# graded raw nflverse points (kickers read 0.0). Add the root explicitly.
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if ROOT not in sys.path:
+    sys.path.insert(0, ROOT)
+
+try:  # imported as a script from the repo root
+    from src.features import build_player_features
+except Exception as exc:  # pragma: no cover - degrade to raw scoring if unavailable
+    print(f"Scoring helper unavailable ({exc}); grading raw fantasy_points.")
+    build_player_features = None
 
 PLAYERS = "predictions/players_week.json"
 STATS = "data/player_stats_latest.parquet"
@@ -94,6 +108,27 @@ def _actuals() -> pl.DataFrame | None:
     required = {"player_id", "season", "week", "fantasy_points"}
     if not required.issubset(set(frame.columns)):
         return None
+    # Grade on the scoring the models were trained on. The raw nflverse
+    # ``fantasy_points`` column omits kicking entirely (every kicker reads 0.0)
+    # and uses a different formula for RB/WR/TE, so comparing against it
+    # measured the scoring mismatch, not the momentum layer. Kickoff
+    # ``build_player_features`` recomputes half-PPR including fg_made/pat_made.
+    # Only rebuild when the frame actually carries scoring inputs; a fixture
+    # with just a ``fantasy_points`` column keeps the raw values.
+    scoring_inputs = {
+        "passing_yards",
+        "rushing_yards",
+        "receptions",
+        "fg_made",
+        "pat_made",
+    }
+    if build_player_features is not None and scoring_inputs & set(frame.columns):
+        try:
+            frame = frame.with_columns(
+                build_player_features(frame)["fantasy_points"].alias("fantasy_points")
+            )
+        except Exception as exc:  # pragma: no cover - research guard
+            print(f"Scoring rebuild unavailable ({exc}); grading raw fantasy_points.")
     return (
         frame.filter(pl.col("fantasy_points").is_not_null())
         .group_by(["player_id", "season", "week"])
@@ -138,8 +173,24 @@ def summarize_entries(entries: list[dict]) -> dict:
             ),
         }
 
-    by_position = {group: metrics(rows) for group, rows in sorted(groups.items())}
-    pooled = metrics(graded)
+    # A position with no momentum applied has a structurally zero delta: base
+    # and momentum are the same number, so `delta_mae == 0` carries no
+    # information and any "bias" flag would describe the base model, not the
+    # momentum layer. K is exactly this case. Report such positions as not
+    # evaluated instead of flagging them.
+    evaluable = {
+        group: rows
+        for group, rows in groups.items()
+        if any(float(row.get("momentum_delta") or 0.0) != 0.0 for row in rows)
+    }
+    not_evaluated = {
+        group: {"n": len(rows), "reason": "momentum_not_applied"}
+        for group, rows in sorted(groups.items())
+        if group not in evaluable
+    }
+    by_position = {group: metrics(rows) for group, rows in sorted(evaluable.items())}
+    evaluated_rows = [row for group in sorted(evaluable) for row in evaluable[group]]
+    pooled = metrics(evaluated_rows)
     flags = []
     for group, values in by_position.items():
         if values.get("n", 0) < MIN_GROUP_N:
@@ -163,7 +214,9 @@ def summarize_entries(entries: list[dict]) -> dict:
     return {
         "status": "evaluated" if pooled.get("n", 0) >= MIN_GROUP_N else "monitor_only",
         "graded": len(graded),
+        "evaluated": len(evaluated_rows),
         "by_position": by_position,
+        "not_evaluated": not_evaluated,
         "pooled": pooled,
         "flags": flags,
         "thresholds": {

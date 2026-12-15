@@ -157,6 +157,11 @@ def main() -> None:
             "mean_abs_edge": market_summary.get("mean_abs_edge"),
             "max_abs_edge": market_summary.get("max_abs_edge"),
             "blend_conflicts": market_summary.get("blend_conflicts"),
+            "moved_not_callable": market_summary.get("moved_not_callable"),
+            "moved_top_market": market_summary.get("moved_top_market"),
+            "moved_top_market_fell_back": market_summary.get(
+                "moved_top_market_fell_back"
+            ),
         },
         "futures": {
             "mean_abs_edge": futures_summary.get("mean_abs_edge"),
@@ -174,6 +179,7 @@ def main() -> None:
             "roi": calls.get("roi"),
             "profit": calls.get("profit"),
             "mean_edge_delta": calls.get("mean_edge_delta"),
+            "open_calls_moved_against": calls.get("open_calls_moved_against"),
             "by_market": calls.get("by_market", {}),
             "by_edge": calls.get("by_edge", {}),
         },

@@ -119,6 +119,66 @@ def test_summarize_reports_base_and_momentum_metrics():
     assert report["by_position"]["WR"]["delta_mae"] == -0.5
 
 
+def test_position_without_momentum_is_not_evaluated():
+    """K has no momentum layer, so a base-vs-momentum flag would be a lie.
+
+    K entries carry momentum_delta 0.0 on every row (momentum is not applied to
+    kickers), which made ``delta_mae`` exactly 0 while the raw kicker actuals
+    (all zero in the stats file) produced a phantom "-7.2 bias" flag.
+    """
+    rows = [_entry("K", 7.2, 0.0, 0.0) for _ in range(31)]
+    rows += [_entry("QB", 20.0, 1.0, 22.0) for _ in range(21)]
+    report = summarize_entries(rows)
+    assert "K" not in report["by_position"]
+    assert report["not_evaluated"]["K"] == {"n": 31, "reason": "momentum_not_applied"}
+    assert not any(flag["position"] == "K" for flag in report["flags"])
+    # The pooled comparison is about momentum, so it uses evaluated rows only.
+    assert report["pooled"]["n"] == 21
+    assert report["graded"] == 52
+    assert report["evaluated"] == 21
+
+
+def test_actuals_use_the_trained_scoring_not_raw_kicker_zeroes(tmp_path, monkeypatch):
+    """Kicker points must be rebuilt from fg/pat, not read as 0.0.
+
+    nflverse's raw ``fantasy_points`` omits kicking entirely, so grading
+    against it measured a scoring mismatch for every position.
+    """
+    stats = [
+        {
+            "player_id": "k1",
+            "season": 2026,
+            "week": 14,
+            "position": "K",
+            "fantasy_points": 0.0,
+            "fg_made": 3,
+            "pat_made": 2,
+        }
+    ]
+    _configure(tmp_path, monkeypatch, [], stats=stats)
+    actuals = mm._actuals()
+    assert actuals is not None
+    row = actuals.filter(pl.col("player_id") == "k1").row(0, named=True)
+    assert row["actual"] == 3 * 3.0 + 2 * 1.0
+
+
+def test_script_mode_can_rebuild_scoring():
+    """`python scripts/monitor_momentum.py` must still import src.features.
+
+    Running the file as a script puts ``scripts/`` on sys.path, not the repo
+    root, so the scoring helper used to fail silently and the monitor graded
+    raw kicker zeroes. This runs the import exactly that way.
+    """
+    code = (
+        "import sys; sys.path.insert(0, 'scripts'); import monitor_momentum as m; "
+        "assert m.build_player_features is not None, 'scoring helper missing in script mode'"
+    )
+    result = subprocess.run(
+        [sys.executable, "-c", code], cwd=ROOT, capture_output=True, text=True
+    )
+    assert result.returncode == 0, result.stderr
+
+
 def test_small_sample_is_monitor_only():
     report = summarize_entries([_entry("QB", 20.0, 1.0, 21.0)])
     assert report["status"] == "monitor_only"

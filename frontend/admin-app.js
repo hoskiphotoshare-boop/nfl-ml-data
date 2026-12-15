@@ -414,6 +414,15 @@
           `${market.outliers ?? 0} of ${market.games ?? 0} games`,
           `mean |edge| ${((market.mean_abs_edge ?? 0) * 100).toFixed(1)} pp`,
           `max ${((market.max_abs_edge ?? 0) * 100).toFixed(1)} pp`,
+          market.moved_top_market
+            ? `${market.moved_top_market} game${
+                market.moved_top_market === 1 ? "" : "s"
+              } had the top edge blocked by a move${
+                market.moved_top_market_fell_back
+                  ? ` · ${market.moved_top_market_fell_back} fell back to a clean market`
+                  : ""
+              }`
+            : "No game had its top edge blocked by a move",
         ]));
         const calls = h.calls || {};
         elm.appendChild(card("Call record", [
@@ -493,6 +502,11 @@
                   : ""
               }`
             : "first grading after the tracked week's games and stats land",
+          momMon.not_evaluated && Object.keys(momMon.not_evaluated).length
+            ? `not evaluated: ${Object.entries(momMon.not_evaluated)
+                .map(([pos, v]) => `${pos} (n=${v.n}, momentum not applied)`)
+                .join(", ")}`
+            : `evaluated ${momMon.evaluated ?? 0} of ${momMon.graded ?? 0} graded`,
         ]));
         elm.appendChild(card("Weather", [
           `${h.weather?.games_with_forecast ?? 0} of ${h.weather?.games ?? 0} games`,

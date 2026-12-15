@@ -133,10 +133,27 @@ def test_severe_weather_alerts_are_clickable_explainers():
     # The explainer for each badge must say what it does to the call.
     for claim in (
         "cannot become this game",
+        "falls back to it",
         "blocks an Over total",
         "Any market without a warning badge is still eligible",
     ):
         assert claim in app, f"badge explainer lost its call-impact claim: {claim}"
+
+
+def test_admin_health_fields_are_published():
+    """Admin must not read a health key the builder never writes.
+
+    The "open calls moved against" line read h.calls.open_calls_moved_against
+    while build_health_report only published the raw summary, so admin said
+    "no open call has moved against it" while six had.
+    """
+    health = (ROOT / "scripts" / "build_health_report.py").read_text(encoding="utf-8")
+    for key in (
+        "open_calls_moved_against",
+        "moved_top_market",
+        "moved_top_market_fell_back",
+    ):
+        assert key in health, f"admin reads this health field but it is never published: {key}"
 
 
 def test_open_call_movement_note_is_rendered():

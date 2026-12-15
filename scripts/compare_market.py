@@ -490,18 +490,38 @@ def main() -> None:
             )
 
         best_market = None
+        moved_top_market = None
         if markets:
-            best_market = max(
-                markets, key=lambda key: markets[key].get("actionable_edge", -1)
+            ranked = sorted(
+                markets,
+                key=lambda key: markets[key].get("actionable_edge", -1),
+                reverse=True,
             )
-            if (markets[best_market].get("actionable_edge") or 0) <= 0:
+            top = ranked[0]
+            if (markets[top].get("actionable_edge") or 0) <= 0:
                 best_market = None
             # A line that moved against the model side is not a clean entry:
             # the edge is still shown, but it cannot become the game's call.
             # Stake already taken before the move is untouched (see
             # update_calls.py), which keeps the graded record honest.
-            if best_market and (markets[best_market].get("movement") or {}).get("against"):
-                best_market = None
+            elif (markets[top].get("movement") or {}).get("against"):
+                # The game is not blanked, though. Blanking it meant a moved
+                # total erased an untouched ML edge (2026-15 SF@LAC: the Under
+                # moved, LAC ML +7.3pp was clean), which took the callable
+                # board from 24/30 to 9/16 in one week. Fall back to the best
+                # market that has not moved.
+                moved_top_market = top
+                best_market = next(
+                    (
+                        key
+                        for key in ranked[1:]
+                        if (markets[key].get("actionable_edge") or 0) > 0
+                        and not (markets[key].get("movement") or {}).get("against")
+                    ),
+                    None,
+                )
+            else:
+                best_market = top
         best_edge = markets[best_market]["actionable_edge"] if best_market else None
         market_evs = [
             m["ev"]
@@ -543,6 +563,7 @@ def main() -> None:
                 "markets": markets,
                 "best_market": best_market,
                 "best_edge": best_edge,
+                "moved_top_market": moved_top_market,
                 "market_movement": movement,
                 "movement_against_any": any(
                     bool((entry.get("movement") or {}).get("against"))
@@ -628,6 +649,14 @@ def main() -> None:
         "suppressed_edges": sum(len(c.get("suppressed_edges", [])) for c in comparisons),
         "moved_not_callable": sum(
             len(c.get("moved_not_callable", [])) for c in comparisons
+        ),
+        "moved_top_market": sum(
+            1 for c in comparisons if c.get("moved_top_market")
+        ),
+        "moved_top_market_fell_back": sum(
+            1
+            for c in comparisons
+            if c.get("moved_top_market") and c.get("best_market")
         ),
         "best_market_counts": {
             key: sum(1 for c in comparisons if c.get("best_market") == key)

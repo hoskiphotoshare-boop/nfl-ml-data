@@ -125,6 +125,30 @@ def test_moved_market_keeps_its_edge_but_cannot_be_the_call(monkeypatch, tmp_pat
     assert game["best_market"] != "total", "a moved market must not become the call"
 
 
+def test_moved_top_market_falls_back_to_a_clean_market(monkeypatch, tmp_path):
+    """A moved line blocks that market, not the whole game.
+
+    2026-15 SF@LAC: the Under moved, LAC ML +7.3pp was untouched, and the
+    game went uncallable. The board lost 4 calls that way in one week.
+    """
+    game = _run(monkeypatch, tmp_path, MOVEMENT)
+    assert game["moved_top_market"] == "total", "the blocked market is recorded"
+    assert game["best_market"] is not None, "a clean market must still be callable"
+    assert game["best_market"] != "total"
+    assert game["markets"][game["best_market"]]["movement"]["against"] is False
+
+
+def test_every_market_moved_leaves_no_call(monkeypatch, tmp_path):
+    """When all three markets moved, there is nothing clean left to call."""
+    everything = {**MOVEMENT, "ml_move": -0.06, "spread_move": 3.0}
+    game = _run(monkeypatch, tmp_path, everything)
+    assert all(
+        market["movement"]["against"] for market in game["markets"].values()
+    ), "fixture must move every market against the model"
+    assert game["best_market"] is None
+    assert game["moved_top_market"] is not None
+
+
 def test_unmoved_market_is_still_callable(monkeypatch, tmp_path):
     still = {**MOVEMENT, "latest_total": 47.5, "total_move": 0.0}
     game = _run(monkeypatch, tmp_path, still)

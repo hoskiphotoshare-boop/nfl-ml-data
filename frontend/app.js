@@ -654,6 +654,7 @@ function explainMarketMoved(game, market) {
     );
     panelSection(panel, 'What it means for this card', [
       'A moved market still shows its edge so you can see it, but it cannot become this game\u2019s recommended pick or start a new call. Moving lines are the market learning something; the model has no validated edge against them.',
+      'If another market has not moved and still has edge, the call falls back to it: a moved line blocks that market, not the whole game.',
       'A pick already stored before the move is not changed or voided.',
       heldOrAddable(game),
     ]);
