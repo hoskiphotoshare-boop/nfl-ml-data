@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T20:25:11.446223+00:00",
+  "generated_at": "2026-12-15T22:34:54.516446+00:00",
   "match_backtest": {
     "accuracy": 0.6716306775874907,
     "log_loss": 0.6248106097492836,
@@ -15,24 +15,27 @@
     "n": 1343
   },
   "market": {
-    "games": 16,
-    "outliers": 0,
-    "outlier_games": [],
-    "mean_abs_edge": 0.0777,
-    "max_abs_edge": 0.1734,
+    "games": 32,
+    "outliers": 2,
+    "outlier_games": [
+      "2026_16_ARI_NO",
+      "2026_16_TEN_LV"
+    ],
+    "mean_abs_edge": 0.0851,
+    "max_abs_edge": 0.2475,
     "blend_conflicts": 1,
-    "moved_not_callable": 21,
+    "moved_not_callable": 19,
     "moved_top_market": 7,
-    "moved_top_market_fell_back": 4
+    "moved_top_market_fell_back": 5
   },
   "futures": {
-    "mean_abs_edge": 0.0095,
-    "max_abs_edge": 0.0393,
+    "mean_abs_edge": 0.0094,
+    "max_abs_edge": 0.0357,
     "teams_matched": 26
   },
   "calls": {
     "graded": 43,
-    "open": 16,
+    "open": 32,
     "void": 1,
     "wins": 24,
     "losses": 19,
@@ -233,7 +236,7 @@
       "drift_bias": 0.5
     },
     "tracked": 543,
-    "added": 19
+    "added": 0
   },
   "player_weather": {
     "enabled": true,
@@ -277,31 +280,31 @@
     "rows": 28075
   },
   "odds": {
-    "fetched_at": "2026-12-15T12:05:48.553624+00:00",
-    "events": 16,
+    "fetched_at": "2026-12-15T22:33:57.965157+00:00",
+    "events": 32,
     "credits": 3,
-    "requests_used": 166,
-    "requests_remaining": 334,
+    "requests_used": 169,
+    "requests_remaining": 331,
     "month": "2026-12",
     "monthly_budget": 400,
     "next_reset": "2027-01-01T00:00:00+00:00",
     "phase": "T-72h"
   },
   "futures_api": {
-    "fetched_at": "2026-12-15T00:44:26.784823+00:00",
+    "fetched_at": "2026-12-15T22:33:58.129891+00:00",
     "teams": 26,
     "credits": 1,
-    "requests_used": 160,
-    "requests_remaining": 340
+    "requests_used": 170,
+    "requests_remaining": 330
   },
   "line_movement": {
-    "snapshots": 64,
-    "games": 63,
+    "snapshots": 65,
+    "games": 79,
     "summary": {
-      "games_with_movement": 63,
-      "mean_abs_spread_move": 1.325,
+      "games_with_movement": 79,
+      "mean_abs_spread_move": 1.082,
       "max_abs_spread_move": 5.0,
-      "mean_abs_total_move": 1.869,
+      "mean_abs_total_move": 1.519,
       "max_abs_total_move": 8.0,
       "closing_snapshots": 30
     }
@@ -446,10 +449,10 @@
     "note": "Pre-registered gate: at 100 graded games the blend must improve both moneyline log loss and Brier with an 80% paired bootstrap CI excluding zero, and totals MAE may not regress by more than 0.25 points. Games the blend did not change stay in the sample as zero deltas."
   },
   "movement_ledger": {
-    "games": 44,
+    "games": 60,
     "graded": 28,
-    "applied": 36,
-    "with_movement": 44
+    "applied": 35,
+    "with_movement": 60
   },
   "participation": {
     "available": false,
