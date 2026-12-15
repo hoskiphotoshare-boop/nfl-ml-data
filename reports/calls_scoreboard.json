@@ -1,20 +1,11 @@
 {
-  "generated_at": "2026-12-15T00:45:03.827103+00:00",
+  "generated_at": "2026-12-15T11:06:35.533073+00:00",
   "calls": 60,
-  "graded": 42,
-  "open": 17,
+  "graded": 43,
+  "open": 16,
   "void": 1,
-  "open_calls_moved_against": 7,
+  "open_calls_moved_against": 6,
   "open_calls_moved_against_detail": [
-    {
-      "call_id": "2026_14_PIT_JAX_best",
-      "game_id": "2026_14_PIT_JAX",
-      "market": "spread",
-      "side": "home",
-      "team": "JAX",
-      "line": -6.5,
-      "reason": "home line moved +1.0"
-    },
     {
       "call_id": "2026_15_SEA_PHI_best",
       "game_id": "2026_15_SEA_PHI",
@@ -40,7 +31,7 @@
       "side": "under",
       "team": "Under",
       "line": 51.5,
-      "reason": "total rose 4.2"
+      "reason": "total rose 4.0"
     },
     {
       "call_id": "2026_15_IND_TEN_best",
@@ -49,7 +40,7 @@
       "side": "home",
       "team": "TEN",
       "line": -1.5,
-      "reason": "home line moved +2.0"
+      "reason": "home line moved +2.5"
     },
     {
       "call_id": "2026_15_NO_TB_best",
@@ -70,22 +61,22 @@
       "reason": "away line moved -1.0"
     }
   ],
-  "wins": 23,
+  "wins": 24,
   "losses": 19,
   "pushes": 0,
-  "win_rate": 0.5476,
-  "roi": 0.1443,
-  "profit": 6.06,
-  "mean_edge_delta": -0.0317,
+  "win_rate": 0.5581,
+  "roi": 0.163,
+  "profit": 7.01,
+  "mean_edge_delta": -0.0316,
   "by_market": {
     "spread": {
-      "n": 11,
-      "wins": 4,
+      "n": 12,
+      "wins": 5,
       "losses": 7,
       "pushes": 0,
-      "profit": -3.18,
-      "roi": -0.2891,
-      "win_rate": 0.3636
+      "profit": -2.23,
+      "roi": -0.1858,
+      "win_rate": 0.4167
     },
     "total": {
       "n": 18,
@@ -108,13 +99,13 @@
   },
   "by_edge": {
     "10%+": {
-      "n": 30,
-      "wins": 16,
+      "n": 31,
+      "wins": 17,
       "losses": 14,
       "pushes": 0,
-      "profit": 4.05,
-      "roi": 0.135,
-      "win_rate": 0.5333
+      "profit": 5.0,
+      "roi": 0.1613,
+      "win_rate": 0.5484
     },
     "5\u201310%": {
       "n": 11,
@@ -136,6 +127,51 @@
     }
   },
   "recent": [
+    {
+      "call_id": "2026_14_PIT_JAX_best",
+      "game_id": "2026_14_PIT_JAX",
+      "season": 2026,
+      "week": 14,
+      "away_team": "PIT",
+      "home_team": "JAX",
+      "market": "spread",
+      "side": "home",
+      "team": "JAX",
+      "line": -6.5,
+      "price": 1.95,
+      "bookmaker": "lowvig",
+      "model_prob": 0.7131,
+      "market_prob": 0.5,
+      "edge": 0.2131,
+      "kickoff": "2026-12-15T01:15:00Z",
+      "snapshot_at": "2026-12-01T22:35:40.133130+00:00",
+      "closing_line": -5.5,
+      "closing_price": 1.91,
+      "closing_at": "2026-12-15T00:45:03.699863+00:00",
+      "edge_first": 0.2131,
+      "closing_model_prob": 0.6863,
+      "closing_market_prob": 0.5,
+      "closing_edge": 0.1863,
+      "edge_delta": -0.0268,
+      "status": "graded",
+      "result": "win",
+      "profit": 0.95,
+      "graded_at": "2026-12-15T11:06:35.343718+00:00",
+      "movement_since_call": {
+        "against": true,
+        "reason": "home line moved +1.0",
+        "market": "spread",
+        "side": "home",
+        "line_at_call": -6.5,
+        "line_now": -5.5,
+        "price_at_call": 1.95,
+        "price_now": 1.91,
+        "checked_at": "2026-12-14T23:49:14.265725+00:00"
+      },
+      "final_home_score": 27,
+      "final_away_score": 9,
+      "final_source": "schedules"
+    },
     {
       "call_id": "2026_14_BUF_GB_best",
       "game_id": "2026_14_BUF_GB",
@@ -530,40 +566,6 @@
       "graded_at": "2026-12-14T00:54:27.268021+00:00",
       "final_home_score": 18,
       "final_away_score": 41,
-      "final_source": "schedules"
-    },
-    {
-      "call_id": "2026_14_LA_SF_best",
-      "game_id": "2026_14_LA_SF",
-      "season": 2026,
-      "week": 14,
-      "away_team": "LA",
-      "home_team": "SF",
-      "market": "total",
-      "side": "under",
-      "team": "Under",
-      "line": 47.5,
-      "price": 1.91,
-      "bookmaker": "betus",
-      "model_prob": 0.595,
-      "market_prob": 0.5,
-      "edge": 0.095,
-      "kickoff": "2026-12-13T21:25:00Z",
-      "snapshot_at": "2026-12-01T22:35:40.133130+00:00",
-      "closing_line": 47.5,
-      "closing_price": 1.91,
-      "closing_at": "2026-12-04T11:04:52.130265+00:00",
-      "edge_first": 0.095,
-      "closing_model_prob": 0.5618,
-      "closing_market_prob": 0.5,
-      "closing_edge": 0.0618,
-      "edge_delta": -0.0332,
-      "status": "graded",
-      "result": "win",
-      "profit": 0.91,
-      "graded_at": "2026-12-14T00:54:27.268021+00:00",
-      "final_home_score": 27,
-      "final_away_score": 12,
       "final_source": "schedules"
     }
   ]

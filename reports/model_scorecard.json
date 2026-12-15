@@ -1,74 +1,74 @@
 {
-  "generated_at": "2026-12-15T00:45:10.983244+00:00",
+  "generated_at": "2026-12-15T11:12:21.837855+00:00",
   "headline": "Baseline-relative assessment. The market benchmark is still unverified.",
   "rows": [
     {
       "model": "Match",
       "grade": "B",
-      "primary": "2026: 0.651 acc \u00b7 0.627 log loss \u00b7 0.707 AUC",
+      "primary": "2026: 0.657 acc \u00b7 0.617 log loss \u00b7 0.720 AUC",
       "baseline": "Home team: 0.550 acc \u00b7 0.689 log loss (pooled)",
       "note": "Clearly beats naive baselines; closing-line skill is still unverified."
     },
     {
       "model": "Match (pooled)",
       "grade": "B",
-      "primary": "2022\u201326: 0.670 acc \u00b7 0.627 log loss \u00b7 0.703 AUC",
+      "primary": "2022\u201326: 0.672 acc \u00b7 0.625 log loss \u00b7 0.706 AUC",
       "baseline": "Home team: 0.550 acc \u00b7 0.689 log loss",
-      "note": "1328 games; 95% accuracy interval roughly \u00b12.6 pp."
+      "note": "1343 games; 95% accuracy interval roughly \u00b12.6 pp."
     },
     {
       "model": "Margin",
       "grade": "C+",
-      "primary": "2026 MAE 10.13 pts",
-      "baseline": "Train mean 10.95",
+      "primary": "2026 MAE 10.17 pts",
+      "baseline": "Train mean 10.97",
       "note": "Modest skill; the displayed spread is derived from win probability."
     },
     {
       "model": "Total",
       "grade": "C",
-      "primary": "2026 MAE 11.57 pts",
-      "baseline": "Train mean 11.54",
+      "primary": "2026 MAE 11.63 pts",
+      "baseline": "Train mean 11.53",
       "note": "Small edge over a constant; still shares the match feature set."
     },
     {
       "model": "Player \u00b7 QB",
       "grade": "B",
-      "primary": "2026 MAE 6.20 (n=477)",
+      "primary": "2026 MAE 6.29 (n=479)",
       "baseline": "Persistence 6.84 \u00b7 position mean 7.25",
       "note": "Best player model; clear gain over persistence."
     },
     {
       "model": "Player \u00b7 RB",
       "grade": "C",
-      "primary": "2026 MAE 4.11 (n=1221)",
-      "baseline": "Persistence 4.14 \u00b7 position mean 5.98",
+      "primary": "2026 MAE 4.07 (n=1229)",
+      "baseline": "Persistence 4.13 \u00b7 position mean 5.98",
       "note": "Marginal over a four-game average."
     },
     {
       "model": "Player \u00b7 WR",
       "grade": "B\u2212",
-      "primary": "2026 MAE 3.85 (n=1863)",
-      "baseline": "Persistence 3.97 \u00b7 position mean 5.17",
+      "primary": "2026 MAE 3.85 (n=1872)",
+      "baseline": "Persistence 3.96 \u00b7 position mean 5.17",
       "note": "Modest but consistent."
     },
     {
       "model": "Player \u00b7 TE",
       "grade": "B\u2212",
-      "primary": "2026 MAE 3.19 (n=1031)",
+      "primary": "2026 MAE 3.15 (n=1035)",
       "baseline": "Persistence 3.27 \u00b7 position mean 3.95",
       "note": "Modest, consistent gain."
     },
     {
       "model": "Player \u00b7 K",
       "grade": "D",
-      "primary": "2026 MAE 2.97 (n=417)",
-      "baseline": "Persistence 3.22 \u00b7 position mean 2.98",
+      "primary": "2026 MAE 2.99 (n=419)",
+      "baseline": "Persistence 3.21 \u00b7 position mean 2.97",
       "note": "No demonstrated skill \u2014 a positional constant is better."
     },
     {
       "model": "Player intervals",
       "grade": "B+",
-      "primary": "80% coverage QB 75.5\u219282.5% \u00b7 RB 81.6\u219282.6% \u00b7 WR 80.5\u219280.5% \u00b7 TE 88.5\u219288.5% \u00b7 K 77.3\u219283.8%",
+      "primary": "80% coverage QB 74.9\u219282.3% \u00b7 RB 81.7\u219282.4% \u00b7 WR 79.4\u219279.4% \u00b7 TE 89.2\u219289.2% \u00b7 K 77.3\u219283.8%",
       "baseline": "Nominal 80%",
       "note": "Aligned for QB/K/WR/RB; TE stays conservative at 88%."
     },
@@ -89,14 +89,14 @@
     {
       "model": "SB futures",
       "grade": "D",
-      "primary": "Mean |edge| 0.8 pp",
+      "primary": "Mean |edge| 0.9 pp",
       "baseline": "Uniform prior",
       "note": "Near-uniform skill; treat futures edges as low confidence."
     }
   ],
   "caveats": [
     "No historical closing odds, so market log loss and CLV are unmeasured.",
-    "Market board: mean |edge| 8.0 pp, 1 games at 20+ pp \u2014 signal or overconfidence is unknown.",
+    "Market board: mean |edge| 7.8 pp, 2 games at 20+ pp \u2014 signal or overconfidence is unknown.",
     "2026 is a partial-season sample; the pooled multi-season figure is the more reliable one.",
     "The call ledger is 0 graded and CLV is 0 until odds move before kickoff.",
     "Kicker projections and SB futures are the weakest outputs; total is close to a constant."
