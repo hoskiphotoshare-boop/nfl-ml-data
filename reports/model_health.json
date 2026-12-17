@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T22:34:47.576455+00:00",
+  "generated_at": "2026-12-17T11:03:48.103759+00:00",
   "match_backtest": {
     "accuracy": 0.6716306775874907,
     "log_loss": 0.6248106097492836,
@@ -16,21 +16,25 @@
   },
   "market": {
     "games": 32,
-    "outliers": 2,
+    "outliers": 6,
     "outlier_games": [
+      "2026_15_JAX_HOU",
+      "2026_15_ATL_WAS",
+      "2026_15_DET_MIN",
+      "2026_16_CLE_BAL",
       "2026_16_ARI_NO",
       "2026_16_TEN_LV"
     ],
-    "mean_abs_edge": 0.0833,
-    "max_abs_edge": 0.2475,
+    "mean_abs_edge": 0.0745,
+    "max_abs_edge": 0.2255,
     "blend_conflicts": 1,
-    "moved_not_callable": 20,
-    "moved_top_market": 7,
-    "moved_top_market_fell_back": 5
+    "moved_not_callable": 12,
+    "moved_top_market": 5,
+    "moved_top_market_fell_back": 4
   },
   "futures": {
     "mean_abs_edge": 0.0089,
-    "max_abs_edge": 0.0315,
+    "max_abs_edge": 0.0296,
     "teams_matched": 26
   },
   "calls": {
@@ -235,8 +239,8 @@
       "drift_mae": 0.15,
       "drift_bias": 0.5
     },
-    "tracked": 543,
-    "added": 0
+    "tracked": 544,
+    "added": 1
   },
   "player_weather": {
     "enabled": true,
@@ -261,10 +265,10 @@
     }
   },
   "weather": {
-    "games_with_forecast": 24,
-    "games_missing": 28,
-    "games_severe": 4,
-    "games_wet_only": 0,
+    "games_with_forecast": 25,
+    "games_missing": 27,
+    "games_severe": 3,
+    "games_wet_only": 1,
     "games": 64
   },
   "injuries": {
@@ -277,7 +281,7 @@
     ],
     "latest_season": 2026,
     "latest_week": 15,
-    "rows": 28131
+    "rows": 28353
   },
   "odds": {
     "fetched_at": "2026-12-16T22:34:10.980537+00:00",
