@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-18T00:46:03.825513+00:00",
+  "generated_at": "2026-12-18T11:04:00.821929+00:00",
   "calls": 76,
-  "graded": 43,
-  "open": 32,
+  "graded": 44,
+  "open": 31,
   "void": 1,
   "open_calls_moved_against": 5,
   "open_calls_moved_against_detail": [
@@ -53,12 +53,12 @@
     }
   ],
   "wins": 24,
-  "losses": 19,
+  "losses": 20,
   "pushes": 0,
-  "win_rate": 0.5581,
-  "roi": 0.163,
-  "profit": 7.01,
-  "mean_edge_delta": -0.0316,
+  "win_rate": 0.5455,
+  "roi": 0.1366,
+  "profit": 6.01,
+  "mean_edge_delta": -0.0336,
   "by_market": {
     "spread": {
       "n": 12,
@@ -79,24 +79,24 @@
       "win_rate": 0.7778
     },
     "ml": {
-      "n": 13,
+      "n": 14,
       "wins": 5,
-      "losses": 8,
+      "losses": 9,
       "pushes": 0,
-      "profit": 0.55,
-      "roi": 0.0423,
-      "win_rate": 0.3846
+      "profit": -0.45,
+      "roi": -0.0321,
+      "win_rate": 0.3571
     }
   },
   "by_edge": {
     "10%+": {
-      "n": 31,
+      "n": 32,
       "wins": 17,
-      "losses": 14,
+      "losses": 15,
       "pushes": 0,
-      "profit": 5.0,
-      "roi": 0.1613,
-      "win_rate": 0.5484
+      "profit": 4.0,
+      "roi": 0.125,
+      "win_rate": 0.5312
     },
     "5\u201310%": {
       "n": 11,
@@ -118,6 +118,40 @@
     }
   },
   "recent": [
+    {
+      "call_id": "2026_15_SF_LAC_best",
+      "game_id": "2026_15_SF_LAC",
+      "season": 2026,
+      "week": 15,
+      "away_team": "SF",
+      "home_team": "LAC",
+      "market": "ml",
+      "side": "home",
+      "team": "LAC",
+      "line": null,
+      "price": 8.5,
+      "bookmaker": "betrivers",
+      "model_prob": 0.243,
+      "market_prob": 0.1161,
+      "edge": 0.1269,
+      "kickoff": "2026-12-18T01:15:00Z",
+      "snapshot_at": "2026-12-08T22:35:24.445658+00:00",
+      "closing_line": null,
+      "closing_price": 5.1,
+      "closing_at": "2026-12-18T00:46:03.629506+00:00",
+      "edge_first": 0.1269,
+      "closing_model_prob": 0.214,
+      "closing_market_prob": 0.2013,
+      "closing_edge": 0.0127,
+      "edge_delta": -0.1142,
+      "status": "graded",
+      "result": "loss",
+      "profit": -1.0,
+      "graded_at": "2026-12-18T11:04:00.509124+00:00",
+      "final_home_score": 21,
+      "final_away_score": 31,
+      "final_source": "schedules"
+    },
     {
       "call_id": "2026_14_PIT_JAX_best",
       "game_id": "2026_14_PIT_JAX",
@@ -523,40 +557,6 @@
       },
       "final_home_score": 31,
       "final_away_score": 24,
-      "final_source": "schedules"
-    },
-    {
-      "call_id": "2026_14_LAC_LV_best",
-      "game_id": "2026_14_LAC_LV",
-      "season": 2026,
-      "week": 14,
-      "away_team": "LAC",
-      "home_team": "LV",
-      "market": "ml",
-      "side": "away",
-      "team": "LAC",
-      "line": null,
-      "price": 2.58,
-      "bookmaker": "fanduel",
-      "model_prob": 0.533,
-      "market_prob": 0.3923,
-      "edge": 0.1407,
-      "kickoff": "2026-12-13T21:05:00Z",
-      "snapshot_at": "2026-12-01T22:35:40.133130+00:00",
-      "closing_line": null,
-      "closing_price": 2.5,
-      "closing_at": "2026-12-13T20:50:02.613044+00:00",
-      "edge_first": 0.1407,
-      "closing_model_prob": 0.538,
-      "closing_market_prob": 0.404,
-      "closing_edge": 0.134,
-      "edge_delta": -0.0067,
-      "status": "graded",
-      "result": "win",
-      "profit": 1.58,
-      "graded_at": "2026-12-14T00:54:27.268021+00:00",
-      "final_home_score": 18,
-      "final_away_score": 41,
       "final_source": "schedules"
     }
   ]
