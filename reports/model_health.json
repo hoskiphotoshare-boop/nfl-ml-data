@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T11:04:07.122316+00:00",
+  "generated_at": "2026-12-18T12:04:59.683559+00:00",
   "match_backtest": {
     "accuracy": 0.6716306775874907,
     "log_loss": 0.6248106097492836,
@@ -15,7 +15,7 @@
     "n": 1343
   },
   "market": {
-    "games": 31,
+    "games": 30,
     "outliers": 4,
     "outlier_games": [
       "2026_15_ATL_WAS",
@@ -23,16 +23,16 @@
       "2026_16_ARI_NO",
       "2026_16_TEN_LV"
     ],
-    "mean_abs_edge": 0.071,
+    "mean_abs_edge": 0.0691,
     "max_abs_edge": 0.2255,
-    "blend_conflicts": 1,
+    "blend_conflicts": 2,
     "moved_not_callable": 12,
     "moved_top_market": 4,
     "moved_top_market_fell_back": 2
   },
   "futures": {
-    "mean_abs_edge": 0.0096,
-    "max_abs_edge": 0.0369,
+    "mean_abs_edge": 0.01,
+    "max_abs_edge": 0.0404,
     "teams_matched": 26
   },
   "calls": {
@@ -165,7 +165,7 @@
     "pooled_mae_momentum": 3.933,
     "te_2026_base": 3.251,
     "te_2026_momentum": 3.218,
-    "players_with_delta": 210,
+    "players_with_delta": 209,
     "players": 250
   },
   "momentum_monitor": {
@@ -237,8 +237,8 @@
       "drift_mae": 0.15,
       "drift_bias": 0.5
     },
-    "tracked": 561,
-    "added": 17
+    "tracked": 562,
+    "added": 1
   },
   "player_weather": {
     "enabled": true,
@@ -265,8 +265,8 @@
   "weather": {
     "games_with_forecast": 25,
     "games_missing": 27,
-    "games_severe": 4,
-    "games_wet_only": 1,
+    "games_severe": 3,
+    "games_wet_only": 2,
     "games": 63
   },
   "injuries": {
@@ -282,15 +282,15 @@
     "rows": 28408
   },
   "odds": {
-    "fetched_at": "2026-12-18T00:45:03.295365+00:00",
-    "events": 32,
+    "fetched_at": "2026-12-18T12:04:14.765096+00:00",
+    "events": 30,
     "credits": 3,
-    "requests_used": 190,
-    "requests_remaining": 310,
+    "requests_used": 194,
+    "requests_remaining": 306,
     "month": "2026-12",
     "monthly_budget": 400,
     "next_reset": "2027-01-01T00:00:00+00:00",
-    "phase": "closing"
+    "phase": "T-72h"
   },
   "futures_api": {
     "fetched_at": "2026-12-18T00:45:03.517641+00:00",
@@ -300,7 +300,7 @@
     "requests_remaining": 309
   },
   "line_movement": {
-    "snapshots": 71,
+    "snapshots": 72,
     "games": 79,
     "summary": {
       "games_with_movement": 79,
@@ -483,6 +483,6 @@
     "open_calls_past_kickoff_6h": [],
     "final_picks_ungraded": [],
     "final_picks_missing_source": [],
-    "blend_conflicts": 1
+    "blend_conflicts": 2
   }
 }
