@@ -1,20 +1,11 @@
 {
-  "generated_at": "2026-12-21T00:54:23.518146+00:00",
+  "generated_at": "2026-12-21T11:04:36.802339+00:00",
   "calls": 76,
-  "graded": 57,
-  "open": 18,
+  "graded": 58,
+  "open": 17,
   "void": 1,
-  "open_calls_moved_against": 3,
+  "open_calls_moved_against": 2,
   "open_calls_moved_against_detail": [
-    {
-      "call_id": "2026_15_DET_MIN_best",
-      "game_id": "2026_15_DET_MIN",
-      "market": "spread",
-      "side": "away",
-      "team": "DET",
-      "line": 2.5,
-      "reason": "away line moved -1.5"
-    },
     {
       "call_id": "2026_16_HOU_PHI_best",
       "game_id": "2026_16_HOU_PHI",
@@ -34,22 +25,22 @@
       "reason": "total rose 2.0"
     }
   ],
-  "wins": 29,
+  "wins": 30,
   "losses": 28,
   "pushes": 0,
-  "win_rate": 0.5088,
-  "roi": 0.0642,
-  "profit": 3.66,
-  "mean_edge_delta": -0.0312,
+  "win_rate": 0.5172,
+  "roi": 0.0797,
+  "profit": 4.62,
+  "mean_edge_delta": -0.0316,
   "by_market": {
     "spread": {
-      "n": 16,
-      "wins": 8,
+      "n": 17,
+      "wins": 9,
       "losses": 8,
       "pushes": 0,
-      "profit": -0.6,
-      "roi": -0.0375,
-      "win_rate": 0.5
+      "profit": 0.36,
+      "roi": 0.0212,
+      "win_rate": 0.5294
     },
     "total": {
       "n": 24,
@@ -72,13 +63,13 @@
   },
   "by_edge": {
     "10%+": {
-      "n": 41,
-      "wins": 20,
+      "n": 42,
+      "wins": 21,
       "losses": 21,
       "pushes": 0,
-      "profit": 0.67,
-      "roi": 0.0163,
-      "win_rate": 0.4878
+      "profit": 1.63,
+      "roi": 0.0388,
+      "win_rate": 0.5
     },
     "5\u201310%": {
       "n": 14,
@@ -100,6 +91,51 @@
     }
   },
   "recent": [
+    {
+      "call_id": "2026_15_DET_MIN_best",
+      "game_id": "2026_15_DET_MIN",
+      "season": 2026,
+      "week": 15,
+      "away_team": "DET",
+      "home_team": "MIN",
+      "market": "spread",
+      "side": "away",
+      "team": "DET",
+      "line": 2.5,
+      "price": 1.96,
+      "bookmaker": "draftkings",
+      "model_prob": 0.6941,
+      "market_prob": 0.5,
+      "edge": 0.1941,
+      "kickoff": "2026-12-21T01:20:00Z",
+      "snapshot_at": "2026-12-08T22:35:24.445658+00:00",
+      "closing_line": 4.0,
+      "closing_price": 1.93,
+      "closing_at": "2026-12-21T00:54:23.232202+00:00",
+      "edge_first": 0.1941,
+      "closing_model_prob": 0.6433,
+      "closing_market_prob": 0.5,
+      "closing_edge": 0.1433,
+      "edge_delta": -0.0508,
+      "status": "graded",
+      "result": "win",
+      "profit": 0.96,
+      "graded_at": "2026-12-21T11:04:36.647407+00:00",
+      "movement_since_call": {
+        "against": true,
+        "reason": "away line moved -1.5",
+        "market": "spread",
+        "side": "away",
+        "line_at_call": 2.5,
+        "line_now": 4.0,
+        "price_at_call": 1.96,
+        "price_now": 1.93,
+        "checked_at": "2026-12-21T00:54:23.232202+00:00"
+      },
+      "final_home_score": 24,
+      "final_away_score": 27,
+      "final_source": "schedules"
+    },
     {
       "call_id": "2026_15_ATL_WAS_best",
       "game_id": "2026_15_ATL_WAS",
@@ -506,51 +542,6 @@
       "final_home_score": 28,
       "final_away_score": 7,
       "final_source": "espn"
-    },
-    {
-      "call_id": "2026_15_SEA_PHI_best",
-      "game_id": "2026_15_SEA_PHI",
-      "season": 2026,
-      "week": 15,
-      "away_team": "SEA",
-      "home_team": "PHI",
-      "market": "ml",
-      "side": "home",
-      "team": "PHI",
-      "line": null,
-      "price": 4.4,
-      "bookmaker": "fanduel",
-      "model_prob": 0.377,
-      "market_prob": 0.2185,
-      "edge": 0.1585,
-      "kickoff": "2026-12-19T22:00:00Z",
-      "snapshot_at": "2026-12-08T22:35:24.445658+00:00",
-      "closing_line": null,
-      "closing_price": 6.4,
-      "closing_at": "2026-12-19T12:04:38.288083+00:00",
-      "edge_first": 0.1585,
-      "closing_model_prob": 0.276,
-      "closing_market_prob": 0.1662,
-      "closing_edge": 0.1098,
-      "edge_delta": -0.0487,
-      "status": "graded",
-      "result": "loss",
-      "profit": -1.0,
-      "graded_at": "2026-12-20T11:03:59.066042+00:00",
-      "movement_since_call": {
-        "against": true,
-        "reason": "home price drifted 5.4 pp",
-        "market": "ml",
-        "side": "home",
-        "line_at_call": null,
-        "line_now": null,
-        "price_at_call": 4.4,
-        "price_now": 6.4,
-        "checked_at": "2026-12-19T12:04:38.288083+00:00"
-      },
-      "final_home_score": 17,
-      "final_away_score": 25,
-      "final_source": "schedules"
     }
   ]
 }

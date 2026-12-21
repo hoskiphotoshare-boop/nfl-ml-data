@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-21T00:54:29.780890+00:00",
+  "generated_at": "2026-12-21T11:04:49.301272+00:00",
   "headline": "Baseline-relative assessment. The market benchmark is still unverified.",
   "rows": [
     {
@@ -19,50 +19,50 @@
     {
       "model": "Margin",
       "grade": "C+",
-      "primary": "2026 MAE 10.00 pts",
-      "baseline": "Train mean 10.93",
+      "primary": "2026 MAE 10.03 pts",
+      "baseline": "Train mean 10.91",
       "note": "Modest skill; the displayed spread is derived from win probability."
     },
     {
       "model": "Total",
       "grade": "C",
-      "primary": "2026 MAE 11.41 pts",
-      "baseline": "Train mean 11.46",
+      "primary": "2026 MAE 11.47 pts",
+      "baseline": "Train mean 11.44",
       "note": "Small edge over a constant; still shares the match feature set."
     },
     {
       "model": "Player \u00b7 QB",
       "grade": "B",
-      "primary": "2026 MAE 6.29 (n=508)",
+      "primary": "2026 MAE 6.29 (n=518)",
       "baseline": "Persistence 6.82 \u00b7 position mean 7.34",
       "note": "Best player model; clear gain over persistence."
     },
     {
       "model": "Player \u00b7 RB",
       "grade": "C",
-      "primary": "2026 MAE 4.07 (n=1292)",
-      "baseline": "Persistence 4.10 \u00b7 position mean 5.95",
+      "primary": "2026 MAE 4.07 (n=1320)",
+      "baseline": "Persistence 4.08 \u00b7 position mean 5.96",
       "note": "Marginal over a four-game average."
     },
     {
       "model": "Player \u00b7 WR",
       "grade": "B\u2212",
-      "primary": "2026 MAE 3.85 (n=1975)",
-      "baseline": "Persistence 4.00 \u00b7 position mean 5.19",
+      "primary": "2026 MAE 3.85 (n=2010)",
+      "baseline": "Persistence 4.01 \u00b7 position mean 5.20",
       "note": "Modest but consistent."
     },
     {
       "model": "Player \u00b7 TE",
       "grade": "B\u2212",
-      "primary": "2026 MAE 3.15 (n=1088)",
+      "primary": "2026 MAE 3.15 (n=1106)",
       "baseline": "Persistence 3.23 \u00b7 position mean 3.95",
       "note": "Modest, consistent gain."
     },
     {
       "model": "Player \u00b7 K",
       "grade": "D",
-      "primary": "2026 MAE 2.99 (n=441)",
-      "baseline": "Persistence 3.21 \u00b7 position mean 2.95",
+      "primary": "2026 MAE 2.99 (n=450)",
+      "baseline": "Persistence 3.19 \u00b7 position mean 2.95",
       "note": "No demonstrated skill \u2014 a positional constant is better."
     },
     {
@@ -96,7 +96,7 @@
   ],
   "caveats": [
     "No historical closing odds, so market log loss and CLV are unmeasured.",
-    "Market board: mean |edge| 7.5 pp, 1 games at 20+ pp \u2014 signal or overconfidence is unknown.",
+    "Market board: mean |edge| 8.0 pp, 1 games at 20+ pp \u2014 signal or overconfidence is unknown.",
     "2026 is a partial-season sample; the pooled multi-season figure is the more reliable one.",
     "The call ledger is 0 graded and CLV is 0 until odds move before kickoff.",
     "Kicker projections and SB futures are the weakest outputs; total is close to a constant."
