@@ -1,74 +1,74 @@
 {
-  "generated_at": "2026-12-22T00:44:33.787051+00:00",
+  "generated_at": "2026-12-22T11:10:06.188129+00:00",
   "headline": "Baseline-relative assessment. The market benchmark is still unverified.",
   "rows": [
     {
       "model": "Match",
       "grade": "B",
-      "primary": "2026: 0.657 acc \u00b7 0.617 log loss \u00b7 0.720 AUC",
-      "baseline": "Home team: 0.550 acc \u00b7 0.689 log loss (pooled)",
+      "primary": "2026: 0.658 acc \u00b7 0.621 log loss \u00b7 0.717 AUC",
+      "baseline": "Home team: 0.548 acc \u00b7 0.689 log loss (pooled)",
       "note": "Clearly beats naive baselines; closing-line skill is still unverified."
     },
     {
       "model": "Match (pooled)",
       "grade": "B",
-      "primary": "2022\u201326: 0.672 acc \u00b7 0.625 log loss \u00b7 0.706 AUC",
-      "baseline": "Home team: 0.550 acc \u00b7 0.689 log loss",
-      "note": "1343 games; 95% accuracy interval roughly \u00b12.6 pp."
+      "primary": "2022\u201326: 0.673 acc \u00b7 0.625 log loss \u00b7 0.706 AUC",
+      "baseline": "Home team: 0.548 acc \u00b7 0.689 log loss",
+      "note": "1358 games; 95% accuracy interval roughly \u00b12.6 pp."
     },
     {
       "model": "Margin",
       "grade": "C+",
-      "primary": "2026 MAE 10.15 pts",
-      "baseline": "Train mean 10.91",
+      "primary": "2026 MAE 10.14 pts",
+      "baseline": "Train mean 10.88",
       "note": "Modest skill; the displayed spread is derived from win probability."
     },
     {
       "model": "Total",
       "grade": "C",
-      "primary": "2026 MAE 11.46 pts",
-      "baseline": "Train mean 11.44",
+      "primary": "2026 MAE 11.42 pts",
+      "baseline": "Train mean 11.39",
       "note": "Small edge over a constant; still shares the match feature set."
     },
     {
       "model": "Player \u00b7 QB",
       "grade": "B",
-      "primary": "2026 MAE 6.29 (n=518)",
-      "baseline": "Persistence 6.82 \u00b7 position mean 7.34",
+      "primary": "2026 MAE 6.33 (n=520)",
+      "baseline": "Persistence 6.82 \u00b7 position mean 7.33",
       "note": "Best player model; clear gain over persistence."
     },
     {
       "model": "Player \u00b7 RB",
       "grade": "C",
-      "primary": "2026 MAE 4.07 (n=1320)",
-      "baseline": "Persistence 4.08 \u00b7 position mean 5.96",
+      "primary": "2026 MAE 4.04 (n=1327)",
+      "baseline": "Persistence 4.07 \u00b7 position mean 5.97",
       "note": "Marginal over a four-game average."
     },
     {
       "model": "Player \u00b7 WR",
       "grade": "B\u2212",
-      "primary": "2026 MAE 3.85 (n=2010)",
-      "baseline": "Persistence 4.01 \u00b7 position mean 5.20",
+      "primary": "2026 MAE 3.87 (n=2019)",
+      "baseline": "Persistence 4.00 \u00b7 position mean 5.19",
       "note": "Modest but consistent."
     },
     {
       "model": "Player \u00b7 TE",
       "grade": "B\u2212",
-      "primary": "2026 MAE 3.15 (n=1106)",
-      "baseline": "Persistence 3.23 \u00b7 position mean 3.95",
+      "primary": "2026 MAE 3.13 (n=1110)",
+      "baseline": "Persistence 3.24 \u00b7 position mean 3.95",
       "note": "Modest, consistent gain."
     },
     {
       "model": "Player \u00b7 K",
       "grade": "D",
-      "primary": "2026 MAE 2.99 (n=450)",
+      "primary": "2026 MAE 2.96 (n=452)",
       "baseline": "Persistence 3.19 \u00b7 position mean 2.95",
       "note": "No demonstrated skill \u2014 a positional constant is better."
     },
     {
       "model": "Player intervals",
       "grade": "B+",
-      "primary": "80% coverage QB 74.9\u219282.3% \u00b7 RB 81.7\u219282.4% \u00b7 WR 79.4\u219279.4% \u00b7 TE 89.2\u219289.2% \u00b7 K 77.3\u219283.8%",
+      "primary": "80% coverage QB 74.0\u219281.2% \u00b7 RB 82.0\u219283.2% \u00b7 WR 79.2\u219279.2% \u00b7 TE 88.4\u219288.4% \u00b7 K 77.4\u219283.6%",
       "baseline": "Nominal 80%",
       "note": "Aligned for QB/K/WR/RB; TE stays conservative at 88%."
     },

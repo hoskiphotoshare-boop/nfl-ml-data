@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-22T00:44:27.156257+00:00",
+  "generated_at": "2026-12-22T11:04:14.145316+00:00",
   "calls": 76,
-  "graded": 58,
-  "open": 17,
+  "graded": 59,
+  "open": 16,
   "void": 1,
   "open_calls_moved_against": 1,
   "open_calls_moved_against_detail": [
@@ -17,21 +17,21 @@
     }
   ],
   "wins": 30,
-  "losses": 28,
+  "losses": 29,
   "pushes": 0,
-  "win_rate": 0.5172,
-  "roi": 0.0797,
-  "profit": 4.62,
-  "mean_edge_delta": -0.0316,
+  "win_rate": 0.5085,
+  "roi": 0.0614,
+  "profit": 3.62,
+  "mean_edge_delta": -0.0311,
   "by_market": {
     "spread": {
-      "n": 17,
+      "n": 18,
       "wins": 9,
-      "losses": 8,
+      "losses": 9,
       "pushes": 0,
-      "profit": 0.36,
-      "roi": 0.0212,
-      "win_rate": 0.5294
+      "profit": -0.64,
+      "roi": -0.0356,
+      "win_rate": 0.5
     },
     "total": {
       "n": 24,
@@ -63,13 +63,13 @@
       "win_rate": 0.5
     },
     "5\u201310%": {
-      "n": 14,
+      "n": 15,
       "wins": 8,
-      "losses": 6,
+      "losses": 7,
       "pushes": 0,
-      "profit": 3.03,
-      "roi": 0.2164,
-      "win_rate": 0.5714
+      "profit": 2.03,
+      "roi": 0.1353,
+      "win_rate": 0.5333
     },
     "2\u20135%": {
       "n": 2,
@@ -82,6 +82,40 @@
     }
   },
   "recent": [
+    {
+      "call_id": "2026_15_NE_KC_best",
+      "game_id": "2026_15_NE_KC",
+      "season": 2026,
+      "week": 15,
+      "away_team": "NE",
+      "home_team": "KC",
+      "market": "spread",
+      "side": "home",
+      "team": "KC",
+      "line": -9.5,
+      "price": 1.95,
+      "bookmaker": "lowvig",
+      "model_prob": 0.5681,
+      "market_prob": 0.5,
+      "edge": 0.0681,
+      "kickoff": "2026-12-22T01:15:00Z",
+      "snapshot_at": "2026-12-08T22:35:24.445658+00:00",
+      "closing_line": -10.5,
+      "closing_price": 1.93,
+      "closing_at": "2026-12-22T00:44:27.011581+00:00",
+      "edge_first": 0.0681,
+      "closing_model_prob": 0.5596,
+      "closing_market_prob": 0.5,
+      "closing_edge": 0.0596,
+      "edge_delta": -0.0085,
+      "status": "graded",
+      "result": "loss",
+      "profit": -1.0,
+      "graded_at": "2026-12-22T11:04:13.918218+00:00",
+      "final_home_score": 20,
+      "final_away_score": 23,
+      "final_source": "schedules"
+    },
     {
       "call_id": "2026_15_DET_MIN_best",
       "game_id": "2026_15_DET_MIN",
@@ -499,40 +533,6 @@
       "final_home_score": 30,
       "final_away_score": 31,
       "final_source": "schedules"
-    },
-    {
-      "call_id": "2026_15_MIA_GB_best",
-      "game_id": "2026_15_MIA_GB",
-      "season": 2026,
-      "week": 15,
-      "away_team": "MIA",
-      "home_team": "GB",
-      "market": "ml",
-      "side": "away",
-      "team": "MIA",
-      "line": null,
-      "price": 9.3,
-      "bookmaker": "draftkings",
-      "model_prob": 0.17,
-      "market_prob": 0.1161,
-      "edge": 0.0539,
-      "kickoff": "2026-12-20T18:00:00Z",
-      "snapshot_at": "2026-12-08T22:35:24.445658+00:00",
-      "closing_line": null,
-      "closing_price": 8.5,
-      "closing_at": "2026-12-20T17:24:25.302924+00:00",
-      "edge_first": 0.0539,
-      "closing_model_prob": 0.163,
-      "closing_market_prob": 0.1264,
-      "closing_edge": 0.0366,
-      "edge_delta": -0.0173,
-      "status": "graded",
-      "result": "loss",
-      "profit": -1.0,
-      "graded_at": "2026-12-20T20:50:03.942839+00:00",
-      "final_home_score": 28,
-      "final_away_score": 7,
-      "final_source": "espn"
     }
   ]
 }

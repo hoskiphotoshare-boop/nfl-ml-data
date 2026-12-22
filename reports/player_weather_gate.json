@@ -1,119 +1,119 @@
 {
   "status": "evaluated",
   "method": "walk-forward OOF player base predictions; component weather/neutral ratios served on the historical forecast; rolling pre-game stat lines",
-  "rows": 16379,
+  "rows": 16718,
   "applied": 9147,
   "by_position": {
     "QB": {
       "base": {
-        "n": 1776,
-        "mae": 6.2288,
-        "bias": 0.0801
+        "n": 1815,
+        "mae": 6.2462,
+        "bias": 0.08
       },
       "adjusted": {
-        "n": 1776,
-        "mae": 6.186,
-        "bias": 0.3291
+        "n": 1815,
+        "mae": 6.2011,
+        "bias": 0.3234
       },
-      "delta_mae": -0.0428
+      "delta_mae": -0.0451
     },
     "RB": {
       "base": {
-        "n": 4423,
-        "mae": 4.0456,
+        "n": 4516,
+        "mae": 4.0385,
         "bias": 0.0843
       },
       "adjusted": {
-        "n": 4423,
-        "mae": 4.0289,
-        "bias": 0.1549
+        "n": 4516,
+        "mae": 4.0222,
+        "bias": 0.1533
       },
-      "delta_mae": -0.0167
+      "delta_mae": -0.0163
     },
     "WR": {
       "base": {
-        "n": 6693,
-        "mae": 3.8753,
-        "bias": 0.0452
+        "n": 6834,
+        "mae": 3.8816,
+        "bias": 0.042
       },
       "adjusted": {
-        "n": 6693,
-        "mae": 3.8421,
-        "bias": 0.1644
+        "n": 6834,
+        "mae": 3.8488,
+        "bias": 0.1589
       },
-      "delta_mae": -0.0332
+      "delta_mae": -0.0328
     },
     "TE": {
       "base": {
-        "n": 3487,
-        "mae": 3.0677,
-        "bias": -0.0646
+        "n": 3553,
+        "mae": 3.0681,
+        "bias": -0.0618
       },
       "adjusted": {
-        "n": 3487,
-        "mae": 3.0447,
-        "bias": 0.0284
+        "n": 3553,
+        "mae": 3.0461,
+        "bias": 0.0292
       },
-      "delta_mae": -0.023
+      "delta_mae": -0.022
     }
   },
   "by_season": {
     "2024": {
       "base": {
         "n": 5822,
-        "mae": 4.0663,
-        "bias": 0.1028
+        "mae": 4.0687,
+        "bias": 0.0946
       },
       "adjusted": {
         "n": 5822,
-        "mae": 4.0402,
-        "bias": 0.2312
+        "mae": 4.0423,
+        "bias": 0.2227
       },
-      "delta_mae": -0.0261
+      "delta_mae": -0.0264
     },
     "2025": {
       "base": {
         "n": 5967,
-        "mae": 3.9466,
-        "bias": -0.0941
+        "mae": 3.9476,
+        "bias": -0.0954
       },
       "adjusted": {
         "n": 5967,
-        "mae": 3.9084,
-        "bias": 0.0323
+        "mae": 3.9093,
+        "bias": 0.0312
       },
-      "delta_mae": -0.0382
+      "delta_mae": -0.0383
     },
     "2026": {
       "base": {
-        "n": 4590,
-        "mae": 4.0015,
-        "bias": 0.1209
+        "n": 4929,
+        "mae": 4.0088,
+        "bias": 0.1241
       },
       "adjusted": {
-        "n": 4590,
-        "mae": 3.9858,
-        "bias": 0.2026
+        "n": 4929,
+        "mae": 3.9935,
+        "bias": 0.2001
       },
-      "delta_mae": -0.0157
+      "delta_mae": -0.0153
     }
   },
   "pooled": {
     "base": {
-      "n": 16379,
-      "mae": 4.0045,
-      "bias": 0.0362
+      "n": 16718,
+      "mae": 4.0078,
+      "bias": 0.0355
     },
     "adjusted": {
-      "n": 16379,
-      "mae": 3.9769,
-      "bias": 0.1507
+      "n": 16718,
+      "mae": 3.9804,
+      "bias": 0.1477
     },
-    "delta_mae": -0.0276
+    "delta_mae": -0.0274
   },
   "gate": {
     "rule": "adjusted MAE must not worsen any position group; pooled must improve",
-    "worst_position_delta": -0.0167,
+    "worst_position_delta": -0.0163,
     "passed": true
   },
   "note": "K is excluded; the FG model already prices kicker weather."
