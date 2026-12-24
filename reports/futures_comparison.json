@@ -4,8 +4,8 @@
   "market_teams": 18,
   "summary": {
     "teams_matched": 18,
-    "mean_abs_edge": 0.0147,
-    "max_abs_edge": 0.0513,
+    "mean_abs_edge": 0.0146,
+    "max_abs_edge": 0.0499,
     "best_edge_team": "BUF",
     "best_edge": 0.0499,
     "market_favourite": "SF",
@@ -13,6 +13,17 @@
     "overround": 0.1502
   },
   "teams": [
+    {
+      "team": "SF",
+      "conference": "NFC",
+      "model_sb_prob": 0.2094,
+      "market_sb_prob": 0.2557,
+      "edge": -0.0463,
+      "best_price": 3.4,
+      "best_bookmaker": "fanduel",
+      "median_price": 3.4,
+      "books": 7
+    },
     {
       "team": "BUF",
       "conference": "AFC",
@@ -25,22 +36,11 @@
       "books": 7
     },
     {
-      "team": "SF",
-      "conference": "NFC",
-      "model_sb_prob": 0.2044,
-      "market_sb_prob": 0.2557,
-      "edge": -0.0513,
-      "best_price": 3.4,
-      "best_bookmaker": "fanduel",
-      "median_price": 3.4,
-      "books": 7
-    },
-    {
       "team": "KC",
       "conference": "AFC",
-      "model_sb_prob": 0.0863,
+      "model_sb_prob": 0.0827,
       "market_sb_prob": 0.0621,
-      "edge": 0.0242,
+      "edge": 0.0206,
       "best_price": 15.0,
       "best_bookmaker": "betonlineag",
       "median_price": 14.0,
@@ -49,9 +49,9 @@
     {
       "team": "CHI",
       "conference": "NFC",
-      "model_sb_prob": 0.0685,
+      "model_sb_prob": 0.0665,
       "market_sb_prob": 0.0828,
-      "edge": -0.0143,
+      "edge": -0.0163,
       "best_price": 11.0,
       "best_bookmaker": "betonlineag",
       "median_price": 10.5,
@@ -60,31 +60,20 @@
     {
       "team": "SEA",
       "conference": "NFC",
-      "model_sb_prob": 0.0648,
+      "model_sb_prob": 0.0656,
       "market_sb_prob": 0.058,
-      "edge": 0.0068,
+      "edge": 0.0076,
       "best_price": 17.0,
       "best_bookmaker": "betonlineag",
       "median_price": 15.0,
       "books": 7
     },
     {
-      "team": "DEN",
-      "conference": "AFC",
-      "model_sb_prob": 0.0594,
-      "market_sb_prob": 0.0511,
-      "edge": 0.0083,
-      "best_price": 19.0,
-      "best_bookmaker": "bovada",
-      "median_price": 17.0,
-      "books": 7
-    },
-    {
       "team": "JAX",
       "conference": "AFC",
-      "model_sb_prob": 0.056,
+      "model_sb_prob": 0.0572,
       "market_sb_prob": 0.0869,
-      "edge": -0.0309,
+      "edge": -0.0297,
       "best_price": 11.0,
       "best_bookmaker": "betonlineag",
       "median_price": 10.0,
@@ -93,12 +82,23 @@
     {
       "team": "DET",
       "conference": "NFC",
-      "model_sb_prob": 0.0541,
+      "model_sb_prob": 0.0558,
       "market_sb_prob": 0.0483,
-      "edge": 0.0058,
+      "edge": 0.0075,
       "best_price": 19.0,
       "best_bookmaker": "betonlineag",
       "median_price": 18.0,
+      "books": 7
+    },
+    {
+      "team": "DEN",
+      "conference": "AFC",
+      "model_sb_prob": 0.0545,
+      "market_sb_prob": 0.0511,
+      "edge": 0.0034,
+      "best_price": 19.0,
+      "best_bookmaker": "bovada",
+      "median_price": 17.0,
       "books": 7
     },
     {
@@ -115,9 +115,9 @@
     {
       "team": "LA",
       "conference": "NFC",
-      "model_sb_prob": 0.0378,
+      "model_sb_prob": 0.038,
       "market_sb_prob": 0.017,
-      "edge": 0.0208,
+      "edge": 0.021,
       "best_price": 56.0,
       "best_bookmaker": "bovada",
       "median_price": 51.0,
@@ -126,20 +126,31 @@
     {
       "team": "MIN",
       "conference": "NFC",
-      "model_sb_prob": 0.0317,
+      "model_sb_prob": 0.0319,
       "market_sb_prob": 0.0378,
-      "edge": -0.0061,
+      "edge": -0.0059,
       "best_price": 23.0,
       "best_bookmaker": "fanduel",
       "median_price": 23.0,
       "books": 7
     },
     {
+      "team": "GB",
+      "conference": "NFC",
+      "model_sb_prob": 0.0232,
+      "market_sb_prob": 0.0086,
+      "edge": 0.0146,
+      "best_price": 101.0,
+      "best_bookmaker": "betonlineag",
+      "median_price": 101.0,
+      "books": 7
+    },
+    {
       "team": "CAR",
       "conference": "NFC",
-      "model_sb_prob": 0.0207,
+      "model_sb_prob": 0.0184,
       "market_sb_prob": 0.0212,
-      "edge": -0.0005,
+      "edge": -0.0028,
       "best_price": 51.0,
       "best_bookmaker": "betonlineag",
       "median_price": 41.0,
@@ -148,31 +159,20 @@
     {
       "team": "NE",
       "conference": "AFC",
-      "model_sb_prob": 0.0192,
+      "model_sb_prob": 0.0182,
       "market_sb_prob": 0.0212,
-      "edge": -0.002,
+      "edge": -0.003,
       "best_price": 46.0,
       "best_bookmaker": "betonlineag",
       "median_price": 41.0,
       "books": 7
     },
     {
-      "team": "GB",
-      "conference": "NFC",
-      "model_sb_prob": 0.0192,
-      "market_sb_prob": 0.0086,
-      "edge": 0.0106,
-      "best_price": 101.0,
-      "best_bookmaker": "betonlineag",
-      "median_price": 101.0,
-      "books": 7
-    },
-    {
       "team": "PIT",
       "conference": "AFC",
-      "model_sb_prob": 0.0146,
+      "model_sb_prob": 0.0152,
       "market_sb_prob": 0.0086,
-      "edge": 0.006,
+      "edge": 0.0066,
       "best_price": 126.0,
       "best_bookmaker": "fanduel",
       "median_price": 101.0,
@@ -181,9 +181,9 @@
     {
       "team": "CLE",
       "conference": "AFC",
-      "model_sb_prob": 0.0064,
+      "model_sb_prob": 0.0058,
       "market_sb_prob": 0.0086,
-      "edge": -0.0022,
+      "edge": -0.0028,
       "best_price": 126.0,
       "best_bookmaker": "betonlineag",
       "median_price": 101.0,
@@ -192,9 +192,9 @@
     {
       "team": "NYG",
       "conference": "NFC",
-      "model_sb_prob": 0.004,
+      "model_sb_prob": 0.0046,
       "market_sb_prob": 0.017,
-      "edge": -0.013,
+      "edge": -0.0124,
       "best_price": 56.0,
       "best_bookmaker": "betonlineag",
       "median_price": 51.0,
@@ -203,7 +203,7 @@
     {
       "team": "HOU",
       "conference": "AFC",
-      "model_sb_prob": 0.0005,
+      "model_sb_prob": 0.0006,
       "market_sb_prob": null,
       "edge": null,
       "best_price": null,
@@ -234,18 +234,7 @@
       "books": null
     },
     {
-      "team": "TB",
-      "conference": "NFC",
-      "model_sb_prob": 0.0,
-      "market_sb_prob": null,
-      "edge": null,
-      "best_price": null,
-      "best_bookmaker": null,
-      "median_price": null,
-      "books": null
-    },
-    {
-      "team": "IND",
+      "team": "LAC",
       "conference": "AFC",
       "model_sb_prob": 0.0,
       "market_sb_prob": null,
@@ -278,7 +267,40 @@
       "books": null
     },
     {
-      "team": "ARI",
+      "team": "LV",
+      "conference": "AFC",
+      "model_sb_prob": 0.0,
+      "market_sb_prob": null,
+      "edge": null,
+      "best_price": null,
+      "best_bookmaker": null,
+      "median_price": null,
+      "books": null
+    },
+    {
+      "team": "BAL",
+      "conference": "AFC",
+      "model_sb_prob": 0.0,
+      "market_sb_prob": null,
+      "edge": null,
+      "best_price": null,
+      "best_bookmaker": null,
+      "median_price": null,
+      "books": null
+    },
+    {
+      "team": "TB",
+      "conference": "NFC",
+      "model_sb_prob": 0.0,
+      "market_sb_prob": null,
+      "edge": null,
+      "best_price": null,
+      "best_bookmaker": null,
+      "median_price": null,
+      "books": null
+    },
+    {
+      "team": "ATL",
       "conference": "NFC",
       "model_sb_prob": 0.0,
       "market_sb_prob": null,
@@ -300,8 +322,8 @@
       "books": null
     },
     {
-      "team": "BAL",
-      "conference": "AFC",
+      "team": "ARI",
+      "conference": "NFC",
       "model_sb_prob": 0.0,
       "market_sb_prob": null,
       "edge": null,
@@ -311,18 +333,7 @@
       "books": null
     },
     {
-      "team": "LAC",
-      "conference": "AFC",
-      "model_sb_prob": 0.0,
-      "market_sb_prob": null,
-      "edge": null,
-      "best_price": null,
-      "best_bookmaker": null,
-      "median_price": null,
-      "books": null
-    },
-    {
-      "team": "LV",
+      "team": "IND",
       "conference": "AFC",
       "model_sb_prob": 0.0,
       "market_sb_prob": null,
@@ -346,17 +357,6 @@
     {
       "team": "TEN",
       "conference": "AFC",
-      "model_sb_prob": 0.0,
-      "market_sb_prob": null,
-      "edge": null,
-      "best_price": null,
-      "best_bookmaker": null,
-      "median_price": null,
-      "books": null
-    },
-    {
-      "team": "ATL",
-      "conference": "NFC",
       "model_sb_prob": 0.0,
       "market_sb_prob": null,
       "edge": null,
