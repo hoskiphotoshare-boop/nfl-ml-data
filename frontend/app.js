@@ -1388,7 +1388,7 @@ async function loadLiveStats() {
 
 function scheduleScorePoll() {
   clearTimeout(state.scoreTimer);
-  if (document.hidden || state.scoresUnavailable) return;
+  if (document.hidden) return;
   const hasLive = [...state.scoresById.values()].some(
     (game) => game.status && game.status.state === "in"
   );
@@ -1399,11 +1399,15 @@ function scheduleScorePoll() {
       (game.gameday && Math.abs(new Date(game.gameday) - new Date(today)) <= 86400000)
   );
   if (!hasLive && !hasGameToday) return;
+  // A failed poll (502, timeout, dropped connection) must not silence the
+  // loop for the rest of the page's life: keep rescheduling, just at a slower
+  // cadence while the score endpoint is unavailable.
+  const delay = state.scoresUnavailable ? 60000 : hasLive ? 30000 : 60000;
   state.scoreTimer = setTimeout(async () => {
     await loadScores();
     if (playersTabActive()) await loadLiveStats();
     scheduleScorePoll();
-  }, hasLive ? 30000 : 60000);
+  }, delay);
 }
 
 function archivedMarket(game) {

@@ -156,6 +156,21 @@ def test_admin_health_fields_are_published():
         assert key in health, f"admin reads this health field but it is never published: {key}"
 
 
+def test_score_poll_survives_a_failed_request():
+    """One failed /api/scores call must not freeze the score until a reload.
+
+    scheduleScorePoll used to return when state.scoresUnavailable was set, so
+    a single 502/timeout ended the poll loop; the live card then kept whatever
+    score it had.
+    """
+    app = (ROOT / "frontend" / "app.js").read_text(encoding="utf-8")
+    start = app.index("function scheduleScorePoll()")
+    end = app.index("function archivedMarket", start)
+    block = app[start:end]
+    assert "document.hidden || state.scoresUnavailable" not in block
+    assert "state.scoresUnavailable ? 60000" in block
+
+
 def test_open_call_movement_note_is_rendered():
     """An open call whose line moved must say so on the card, and say it is not voided."""
     app = (ROOT / "frontend" / "app.js").read_text(encoding="utf-8")
