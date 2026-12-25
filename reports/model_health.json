@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-25T11:04:09.968136+00:00",
+  "generated_at": "2026-12-25T12:05:01.964179+00:00",
   "match_backtest": {
     "accuracy": 0.6730486008836525,
     "log_loss": 0.6251697112241998,
@@ -16,25 +16,24 @@
   },
   "market": {
     "games": 31,
-    "outliers": 6,
+    "outliers": 5,
     "outlier_games": [
       "2026_16_LA_SEA",
       "2026_16_ARI_NO",
       "2026_16_NYG_DET",
       "2026_17_KC_LAC",
-      "2026_17_BUF_MIA",
-      "2026_17_NO_ATL"
+      "2026_17_BUF_MIA"
     ],
-    "mean_abs_edge": 0.0753,
-    "max_abs_edge": 0.1853,
+    "mean_abs_edge": 0.075,
+    "max_abs_edge": 0.1873,
     "blend_conflicts": 2,
     "moved_not_callable": 14,
     "moved_top_market": 6,
     "moved_top_market_fell_back": 5
   },
   "futures": {
-    "mean_abs_edge": 0.0152,
-    "max_abs_edge": 0.0512,
+    "mean_abs_edge": 0.0143,
+    "max_abs_edge": 0.0483,
     "teams_matched": 18
   },
   "calls": {
@@ -245,7 +244,7 @@
       "drift_bias": 0.5
     },
     "tracked": 852,
-    "added": 15
+    "added": 0
   },
   "player_weather": {
     "enabled": true,
@@ -289,15 +288,15 @@
     "rows": 28768
   },
   "odds": {
-    "fetched_at": "2026-12-25T00:44:08.905882+00:00",
-    "events": 32,
+    "fetched_at": "2026-12-25T12:04:30.817956+00:00",
+    "events": 31,
     "credits": 3,
-    "requests_used": 270,
-    "requests_remaining": 230,
+    "requests_used": 274,
+    "requests_remaining": 226,
     "month": "2026-12",
     "monthly_budget": 400,
     "next_reset": "2027-01-01T00:00:00+00:00",
-    "phase": "closing"
+    "phase": "T-6h"
   },
   "futures_api": {
     "fetched_at": "2026-12-25T00:44:09.090053+00:00",
@@ -307,13 +306,13 @@
     "requests_remaining": 229
   },
   "line_movement": {
-    "snapshots": 94,
+    "snapshots": 95,
     "games": 96,
     "summary": {
       "games_with_movement": 96,
       "mean_abs_spread_move": 1.107,
       "max_abs_spread_move": 5.5,
-      "mean_abs_total_move": 1.599,
+      "mean_abs_total_move": 1.615,
       "max_abs_total_move": 8.0,
       "closing_snapshots": 45
     }
