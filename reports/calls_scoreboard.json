@@ -1,20 +1,11 @@
 {
-  "generated_at": "2026-12-25T02:50:32.779201+00:00",
+  "generated_at": "2026-12-25T11:04:02.756077+00:00",
   "calls": 92,
-  "graded": 59,
-  "open": 32,
+  "graded": 60,
+  "open": 31,
   "void": 1,
-  "open_calls_moved_against": 3,
+  "open_calls_moved_against": 2,
   "open_calls_moved_against_detail": [
-    {
-      "call_id": "2026_16_HOU_PHI_best",
-      "game_id": "2026_16_HOU_PHI",
-      "market": "ml",
-      "side": "home",
-      "team": "PHI",
-      "line": null,
-      "reason": "home price drifted 3.1 pp"
-    },
     {
       "call_id": "2026_16_BUF_DEN_best",
       "game_id": "2026_16_BUF_DEN",
@@ -35,12 +26,12 @@
     }
   ],
   "wins": 30,
-  "losses": 29,
+  "losses": 30,
   "pushes": 0,
-  "win_rate": 0.5085,
-  "roi": 0.0614,
-  "profit": 3.62,
-  "mean_edge_delta": -0.0311,
+  "win_rate": 0.5,
+  "roi": 0.0437,
+  "profit": 2.62,
+  "mean_edge_delta": -0.0309,
   "by_market": {
     "spread": {
       "n": 18,
@@ -61,24 +52,24 @@
       "win_rate": 0.625
     },
     "ml": {
-      "n": 17,
+      "n": 18,
       "wins": 6,
-      "losses": 11,
+      "losses": 12,
       "pushes": 0,
-      "profit": -0.34,
-      "roi": -0.02,
-      "win_rate": 0.3529
+      "profit": -1.34,
+      "roi": -0.0744,
+      "win_rate": 0.3333
     }
   },
   "by_edge": {
     "10%+": {
-      "n": 42,
+      "n": 43,
       "wins": 21,
-      "losses": 21,
+      "losses": 22,
       "pushes": 0,
-      "profit": 1.63,
-      "roi": 0.0388,
-      "win_rate": 0.5
+      "profit": 0.63,
+      "roi": 0.0147,
+      "win_rate": 0.4884
     },
     "5\u201310%": {
       "n": 15,
@@ -100,6 +91,51 @@
     }
   },
   "recent": [
+    {
+      "call_id": "2026_16_HOU_PHI_best",
+      "game_id": "2026_16_HOU_PHI",
+      "season": 2026,
+      "week": 16,
+      "away_team": "HOU",
+      "home_team": "PHI",
+      "market": "ml",
+      "side": "home",
+      "team": "PHI",
+      "line": null,
+      "price": 3.53,
+      "bookmaker": "draftkings",
+      "model_prob": 0.4,
+      "market_prob": 0.2774,
+      "edge": 0.1226,
+      "kickoff": "2026-12-25T01:15:00Z",
+      "snapshot_at": "2026-12-15T22:34:49.482052+00:00",
+      "closing_line": null,
+      "closing_price": 4.0,
+      "closing_at": "2026-12-22T22:34:22.963756+00:00",
+      "edge_first": 0.1226,
+      "closing_model_prob": 0.351,
+      "closing_market_prob": 0.2476,
+      "closing_edge": 0.1034,
+      "edge_delta": -0.0192,
+      "status": "graded",
+      "result": "loss",
+      "profit": -1.0,
+      "graded_at": "2026-12-25T11:04:02.440386+00:00",
+      "movement_since_call": {
+        "against": true,
+        "reason": "home price drifted 3.1 pp",
+        "market": "ml",
+        "side": "home",
+        "line_at_call": null,
+        "line_now": null,
+        "price_at_call": 3.53,
+        "price_now": 4.0,
+        "checked_at": "2026-12-22T22:34:22.963756+00:00"
+      },
+      "final_home_score": 13,
+      "final_away_score": 17,
+      "final_source": "schedules"
+    },
     {
       "call_id": "2026_15_NE_KC_best",
       "game_id": "2026_15_NE_KC",
@@ -516,40 +552,6 @@
       "graded_at": "2026-12-21T00:54:23.232202+00:00",
       "final_home_score": 30,
       "final_away_score": 23,
-      "final_source": "schedules"
-    },
-    {
-      "call_id": "2026_15_DEN_LV_best",
-      "game_id": "2026_15_DEN_LV",
-      "season": 2026,
-      "week": 15,
-      "away_team": "DEN",
-      "home_team": "LV",
-      "market": "spread",
-      "side": "away",
-      "team": "DEN",
-      "line": -3.5,
-      "price": 1.87,
-      "bookmaker": "draftkings",
-      "model_prob": 0.6537,
-      "market_prob": 0.5,
-      "edge": 0.1537,
-      "kickoff": "2026-12-20T21:25:00Z",
-      "snapshot_at": "2026-12-08T22:35:24.445658+00:00",
-      "closing_line": -6.5,
-      "closing_price": 1.93,
-      "closing_at": "2026-12-20T20:50:03.942839+00:00",
-      "edge_first": 0.1537,
-      "closing_model_prob": 0.5685,
-      "closing_market_prob": 0.5,
-      "closing_edge": 0.0685,
-      "edge_delta": -0.0852,
-      "status": "graded",
-      "result": "loss",
-      "profit": -1.0,
-      "graded_at": "2026-12-21T00:54:23.232202+00:00",
-      "final_home_score": 30,
-      "final_away_score": 31,
       "final_source": "schedules"
     }
   ]
