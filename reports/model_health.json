@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-27T16:34:17.078765+00:00",
+  "generated_at": "2026-12-27T17:24:42.481367+00:00",
   "match_backtest": {
     "accuracy": 0.6730486008836525,
     "log_loss": 0.6251697112241998,
@@ -23,16 +23,16 @@
       "2026_17_NO_ATL",
       "2026_17_BUF_MIA"
     ],
-    "mean_abs_edge": 0.0747,
-    "max_abs_edge": 0.1895,
+    "mean_abs_edge": 0.0746,
+    "max_abs_edge": 0.1855,
     "blend_conflicts": 1,
-    "moved_not_callable": 10,
-    "moved_top_market": 3,
-    "moved_top_market_fell_back": 2
+    "moved_not_callable": 11,
+    "moved_top_market": 2,
+    "moved_top_market_fell_back": 1
   },
   "futures": {
-    "mean_abs_edge": 0.0169,
-    "max_abs_edge": 0.0455,
+    "mean_abs_edge": 0.0158,
+    "max_abs_edge": 0.0426,
     "teams_matched": 18
   },
   "calls": {
@@ -242,8 +242,8 @@
       "drift_mae": 0.15,
       "drift_bias": 0.5
     },
-    "tracked": 936,
-    "added": 0
+    "tracked": 937,
+    "added": 1
   },
   "player_weather": {
     "enabled": true,
@@ -287,33 +287,33 @@
     "rows": 28772
   },
   "odds": {
-    "fetched_at": "2026-12-27T16:33:47.890039+00:00",
+    "fetched_at": "2026-12-27T17:24:03.848756+00:00",
     "events": 26,
     "credits": 3,
-    "requests_used": 291,
-    "requests_remaining": 209,
+    "requests_used": 294,
+    "requests_remaining": 206,
     "month": "2026-12",
     "monthly_budget": 400,
     "next_reset": "2027-01-01T00:00:00+00:00",
-    "phase": "T-6h"
+    "phase": "closing"
   },
   "futures_api": {
-    "fetched_at": "2026-12-26T22:33:33.091979+00:00",
+    "fetched_at": "2026-12-27T17:24:04.012626+00:00",
     "teams": 18,
     "credits": 1,
-    "requests_used": 285,
-    "requests_remaining": 215
+    "requests_used": 295,
+    "requests_remaining": 205
   },
   "line_movement": {
-    "snapshots": 100,
+    "snapshots": 101,
     "games": 96,
     "summary": {
       "games_with_movement": 96,
-      "mean_abs_spread_move": 1.151,
+      "mean_abs_spread_move": 1.169,
       "max_abs_spread_move": 5.5,
-      "mean_abs_total_move": 1.646,
+      "mean_abs_total_move": 1.659,
       "max_abs_total_move": 8.0,
-      "closing_snapshots": 45
+      "closing_snapshots": 51
     }
   },
   "movement_evaluation": {
