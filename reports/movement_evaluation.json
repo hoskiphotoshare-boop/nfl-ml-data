@@ -1,136 +1,136 @@
 {
-  "graded": 50,
-  "applied": 40,
-  "unapplied": 10,
+  "graded": 58,
+  "applied": 46,
+  "unapplied": 12,
   "ml": {
-    "log_loss_pure": 0.62972,
-    "log_loss_final": 0.62454,
-    "brier_pure": 0.21825,
-    "brier_final": 0.21646
+    "log_loss_pure": 0.61959,
+    "log_loss_final": 0.61255,
+    "brier_pure": 0.21346,
+    "brier_final": 0.2107
   },
   "total": {
-    "mae_pure": 11.412,
-    "mae_final": 10.936
+    "mae_pure": 11.8155,
+    "mae_final": 11.4017
   },
   "spread": {
-    "mae_pure": 9.094,
-    "mae_final": 8.86
+    "mae_pure": 9.3552,
+    "mae_final": 9.1448
   },
   "clv": {
-    "n": 50,
-    "mean_prob": 0.0203,
+    "n": 58,
+    "mean_prob": 0.0204,
     "positive_rate": 1.0
   },
   "by_applied": {
     "applied": {
-      "n": 40,
-      "log_loss_pure": 0.64401,
-      "log_loss_final": 0.63753,
-      "total_mae_pure": 10.31,
-      "total_mae_final": 9.715
+      "n": 46,
+      "log_loss_pure": 0.62532,
+      "log_loss_final": 0.61645,
+      "total_mae_pure": 10.8174,
+      "total_mae_final": 10.2957
     },
     "unapplied": {
-      "n": 10,
-      "log_loss_pure": 0.57258,
-      "log_loss_final": 0.57258,
-      "total_mae_pure": 15.82,
-      "total_mae_final": 15.82
+      "n": 12,
+      "log_loss_pure": 0.59762,
+      "log_loss_final": 0.59762,
+      "total_mae_pure": 15.6417,
+      "total_mae_final": 15.6417
     }
   },
   "status": "monitor_only",
   "min_graded": 100,
   "gate": {
     "min_graded": 100,
-    "graded": 50,
+    "graded": 58,
     "ready": false,
     "level": 80,
     "draws": 2000,
     "seed": 20260601,
     "total_mae_tolerance": 0.25,
     "primary": {
-      "n": 50,
+      "n": 58,
       "log_loss": {
-        "delta": 0.00518,
-        "n": 50,
+        "delta": 0.00704,
+        "n": 58,
         "ci80": [
-          -0.00033,
-          0.01125
+          0.00134,
+          0.01247
         ],
         "ci95": [
-          -0.00393,
-          0.01499
+          -0.00215,
+          0.01498
         ]
       },
       "brier": {
-        "delta": 0.00179,
-        "n": 50,
+        "delta": 0.00277,
+        "n": 58,
         "ci80": [
-          -0.00065,
-          0.00441
+          0.00032,
+          0.00507
         ],
         "ci95": [
-          -0.00222,
-          0.0058
+          -0.00133,
+          0.00612
         ]
       },
       "total_mae": {
-        "delta": 0.476,
-        "n": 50,
+        "delta": 0.41379,
+        "n": 58,
         "ci80": [
-          0.278,
-          0.678
+          0.23776,
+          0.58103
         ],
         "ci95": [
-          0.17795,
-          0.792
+          0.15517,
+          0.68448
         ]
       }
     },
     "diagnostics": {
       "applied_only": {
-        "n": 40,
+        "n": 46,
         "log_loss": {
-          "delta": 0.00648,
-          "n": 40,
+          "delta": 0.00888,
+          "n": 46,
           "ci80": [
-            -0.00073,
-            0.01395
+            0.00155,
+            0.0157
           ],
           "ci95": [
-            -0.00527,
-            0.01782
+            -0.00264,
+            0.01974
           ]
         },
         "brier": {
-          "delta": 0.00223,
-          "n": 40,
+          "delta": 0.00349,
+          "n": 46,
           "ci80": [
-            -0.00087,
-            0.00526
+            0.00033,
+            0.0064
           ],
           "ci95": [
-            -0.00268,
-            0.0069
+            -0.00155,
+            0.00807
           ]
         },
         "total_mae": {
-          "delta": 0.595,
-          "n": 40,
+          "delta": 0.52174,
+          "n": 46,
           "ci80": [
-            0.3625,
-            0.83
+            0.31739,
+            0.73478
           ],
           "ci95": [
-            0.22994,
-            0.96256
+            0.22386,
+            0.84571
           ]
         }
       }
     },
     "criteria": {
       "sample_floor": false,
-      "log_loss_ci_excludes_zero": false,
-      "brier_ci_excludes_zero": false,
+      "log_loss_ci_excludes_zero": true,
+      "brier_ci_excludes_zero": true,
       "totals_not_materially_worse": true
     },
     "verdict": "insufficient_sample"
