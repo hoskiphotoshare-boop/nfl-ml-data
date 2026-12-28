@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T11:03:44.112193+00:00",
+  "generated_at": "2026-12-28T12:04:09.301578+00:00",
   "match_backtest": {
     "accuracy": 0.6730486008836525,
     "log_loss": 0.6251697112241998,
@@ -16,22 +16,21 @@
   },
   "market": {
     "games": 17,
-    "outliers": 3,
+    "outliers": 2,
     "outlier_games": [
       "2026_17_KC_LAC",
-      "2026_17_BUF_MIA",
-      "2026_17_PIT_TEN"
+      "2026_17_BUF_MIA"
     ],
-    "mean_abs_edge": 0.0847,
-    "max_abs_edge": 0.1779,
+    "mean_abs_edge": 0.0756,
+    "max_abs_edge": 0.1881,
     "blend_conflicts": 1,
     "moved_not_callable": 7,
     "moved_top_market": 1,
     "moved_top_market_fell_back": 1
   },
   "futures": {
-    "mean_abs_edge": 0.015,
-    "max_abs_edge": 0.0656,
+    "mean_abs_edge": 0.0148,
+    "max_abs_edge": 0.0702,
     "teams_matched": 18
   },
   "calls": {
@@ -241,8 +240,8 @@
       "drift_mae": 0.15,
       "drift_bias": 0.5
     },
-    "tracked": 1082,
-    "added": 22
+    "tracked": 1086,
+    "added": 4
   },
   "player_weather": {
     "enabled": true,
@@ -286,15 +285,15 @@
     "rows": 28772
   },
   "odds": {
-    "fetched_at": "2026-12-28T00:53:45.816859+00:00",
-    "events": 18,
+    "fetched_at": "2026-12-28T12:03:51.338016+00:00",
+    "events": 17,
     "credits": 3,
-    "requests_used": 308,
-    "requests_remaining": 192,
+    "requests_used": 312,
+    "requests_remaining": 188,
     "month": "2026-12",
     "monthly_budget": 400,
     "next_reset": "2027-01-01T00:00:00+00:00",
-    "phase": "closing"
+    "phase": "T-72h"
   },
   "futures_api": {
     "fetched_at": "2026-12-28T00:53:46.192428+00:00",
@@ -304,13 +303,13 @@
     "requests_remaining": 191
   },
   "line_movement": {
-    "snapshots": 105,
+    "snapshots": 106,
     "games": 96,
     "summary": {
       "games_with_movement": 96,
-      "mean_abs_spread_move": 1.247,
+      "mean_abs_spread_move": 1.25,
       "max_abs_spread_move": 5.5,
-      "mean_abs_total_move": 1.758,
+      "mean_abs_total_move": 1.815,
       "max_abs_total_move": 8.0,
       "closing_snapshots": 54
     }
@@ -457,7 +456,7 @@
   "movement_ledger": {
     "games": 76,
     "graded": 59,
-    "applied": 53,
+    "applied": 57,
     "with_movement": 76
   },
   "participation": {
