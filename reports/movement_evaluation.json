@@ -1,24 +1,24 @@
 {
-  "graded": 59,
+  "graded": 60,
   "applied": 47,
-  "unapplied": 12,
+  "unapplied": 13,
   "ml": {
-    "log_loss_pure": 0.6204,
-    "log_loss_final": 0.61348,
-    "brier_pure": 0.21386,
-    "brier_final": 0.21114
+    "log_loss_pure": 0.61359,
+    "log_loss_final": 0.60679,
+    "brier_pure": 0.21091,
+    "brier_final": 0.20823
   },
   "total": {
-    "mae_pure": 11.6949,
-    "mae_final": 11.2814
+    "mae_pure": 11.935,
+    "mae_final": 11.5283
   },
   "spread": {
-    "mae_pure": 9.2898,
-    "mae_final": 9.0831
+    "mae_pure": 9.2133,
+    "mae_final": 9.01
   },
   "clv": {
-    "n": 59,
-    "mean_prob": 0.0203,
+    "n": 60,
+    "mean_prob": 0.0204,
     "positive_rate": 1.0
   },
   "by_applied": {
@@ -30,59 +30,59 @@
       "total_mae_final": 10.1681
     },
     "unapplied": {
-      "n": 12,
-      "log_loss_pure": 0.59762,
-      "log_loss_final": 0.59762,
-      "total_mae_pure": 15.6417,
-      "total_mae_final": 15.6417
+      "n": 13,
+      "log_loss_pure": 0.56796,
+      "log_loss_final": 0.56796,
+      "total_mae_pure": 16.4462,
+      "total_mae_final": 16.4462
     }
   },
   "status": "monitor_only",
   "min_graded": 100,
   "gate": {
     "min_graded": 100,
-    "graded": 59,
+    "graded": 60,
     "ready": false,
     "level": 80,
     "draws": 2000,
     "seed": 20260601,
     "total_mae_tolerance": 0.25,
     "primary": {
-      "n": 59,
+      "n": 60,
       "log_loss": {
-        "delta": 0.00692,
-        "n": 59,
+        "delta": 0.00681,
+        "n": 60,
         "ci80": [
-          0.00125,
-          0.01234
+          0.00151,
+          0.01231
         ],
         "ci95": [
-          -0.00134,
-          0.01518
+          -0.00165,
+          0.01531
         ]
       },
       "brier": {
-        "delta": 0.00272,
-        "n": 59,
+        "delta": 0.00267,
+        "n": 60,
         "ci80": [
-          0.00025,
-          0.00503
+          0.00038,
+          0.00504
         ],
         "ci95": [
-          -0.00101,
-          0.00619
+          -0.00095,
+          0.00629
         ]
       },
       "total_mae": {
-        "delta": 0.41356,
-        "n": 59,
+        "delta": 0.40667,
+        "n": 60,
         "ci80": [
-          0.24237,
-          0.58322
+          0.24167,
+          0.57333
         ],
         "ci95": [
-          0.16271,
-          0.66953
+          0.16996,
+          0.66504
         ]
       }
     },

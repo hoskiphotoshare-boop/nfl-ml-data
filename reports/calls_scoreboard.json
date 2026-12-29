@@ -1,8 +1,8 @@
 {
-  "generated_at": "2026-12-29T00:44:08.079616+00:00",
+  "generated_at": "2026-12-29T11:04:21.062201+00:00",
   "calls": 92,
-  "graded": 74,
-  "open": 17,
+  "graded": 75,
+  "open": 16,
   "void": 1,
   "open_calls_moved_against": 2,
   "open_calls_moved_against_detail": [
@@ -22,25 +22,25 @@
       "side": "over",
       "team": "Over",
       "line": 45.0,
-      "reason": "total fell 2.8"
+      "reason": "total fell 3.8"
     }
   ],
-  "wins": 40,
+  "wins": 41,
   "losses": 34,
   "pushes": 0,
-  "win_rate": 0.5405,
-  "roi": 0.1022,
-  "profit": 7.56,
-  "mean_edge_delta": -0.0329,
+  "win_rate": 0.5467,
+  "roi": 0.1135,
+  "profit": 8.51,
+  "mean_edge_delta": -0.0325,
   "by_market": {
     "spread": {
-      "n": 23,
-      "wins": 12,
+      "n": 24,
+      "wins": 13,
       "losses": 11,
       "pushes": 0,
-      "profit": 0.08,
-      "roi": 0.0035,
-      "win_rate": 0.5217
+      "profit": 1.03,
+      "roi": 0.0429,
+      "win_rate": 0.5417
     },
     "total": {
       "n": 30,
@@ -63,13 +63,13 @@
   },
   "by_edge": {
     "10%+": {
-      "n": 52,
-      "wins": 28,
+      "n": 53,
+      "wins": 29,
       "losses": 24,
       "pushes": 0,
-      "profit": 4.83,
-      "roi": 0.0929,
-      "win_rate": 0.5385
+      "profit": 5.78,
+      "roi": 0.1091,
+      "win_rate": 0.5472
     },
     "5\u201310%": {
       "n": 19,
@@ -91,6 +91,40 @@
     }
   },
   "recent": [
+    {
+      "call_id": "2026_16_NYG_DET_best",
+      "game_id": "2026_16_NYG_DET",
+      "season": 2026,
+      "week": 16,
+      "away_team": "NYG",
+      "home_team": "DET",
+      "market": "spread",
+      "side": "home",
+      "team": "DET",
+      "line": -6.5,
+      "price": 1.95,
+      "bookmaker": "lowvig",
+      "model_prob": 0.6405,
+      "market_prob": 0.5,
+      "edge": 0.1405,
+      "kickoff": "2026-12-29T01:15:00Z",
+      "snapshot_at": "2026-12-15T22:34:49.482052+00:00",
+      "closing_line": -7.0,
+      "closing_price": 1.96,
+      "closing_at": "2026-12-29T00:44:07.945112+00:00",
+      "edge_first": 0.1405,
+      "closing_model_prob": 0.6368,
+      "closing_market_prob": 0.5,
+      "closing_edge": 0.1368,
+      "edge_delta": -0.0037,
+      "status": "graded",
+      "result": "win",
+      "profit": 0.95,
+      "graded_at": "2026-12-29T11:04:20.865410+00:00",
+      "final_home_score": 17,
+      "final_away_score": 10,
+      "final_source": "schedules"
+    },
     {
       "call_id": "2026_16_JAX_DAL_best",
       "game_id": "2026_16_JAX_DAL",
@@ -463,51 +497,6 @@
       "graded_at": "2026-12-27T11:03:25.788895+00:00",
       "final_home_score": 10,
       "final_away_score": 17,
-      "final_source": "schedules"
-    },
-    {
-      "call_id": "2026_16_BUF_DEN_best",
-      "game_id": "2026_16_BUF_DEN",
-      "season": 2026,
-      "week": 16,
-      "away_team": "BUF",
-      "home_team": "DEN",
-      "market": "total",
-      "side": "under",
-      "team": "Under",
-      "line": 48.5,
-      "price": 1.86,
-      "bookmaker": "draftkings",
-      "model_prob": 0.6308,
-      "market_prob": 0.5,
-      "edge": 0.1,
-      "kickoff": "2026-12-25T21:30:00Z",
-      "snapshot_at": "2026-12-15T22:34:49.482052+00:00",
-      "closing_line": 52.5,
-      "closing_price": 1.98,
-      "closing_at": "2026-12-25T12:04:56.335426+00:00",
-      "edge_first": 0.1,
-      "closing_model_prob": 0.6089,
-      "closing_market_prob": 0.5,
-      "closing_edge": 0.1089,
-      "edge_delta": 0.0089,
-      "status": "graded",
-      "result": "win",
-      "profit": 0.86,
-      "graded_at": "2026-12-26T11:03:43.883044+00:00",
-      "movement_since_call": {
-        "against": true,
-        "reason": "total rose 5.0",
-        "market": "total",
-        "side": "under",
-        "line_at_call": 48.5,
-        "line_now": 52.5,
-        "price_at_call": 1.86,
-        "price_now": 1.98,
-        "checked_at": "2026-12-24T12:04:15.922565+00:00"
-      },
-      "final_home_score": 20,
-      "final_away_score": 24,
       "final_source": "schedules"
     }
   ]
