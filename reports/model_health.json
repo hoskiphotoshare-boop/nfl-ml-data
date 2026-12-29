@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-29T12:04:09.387620+00:00",
+  "generated_at": "2026-12-29T22:34:12.068096+00:00",
   "match_backtest": {
     "accuracy": 0.6717612809315866,
     "log_loss": 0.6248800383997272,
@@ -21,16 +21,16 @@
       "2026_17_KC_LAC",
       "2026_17_BUF_MIA"
     ],
-    "mean_abs_edge": 0.0731,
-    "max_abs_edge": 0.1722,
+    "mean_abs_edge": 0.0724,
+    "max_abs_edge": 0.1729,
     "blend_conflicts": 1,
-    "moved_not_callable": 11,
-    "moved_top_market": 2,
-    "moved_top_market_fell_back": 2
+    "moved_not_callable": 16,
+    "moved_top_market": 4,
+    "moved_top_market_fell_back": 3
   },
   "futures": {
-    "mean_abs_edge": 0.0167,
-    "max_abs_edge": 0.0746,
+    "mean_abs_edge": 0.0153,
+    "max_abs_edge": 0.072,
     "teams_matched": 18
   },
   "calls": {
@@ -44,7 +44,7 @@
     "roi": 0.1135,
     "profit": 8.51,
     "mean_edge_delta": -0.0325,
-    "open_calls_moved_against": 2,
+    "open_calls_moved_against": 4,
     "by_market": {
       "spread": {
         "n": 24,
@@ -163,7 +163,7 @@
     "pooled_mae_momentum": 3.933,
     "te_2026_base": 3.251,
     "te_2026_momentum": 3.218,
-    "players_with_delta": 210,
+    "players_with_delta": 207,
     "players": 250
   },
   "momentum_monitor": {
@@ -240,8 +240,8 @@
       "drift_mae": 0.15,
       "drift_bias": 0.5
     },
-    "tracked": 1102,
-    "added": 0
+    "tracked": 1119,
+    "added": 17
   },
   "player_weather": {
     "enabled": true,
@@ -268,7 +268,7 @@
   "weather": {
     "games_with_forecast": 28,
     "games_missing": 0,
-    "games_severe": 2,
+    "games_severe": 7,
     "games_wet_only": 1,
     "games": 32
   },
@@ -285,31 +285,31 @@
     "rows": 28772
   },
   "odds": {
-    "fetched_at": "2026-12-29T12:03:43.657686+00:00",
+    "fetched_at": "2026-12-29T22:33:48.362485+00:00",
     "events": 16,
     "credits": 3,
-    "requests_used": 326,
-    "requests_remaining": 174,
+    "requests_used": 329,
+    "requests_remaining": 171,
     "month": "2026-12",
     "monthly_budget": 400,
     "next_reset": "2027-01-01T00:00:00+00:00",
     "phase": "T-72h"
   },
   "futures_api": {
-    "fetched_at": "2026-12-29T00:43:48.807513+00:00",
+    "fetched_at": "2026-12-29T22:33:48.580339+00:00",
     "teams": 18,
     "credits": 1,
-    "requests_used": 320,
-    "requests_remaining": 180
+    "requests_used": 330,
+    "requests_remaining": 170
   },
   "line_movement": {
-    "snapshots": 110,
+    "snapshots": 111,
     "games": 96,
     "summary": {
       "games_with_movement": 96,
-      "mean_abs_spread_move": 1.299,
+      "mean_abs_spread_move": 1.331,
       "max_abs_spread_move": 5.5,
-      "mean_abs_total_move": 1.93,
+      "mean_abs_total_move": 1.995,
       "max_abs_total_move": 8.0,
       "closing_snapshots": 55
     }
