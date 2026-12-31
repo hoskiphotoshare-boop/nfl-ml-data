@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-30T22:34:43.559149+00:00",
+  "generated_at": "2026-12-31T11:03:51.824470+00:00",
   "match_backtest": {
     "accuracy": 0.6717612809315866,
     "log_loss": 0.6248800383997272,
@@ -16,21 +16,22 @@
   },
   "market": {
     "games": 16,
-    "outliers": 2,
+    "outliers": 3,
     "outlier_games": [
-      "2026_17_KC_LAC",
-      "2026_17_BUF_MIA"
+      "2026_17_BUF_MIA",
+      "2026_17_MIN_NYJ",
+      "2026_17_PIT_TEN"
     ],
-    "mean_abs_edge": 0.0888,
-    "max_abs_edge": 0.1838,
+    "mean_abs_edge": 0.0931,
+    "max_abs_edge": 0.2178,
     "blend_conflicts": 1,
     "moved_not_callable": 3,
-    "moved_top_market": 0,
-    "moved_top_market_fell_back": 0
+    "moved_top_market": 1,
+    "moved_top_market_fell_back": 1
   },
   "futures": {
-    "mean_abs_edge": 0.0155,
-    "max_abs_edge": 0.0762,
+    "mean_abs_edge": 0.0162,
+    "max_abs_edge": 0.0801,
     "teams_matched": 18
   },
   "calls": {
@@ -163,7 +164,7 @@
     "pooled_mae_momentum": 3.933,
     "te_2026_base": 3.251,
     "te_2026_momentum": 3.218,
-    "players_with_delta": 209,
+    "players_with_delta": 210,
     "players": 250
   },
   "momentum_monitor": {
@@ -240,8 +241,8 @@
       "drift_mae": 0.15,
       "drift_bias": 0.5
     },
-    "tracked": 1119,
-    "added": 0
+    "tracked": 1129,
+    "added": 10
   },
   "player_weather": {
     "enabled": true,
@@ -268,7 +269,7 @@
   "weather": {
     "games_with_forecast": 28,
     "games_missing": 0,
-    "games_severe": 3,
+    "games_severe": 2,
     "games_wet_only": 2,
     "games": 32
   },
@@ -282,7 +283,7 @@
     ],
     "latest_season": 2026,
     "latest_week": 17,
-    "rows": 28842
+    "rows": 29102
   },
   "odds": {
     "fetched_at": "2026-12-30T22:33:24.812415+00:00",
@@ -464,17 +465,17 @@
     "columns": {
       "pass_play_participation": {
         "non_null": 0,
-        "rows": 5930,
+        "rows": 5931,
         "coverage": 0.0
       },
       "route_participation": {
         "non_null": 0,
-        "rows": 5930,
+        "rows": 5931,
         "coverage": 0.0
       },
       "routes": {
         "non_null": 0,
-        "rows": 5930,
+        "rows": 5931,
         "coverage": 0.0
       }
     },
