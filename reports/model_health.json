@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T11:03:49.737124+00:00",
+  "generated_at": "2027-01-01T12:04:26.443677+00:00",
   "match_backtest": {
     "accuracy": 0.6717612809315866,
     "log_loss": 0.6248800383997272,
@@ -21,16 +21,16 @@
       "2026_17_BUF_MIA",
       "2026_17_DET_CHI"
     ],
-    "mean_abs_edge": 0.0967,
+    "mean_abs_edge": 0.0975,
     "max_abs_edge": 0.2158,
     "blend_conflicts": 1,
-    "moved_not_callable": 5,
-    "moved_top_market": 1,
-    "moved_top_market_fell_back": 1
+    "moved_not_callable": 6,
+    "moved_top_market": 2,
+    "moved_top_market_fell_back": 2
   },
   "futures": {
-    "mean_abs_edge": 0.0157,
-    "max_abs_edge": 0.0834,
+    "mean_abs_edge": 0.0156,
+    "max_abs_edge": 0.0807,
     "teams_matched": 18
   },
   "calls": {
@@ -44,7 +44,7 @@
     "roi": 0.1239,
     "profit": 9.42,
     "mean_edge_delta": -0.034,
-    "open_calls_moved_against": 0,
+    "open_calls_moved_against": 1,
     "by_market": {
       "spread": {
         "n": 25,
@@ -241,7 +241,7 @@
       "drift_bias": 0.5
     },
     "tracked": 1146,
-    "added": 17
+    "added": 0
   },
   "player_weather": {
     "enabled": true,
@@ -268,7 +268,7 @@
   "weather": {
     "games_with_forecast": 27,
     "games_missing": 0,
-    "games_severe": 2,
+    "games_severe": 3,
     "games_wet_only": 2,
     "games": 31
   },
@@ -285,15 +285,15 @@
     "rows": 29143
   },
   "odds": {
-    "fetched_at": "2027-01-01T00:43:41.454306+00:00",
-    "events": 16,
+    "fetched_at": "2027-01-01T12:03:55.960735+00:00",
+    "events": 15,
     "credits": 3,
-    "requests_used": 3,
-    "requests_remaining": 497,
+    "requests_used": 7,
+    "requests_remaining": 493,
     "month": "2027-01",
     "monthly_budget": 400,
     "next_reset": "2027-02-01T00:00:00+00:00",
-    "phase": "closing"
+    "phase": "T-72h"
   },
   "futures_api": {
     "fetched_at": "2027-01-01T00:43:41.649079+00:00",
@@ -303,13 +303,13 @@
     "requests_remaining": 496
   },
   "line_movement": {
-    "snapshots": 116,
+    "snapshots": 117,
     "games": 112,
     "summary": {
       "games_with_movement": 112,
       "mean_abs_spread_move": 1.221,
       "max_abs_spread_move": 5.5,
-      "mean_abs_total_move": 1.754,
+      "mean_abs_total_move": 1.759,
       "max_abs_total_move": 8.0,
       "closing_snapshots": 56
     }
